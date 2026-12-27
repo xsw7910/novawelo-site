@@ -1,0 +1,137 @@
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const ic = n => `<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* The words are the app's own, in its four guide languages. */
+const LANG = {
+  en: {n: 'English', loc: 'en-US', hi: ['Good morning', 'Good afternoon', 'Good evening'], w: 'Welcome! We hope you have a relaxing stay by the lake.', out: 'Checkout', today: 'today', tap: 'Tap anywhere to open the guide', back: 'Return to standby', more: 'Wi-Fi, house rules, parking, and more are inside.', stay: 'How was your stay?', scan: 'Scan for guide', by: 'Powered by NovaWelo', wifi: ['WiFi', 'Get connected'], rules: ['House rules', 'Simple guidelines'], car: ['Parking', 'Where to park'], call: ['Emergency', 'Get help if needed'], star: ['Recommendations', 'Eat, visit and enjoy'], bag: ['Extras', 'Add to your stay']},
+  fr: {n: 'Français', loc: 'fr-FR', hi: ['Bonjour', 'Bon après-midi', 'Bonsoir'], w: 'Bienvenue ! Nous vous souhaitons un séjour reposant au bord du lac.', out: 'Départ', tap: 'Touchez l’écran pour ouvrir le guide', back: 'Retour à l’accueil', by: 'Propulsé par NovaWelo', wifi: ['Wi-Fi', 'Se connecter'], rules: ['Règlement intérieur', 'Quelques règles simples'], car: ['Stationnement', 'Où se garer'], call: ['Urgences', 'Besoin d’aide ?'], star: ['Recommandations', 'Manger, visiter, profiter'], bag: ['Suppléments', 'Pour enrichir votre séjour']},
+  es: {n: 'Español', loc: 'es-ES', hi: ['Buenos días', 'Buenas tardes', 'Buenas noches'], w: '¡Bienvenidos! Esperamos que disfruten de una estancia relajante junto al lago.', out: 'Salida', tap: 'Toca la pantalla para abrir la guía', back: 'Volver al inicio', by: 'Con tecnología de NovaWelo', wifi: ['Wifi', 'Conéctate'], rules: ['Normas de la casa', 'Normas sencillas'], car: ['Aparcamiento', 'Dónde aparcar'], call: ['Emergencias', 'Ayuda si la necesitas'], star: ['Recomendaciones', 'Comer, visitar y disfrutar'], bag: ['Extras', 'Mejora tu estancia']},
+  zh: {n: '中文', loc: 'zh-CN', hi: ['早上好', '下午好', '晚上好'], w: '欢迎！祝您在湖畔度过轻松愉快的时光。', out: '退房', tap: '点按屏幕打开指南', back: '返回待机画面', by: '由 NovaWelo 提供', wifi: ['Wi-Fi', '连接网络'], rules: ['房屋守则', '简单守则'], car: ['停车', '停车位置'], call: ['紧急情况', '需要时获取帮助'], star: ['推荐', '吃喝玩乐'], bag: ['附加服务', '为入住增添服务']}
+};
+const ORDER = ['wifi', 'rules', 'car', 'call', 'star', 'bag'];
+const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const items = a => a.map(([b, i, p]) => `<div class="it"><b>${b}</b>${i ? `<i>${i}</i>` : ''}<br>${p}</div>`).join('');
+const BODY = {
+  wifi: `<div class="wf"><div><small>Network name (SSID)</small><b>LakeviewGuest</b><small>Password</small><b>sunset-dock-2026</b></div><div class="q"><img src="assets/qr-wifi.svg" alt="Sample Wi-Fi code"></div></div>`,
+  rules: list(['No smoking indoors', 'Quiet hours are 10 PM to 8 AM', 'No parties or events', 'Please treat the home as your own']),
+  car: list(['Park in the gravel spot on the left of the driveway', 'One vehicle only. More parking on Shore Road, 3 minutes away', 'The driveway is steep in winter, so please drive slowly']),
+  call: list(['Police, fire or ambulance: call 911', 'Your host: (555) 014-2290, any time', 'Water shut-off: under the kitchen sink, turn clockwise']),
+  star: items([['The Driftwood Café', 'Breakfast', 'Try the blueberry scones. Go before 9 AM on weekends.'], ['Pine Ridge Trail', 'Outdoors', 'Easy 2-mile loop through the woods, 5 minutes by car.']]),
+  bag: items([['Late checkout', '$30', 'Stay until 2 PM instead of 11 AM.'], ['Kayak for the day', '$45', 'Two paddles and life jackets are included.']]),
+  clock: list(['Load the dishwasher and start it', 'Leave the keys on the kitchen counter', 'Close the windows and lock the door'])
+};
+
+const fresh = () => ({view: 'std', lang: 'en', home: 'Lakeview Cottage', name: 'Emma', w: null, out: '11:00 AM', now: null, off: null, rate: -1, last: false, dim: false, hot: ''});
+function screen(s) {
+  const L = LANG[s.lang], now = s.now || new Date(), h = now.getHours();
+  const time = `${h % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}<small>${h < 12 ? 'AM' : 'PM'}</small>`;
+  const day = d => d.toLocaleDateString(L.loc, {weekday: 'short', month: 'short', day: 'numeric'});
+  const date = now.toLocaleDateString(L.loc, {weekday: 'long', month: 'long', day: 'numeric'});
+  const off = s.off || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
+  const hi = L.hi[h < 12 ? 0 : h < 18 ? 1 : 2] + (s.name ? (s.lang === 'zh' ? '，' : ',') : ''), out = s.last ? L.today : day(off);
+  const pn = `<div class="pn">${esc(s.home)}</div>`, by = `<div class="pw">${ic('home')}${L.by}</div>`, w = esc(s.w ?? L.w);
+  let v;
+  if (s.view === 'std') v = `<div class="v std">${pn}<div class="hr"></div>
+    <div class="l"><div class="hi">${hi}<em>${esc(s.name)}</em></div><div class="w">${w}</div><div class="o">${L.out} <b>${out} · ${s.out}</b></div></div>
+    <div class="r"><div class="d">${date}</div><div class="t">${time}</div>${s.last ? `<div class="pill stars">${L.stay}${[0, 1, 2, 3, 4].map(i => `<svg class="${i <= s.rate ? 'f' : ''}"><use href="#star"/></svg>`).join('')}</div>` : ''}</div>
+    <button class="pill tap" data-go="gd">${ic('book')}<i></i>${L.tap}${ic('next')}</button>${by}
+    <div class="code"><img src="assets/qr-site.svg" alt=""><span>${L.scan || LANG.en.scan}</span></div></div>`;
+  else if (s.view === 'gd' || s.view === 'menu') v = `<div class="v gd"><div class="l">${pn}<div class="t">${time}</div><div class="d">${date}</div><div class="hi">${hi} ${esc(s.name)}</div><div class="w">${w}</div></div>
+    <div class="r"><button class="out" data-go="clock">${ic('clock')}<span>${L.out} ${out}<b>${s.out}</b></span><span class="e">${ic('next')}</span></button>
+    <div class="tiles">${ORDER.map(k => `<button class="tile${s.hot === k ? ' hot' : ''}" data-go="${k}"><span class="disc">${ic(k)}</span><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><span class="e">${ic('next')}</span></button>`).join('')}</div>
+    <div class="foot"><button class="pill" data-go="std">${ic('moon')}${L.back}</button><button class="pill" data-go="menu" aria-label="Language">${ic('globe')}</button></div></div>${by}</div>
+    ${s.view === 'menu' ? `<div class="menu"><div>${Object.entries(LANG).map(([k, l]) => `<button data-lang="${k}" lang="${k}"${k === s.lang ? ' aria-current="true"' : ''}>${l.n}</button>`).join('')}</div></div>` : ''}`;
+  else v = `<div class="v sec"><div class="hd"><button data-go="gd" aria-label="Back to the guide">${ic('back')}</button>${ic(s.view)}${s.view === 'clock' ? L.out : L[s.view][0]}</div><div class="sheet">${BODY[s.view]}</div></div>`;
+  return `${v}<div class="dim"></div>`;
+}
+function device(el) {
+  el.innerHTML = '<div class="scr"></div>';
+  const scr = el.firstChild, d = {s: fresh(), view: ''};
+  d.draw = () => {
+    scr.innerHTML = screen(d.s);
+    if (d.view === d.s.view) scr.firstChild.style.animation = 'none'; // only a change of screen fades
+    d.view = d.s.view;
+    scr.classList.toggle('dark10', d.s.dim);
+  };
+  d.draw();
+  return d;
+}
+
+/* the hero tablet: a visitor drives it, and it goes back to standby when idle, as the app does */
+const demo = device($('#demo'));
+let idle;
+$('#demo').addEventListener('click', e => {
+  const b = e.target.closest('button'), s = demo.s;
+  if (b?.dataset.lang) { s.lang = b.dataset.lang; s.view = 'gd'; }
+  else if (b) s.view = b.dataset.go;
+  else if (s.view === 'std' || s.view === 'menu') s.view = 'gd';
+  else return;
+  const keep = $('#demo').contains(document.activeElement);
+  demo.draw();
+  if (keep) $('#demo button')?.focus({preventScroll: true});
+  clearTimeout(idle);
+  idle = setTimeout(() => { demo.s = fresh(); demo.draw(); }, 75000);
+});
+setInterval(() => { if (demo.s.view === 'std') demo.draw(); }, 20000);
+
+/* questions */
+const Q = [['wifi', 'What’s the Wi-Fi password?'], ['car', 'Where do we park?'], ['clock', 'What time is checkout?'], ['cup', 'How does the coffee maker work?'], ['star', 'Anywhere good for dinner?'], ['rules', 'Are pets okay?'], ['bag', 'Could we check out late?'], ['call', 'Who do I call if something breaks?'], ['moon', 'When are quiet hours?'], ['book', 'Where are the extra towels?']];
+const lane = a => { const h = a.map(([i, t]) => `<span>${ic(i)}${t}</span>`).join(''), hid = h.replaceAll('<span>', '<span aria-hidden="true">'); return `<div class="lane">${h}${hid}${hid}${hid}</div>`; };
+$('#mq').innerHTML = lane(Q.slice(0, 5)) + lane(Q.slice(5));
+$('#pause').onclick = e => { const on = $('#mq').classList.toggle('stop'); e.target.textContent = on ? 'Play' : 'Pause'; e.target.setAttribute('aria-pressed', on); };
+
+/* one stay */
+const story = device($('#story')), stay = $('#stay'), orb = $('#orb'), arts = [...stay.querySelectorAll('article')];
+const at = (d, h, m) => new Date(2026, 5, d, h, m); // a Thursday-to-Tuesday stay in June 2026
+$('#story').inert = true;
+const FLOAT = [
+  `<div><h4>${ic('cal')}Booking calendars</h4><p class="now"><span>Thu – Tue</span><span>Emma</span></p><p><span>Tue – Sat</span><span>Lucas</span></p></div>`,
+  `<div><h4>${ic('wifi')}LakeviewGuest</h4>Emma’s phone is connected</div>`, '', '',
+  `<div class="rev"><img src="assets/qr-site.svg" alt=""><span><b>Thank you, Emma!</b><br>Scan to leave a public review.</span></div>`
+];
+const SCENE = [
+  {now: at(4, 15, 0)}, {view: 'wifi', now: at(4, 15, 5)}, {view: 'gd', now: at(5, 18, 40)}, {now: at(5, 22, 0), dim: true}, {now: at(9, 9, 58), last: true, rate: -1}
+];
+let cur = -1, tick;
+function scene(n) {
+  if (n === cur) return;
+  cur = n; stay.dataset.n = n; clearInterval(tick);
+  story.s = {...fresh(), off: at(9, 11, 0), ...SCENE[n]}; story.draw();
+  $('#float').innerHTML = n === 4 && !still.matches ? '' : FLOAT[n];
+  if (n === 2) { const ks = ['fr', 'es', 'zh', 'en']; let i = 0; const go = () => { story.s.lang = ks[i++ % 4]; story.draw(); }; if (still.matches) go(); else tick = setInterval(go, 1700); }
+  if (n === 4) {
+    if (still.matches) { story.s.rate = 4; story.draw(); }
+    else tick = setInterval(() => { story.s.rate++; story.draw(); if (story.s.rate >= 4) { clearInterval(tick); $('#float').innerHTML = FLOAT[4]; } }, 420);
+  }
+}
+/* the sun: up at arrival, behind the tablet by evening, a moon at night, up again on the last day */
+const X = [.72, .62, .4, .74, .06], Y = [-.08, .06, .56, -.06, -.04];
+function scroll() {
+  $('#nav').classList.toggle('on', scrollY > 60);
+  const r = stay.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const small = innerWidth <= 820, line = small ? innerHeight * .72 : innerHeight * .5;
+  const mid = arts.map(a => { const b = a.getBoundingClientRect(); return b.top + b.height / 2; });
+  let p = 0;
+  for (let i = 0; i < 4; i++) p += Math.min(1, Math.max(0, (line - mid[i]) / (mid[i + 1] - mid[i])));
+  scene(Math.round(p));
+  const i = Math.min(3, Math.floor(p)), f = p - i, e = f * f * (3 - 2 * f), g = orb.parentNode;
+  const w = g.clientWidth, h = g.clientHeight, mix = a => a[i] + (a[i + 1] - a[i]) * e;
+  orb.style.transform = `translate(${mix(X) * w}px,${(mix(Y) + (i === 2 ? Math.sin(Math.PI * f) * .9 : 0)) * h}px)`;
+}
+let q = false;
+const ask = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; scroll(); }); } };
+addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+scene(0); scroll();
+
+/* edit on the phone, see it on the tablet */
+const live = device($('#live')); $('#live .scr').inert = true;
+const sync = () => {
+  Object.assign(live.s, {home: $('#fHome').value.trim() || 'Your property', name: $('#fName').value.trim(), w: $('#fWel').value, out: $('#fOut').value});
+  $('#ptitle').textContent = live.s.home; live.draw();
+};
+$('#form').addEventListener('input', sync); sync();
+}
