@@ -84,7 +84,7 @@ $('#mq').innerHTML = lane(Q.slice(0, 5)) + lane(Q.slice(5));
 $('#pause').onclick = e => { const on = $('#mq').classList.toggle('stop'); e.target.textContent = on ? 'Play' : 'Pause'; e.target.setAttribute('aria-pressed', on); };
 
 /* one stay */
-const story = device($('#story')), stay = $('#stay'), orb = $('#orb'), arts = [...stay.querySelectorAll('article')];
+const story = device($('#story')), stay = $('#stay'), arts = [...stay.querySelectorAll('article')];
 const at = (d, h, m) => new Date(2026, 5, d, h, m); // a Thursday-to-Tuesday stay in June 2026
 $('#story').inert = true;
 const FLOAT = [
@@ -98,7 +98,7 @@ const SCENE = [
 let cur = -1, tick;
 function scene(n) {
   if (n === cur) return;
-  cur = n; stay.dataset.n = n; clearInterval(tick);
+  cur = n; stay.dataset.n = n; arts.forEach((a, i) => a.classList.toggle('on', i === n)); clearInterval(tick);
   story.s = {...fresh(), off: at(9, 11, 0), ...SCENE[n]}; story.draw();
   $('#float').innerHTML = n === 4 && !still.matches ? '' : FLOAT[n];
   if (n === 2) { const ks = ['fr', 'es', 'zh', 'en']; let i = 0; const go = () => { story.s.lang = ks[i++ % 4]; story.draw(); }; if (still.matches) go(); else tick = setInterval(go, 1700); }
@@ -107,8 +107,18 @@ function scene(n) {
     else tick = setInterval(() => { story.s.rate++; story.draw(); if (story.s.rate >= 4) { clearInterval(tick); $('#float').innerHTML = FLOAT[4]; } }, 420);
   }
 }
-/* the sun: up at arrival, behind the tablet by evening, a moon at night, up again on the last day */
-const X = [.72, .62, .4, .74, .06], Y = [-.08, .06, .56, -.06, -.04];
+/* Sun and moon follow the scroll, as shares of the sky: [step, x, y]. The sun is high at arrival,
+   sets behind the hills on Friday, and is up again on the other side on the last day. */
+const WIDE = {sun: [[0, .84, .15], [1, .9, .24], [2, .395, .715], [2.6, .37, 1.05], [3.2, .99, .7], [4, .885, .21]], moon: [[2.2, .6, .5], [3, .74, .175], [3.8, .82, -.2]]};
+const TALL = {sun: [[0, .76, .125], [1, .86, .15], [2, .78, .165], [2.6, .74, .5], [3.2, .2, .5], [4, .24, .155]], moon: [[2.2, .5, .4], [3, .72, .137], [3.8, .82, -.2]]};
+function place(el, path, p, w, h) {
+  let i = 0;
+  while (i < path.length - 2 && p > path[i + 1][0]) i++;
+  const a = path[i], b = path[i + 1], f = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0]))), e = f * f * (3 - 2 * f);
+  el.style.transform = `translate(${(a[1] + (b[1] - a[1]) * e) * w}px,${(a[2] + (b[2] - a[2]) * e) * h}px)`;
+}
+const sky = $('#sky'), sun = $('#sun'), moon = $('#luna'), low = sun.querySelector('.low'), high = sun.querySelector('.high');
+stay.classList.add('js');
 function scroll() {
   $('#nav').classList.toggle('on', scrollY > 60);
   const r = stay.getBoundingClientRect();
@@ -118,9 +128,10 @@ function scroll() {
   let p = 0;
   for (let i = 0; i < 4; i++) p += Math.min(1, Math.max(0, (line - mid[i]) / (mid[i + 1] - mid[i])));
   scene(Math.round(p));
-  const i = Math.min(3, Math.floor(p)), f = p - i, e = f * f * (3 - 2 * f), g = orb.parentNode;
-  const w = g.clientWidth, h = g.clientHeight, mix = a => a[i] + (a[i + 1] - a[i]) * e;
-  orb.style.transform = `translate(${mix(X) * w}px,${(mix(Y) + (i === 2 ? Math.sin(Math.PI * f) * .9 : 0)) * h}px)`;
+  const way = small ? TALL : WIDE, w = sky.clientWidth, h = small ? 844 : sky.clientHeight; // on a phone the sky is the strip above the tablet
+  place(sun, way.sun, p, w, h); place(moon, way.moon, p, w, h);
+  low.style.opacity = Math.min(1, Math.max(0, p - 1)); high.style.opacity = 1 - low.style.opacity;
+  sun.style.opacity = p > 2.5 && p < 3.25 ? 0 : 1; moon.style.opacity = Math.max(0, 1 - Math.abs(p - 3) * 2);
 }
 let q = false;
 const ask = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; scroll(); }); } };
