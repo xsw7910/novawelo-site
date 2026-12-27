@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/room.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NovaWelo","applicationCategory":"TravelApplication","operatingSystem":"Android, Fire OS","url":"https://novawelo.novaaistudio.ca/","publisher":{"@type":"Organization","name":"NovaAI Studio"}}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="room" aria-hidden="true"><i class="sunbeam"></i></div>
+  <div class="room" aria-hidden="true"></div>
   <div class="heroText">
     <h1>The guest guide that lives in the room</h1>
     <p>NovaWelo turns a tablet into a welcome screen for your vacation rental. Wi-Fi, checkout, house rules and local tips, one tap away.</p>
@@ -63,8 +63,8 @@
   </div>
   <div class="heroDevice">
     <div class="tablet" id="demo" role="group" aria-label="Working demo of the guest display"></div>
-    <p class="hint">Go on, tap the tablet. It works. <span>Sample home and guest.</span></p>
   </div>
+  <p class="hint">Go on, tap the tablet. It works. <span>Sample home and guest.</span></p>
 </section>
 
 <section class="asks" aria-labelledby="asksT">
@@ -76,19 +76,25 @@
 </section>
 
 <section class="stay" id="stay" aria-label="One stay with NovaWelo">
+  <div class="sky" id="sky" aria-hidden="true">
+    <i class="air a0"></i><i class="air a1"></i><i class="air a2"></i><i class="air a3"></i><i class="air a4"></i>
+    <img class="stars" src="assets/stars.webp" alt="" loading="lazy">
+    <div class="orb moon" id="luna"><img src="assets/moon.webp" alt=""></div>
+    <div class="orb sun" id="sun"><img class="high" src="assets/sun-high.webp" alt=""><img class="low" src="assets/sun-low.webp" alt=""></div>
+    <i class="clouds"></i><i class="shore"></i>
+  </div>
   <div class="stage" aria-hidden="true">
-    <div class="orb" id="orb"></div>
     <div class="holder">
       <div class="tablet" id="story"></div>
       <div class="float" id="float"></div>
     </div>
   </div>
   <div class="steps">
-    <article data-s="0"><p class="when">Thursday, 3 PM</p><h2>It knows who’s arriving</h2><p>Connect your Airbnb or Vrbo calendar and each booking’s dates fill in by themselves. Add a first name, and that guest is greeted from arrival to checkout.</p></article>
-    <article data-s="1"><p class="when">3:05 PM</p><h2>Online before the bags are down</h2><p>Guests point their phone at the code and join your Wi-Fi. Nobody spells out a password.</p></article>
-    <article data-s="2"><p class="when">Friday evening</p><h2>In their own language</h2><p>One tap switches the guide between English, French, Spanish and Chinese. NovaWelo translates what you wrote, and your own wording always wins.</p></article>
-    <article data-s="3"><p class="when">10 PM</p><h2>It dims when they do</h2><p>The welcome screen turns itself down until 7 AM, so nobody sleeps beside a bright panel. A touch brings it back.</p></article>
-    <article data-s="4"><p class="when">Tuesday, checkout day</p><h2>One last question, at the right moment</h2><p>“How was your stay?” The answer comes privately to you, and a code opens your public review page on the guest’s phone.</p></article>
+    <article data-s="0"><div><p class="when">Thursday, 3 PM</p><h2>It knows who’s arriving</h2><p>Connect your Airbnb or Vrbo calendar and each booking’s dates fill in by themselves. Add a first name, and that guest is greeted from arrival to checkout.</p></div></article>
+    <article data-s="1"><div><p class="when">3:05 PM</p><h2>Online before the bags are down</h2><p>Guests point their phone at the code and join your Wi-Fi. Nobody spells out a password.</p></div></article>
+    <article data-s="2"><div><p class="when">Friday evening</p><h2>In their own language</h2><p>One tap switches the guide between English, French, Spanish and Chinese. NovaWelo translates what you wrote, and your own wording always wins.</p></div></article>
+    <article data-s="3"><div><p class="when">10 PM</p><h2>It dims when they do</h2><p>The welcome screen turns itself down until 7 AM, so nobody sleeps beside a bright panel. A touch brings it back.</p></div></article>
+    <article data-s="4"><div><p class="when">Tuesday, checkout day</p><h2>One last question, at the right moment</h2><p>“How was your stay?” The answer comes privately to you, and a code opens your public review page on the guest’s phone.</p></div></article>
   </div>
 </section>
 
@@ -173,8 +179,8 @@
 <footer><div class="wrap">
   <a class="logo" href="#top"><img src="assets/icon.png" alt="" width="36" height="36">NovaWelo</a>
   <p><a href="https://tally.so/r/9NlOYp">Support</a><a href="privacy-google.html">Privacy policy</a></p>
-  <small>© 2026 NovaAI Studio. Airbnb, Vrbo, Google Play and Amazon are trademarks of their owners, who are not affiliated with NovaWelo.</small>
+  <small>© 2026 NovaAI Studio. Airbnb, Vrbo, Google Play and Amazon are trademarks of their owners, who are not affiliated with NovaWelo. Moon map: USGS.</small>
 </div></footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
