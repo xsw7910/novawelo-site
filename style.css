@@ -26,7 +26,8 @@ svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .logo{display:flex;align-items:center;gap:10px;font:400 21px "Young Serif",serif;text-decoration:none}.logo img{border-radius:9px}
 nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;background:linear-gradient(var(--gold),var(--gold)) 0 80%/0 2px no-repeat;transition:background-size .25s}nav a:hover{background-size:100% 2px}
 
-/* hero: the whole photograph, sofa and all. Wide screens hang the tablet on its wall. */
+/* hero: the whole photograph, sofa and all. Wide screens hang the tablet on its wall and carry the
+   room on to the left, under the words (room-wide.webp); --w is the width of the photograph itself. */
 .hero{position:relative;color:#fff;text-align:center;padding:0 16px clamp(48px,6vw,88px);background:var(--deep);isolation:isolate}
 .room{margin:0 -16px;aspect-ratio:1086/880;background:url(assets/room.webp) top/100% auto no-repeat;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 .heroText{position:relative;max-width:780px;margin:-6px auto 0}
@@ -35,9 +36,10 @@ h1{font-size:clamp(38px,4.6vw,70px)}
 .heroDevice{width:min(860px,100%);margin:44px auto 0;perspective:1600px}
 .hint{margin-top:44px;font-weight:600}.hint span{display:block;font-weight:400;font-size:14px;opacity:.75}
 @media(min-width:1001px){
- .hero{--w:min(66vw,118vh);min-height:min(100vh,calc(var(--w)*.98));display:grid;grid-template-columns:calc(100vw - var(--w)*.95 - max(16px,4vw)) 1fr;align-content:center;text-align:left;padding:90px max(16px,4vw) 60px;background:linear-gradient(#152e2a,#17322d 45%,#0b2b2d 80%,var(--deep));overflow:hidden}
- .room{position:absolute;z-index:-1;right:0;top:0;margin:0;width:var(--w);aspect-ratio:1086/1064;background-position:0 0;padding-top:0;-webkit-mask:linear-gradient(90deg,transparent,#000 17%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 17%),linear-gradient(#000 80%,transparent);mask-composite:intersect}
- .heroText{margin:0;grid-column:1}.heroText p{margin-inline:0;max-width:24em}.heroText .cta{justify-content:start}
+ .hero{--w:max(50vw,860px,min(62vw,145vh));min-height:min(100vh,calc(var(--w)*.72));display:grid;grid-template-columns:min(31vw,560px) 1fr;align-content:center;text-align:left;padding:90px max(16px,4vw) 40px;background:#0d2a26;overflow:hidden}
+ .room{position:absolute;z-index:-1;inset:0;margin:0;aspect-ratio:auto;background:linear-gradient(90deg,#0c211ee0,#0c211eb0 26%,transparent 45%),url(assets/room-wide.webp) 100% 0/calc(var(--w)*2) auto no-repeat;-webkit-mask:none;mask:none}
+ h1{font-size:clamp(38px,3.5vw,72px);text-shadow:0 2px 24px #0c211e}.heroText p,.hint{text-shadow:0 1px 14px #0c211e}
+ .heroText{margin:0;grid-column:1}.heroText p{margin-inline:0;max-width:23em}.heroText .cta{justify-content:start}
  .heroDevice{position:absolute;margin:0;right:calc(var(--w)*.235);top:max(82px,calc(var(--w)*.075));width:calc(var(--w)*.52)}
  .hint{grid-column:1;margin-top:26px}
 }
@@ -206,6 +208,8 @@ footer{background:var(--deep);color:#fff;padding-block:36px}footer .wrap{display
  .std .hi{font-size:6.1cqw}.std .w{font-size:3cqw;line-height:1.35}.std .o{font-size:2.9cqw}.std .l{top:12cqw;width:45cqw}.pn{font-size:2.4cqw;letter-spacing:.2em}.d{font-size:2.1cqw;letter-spacing:.08em}.std .tap{font-size:2.7cqw!important;bottom:5cqw}.std .pw,.std .code span,.tile small,.tile .e,.gd .w,.gd .pw{display:none}
  .tile{font-size:2.15cqw!important;padding:1.4cqw 1.3cqw!important}.std .tongue{font-size:2cqw!important;top:3cqw}.gd .d,.out{font-size:2.2cqw!important}.wf small{font-size:2.6cqw}.wf b{font-size:3.9cqw}.sheet{font-size:3cqw}.wx{font-size:2.4cqw}.stars{font-size:2.8cqw}.stars svg{width:3.6cqw;height:3.6cqw}.pill{font-size:2.5cqw!important}
 }
+/* wide screens: warm paper instead of the two dark bands */
+@media(min-width:1001px){.asks{background:var(--paper);color:var(--pine)}.features{background:#ece5d8;color:var(--ink)}.features>.wrap>h2{color:var(--pine)}.sell,.tell{color:#fff}.features dt{color:var(--green)}}
 /* upright screen */
 @container (max-aspect-ratio:1/1){
  .v{padding:7cqw}.std{background-image:linear-gradient(#0b1713b0,#0b171340 60%,#0b1713b0),url(assets/standby.webp);background-position:78% center}
