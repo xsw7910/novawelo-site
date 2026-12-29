@@ -4,12 +4,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ic = n => `<svg aria-hidden="true"><use href="#${n}"/></svg>`;
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 
-/* The words are the app's own, in its four guide languages. */
+/* The words are the app's own, in its eight guide languages. */
 const LANG = {
-  en: {n: 'English', loc: 'en-US', hi: ['Good morning', 'Good afternoon', 'Good evening'], w: 'Welcome! We hope you have a relaxing stay by the lake.', out: 'Checkout', today: 'today', tap: 'Tap anywhere to open the guide', back: 'Return to standby', more: 'Wi-Fi, house rules, parking, and more are inside.', stay: 'How was your stay?', scan: 'Scan for guide', by: 'Powered by NovaWelo', wifi: ['WiFi', 'Get connected'], rules: ['House rules', 'Simple guidelines'], car: ['Parking', 'Where to park'], call: ['Emergency', 'Get help if needed'], star: ['Recommendations', 'Eat, visit and enjoy'], bag: ['Extras', 'Add to your stay']},
-  fr: {n: 'Français', loc: 'fr-FR', hi: ['Bonjour', 'Bon après-midi', 'Bonsoir'], w: 'Bienvenue ! Nous vous souhaitons un séjour reposant au bord du lac.', out: 'Départ', tap: 'Touchez l’écran pour ouvrir le guide', back: 'Retour à l’accueil', by: 'Propulsé par NovaWelo', wifi: ['Wi-Fi', 'Se connecter'], rules: ['Règlement intérieur', 'Quelques règles simples'], car: ['Stationnement', 'Où se garer'], call: ['Urgences', 'Besoin d’aide ?'], star: ['Recommandations', 'Manger, visiter, profiter'], bag: ['Suppléments', 'Pour enrichir votre séjour']},
-  es: {n: 'Español', loc: 'es-ES', hi: ['Buenos días', 'Buenas tardes', 'Buenas noches'], w: '¡Bienvenidos! Esperamos que disfruten de una estancia relajante junto al lago.', out: 'Salida', tap: 'Toca la pantalla para abrir la guía', back: 'Volver al inicio', by: 'Con tecnología de NovaWelo', wifi: ['Wifi', 'Conéctate'], rules: ['Normas de la casa', 'Normas sencillas'], car: ['Aparcamiento', 'Dónde aparcar'], call: ['Emergencias', 'Ayuda si la necesitas'], star: ['Recomendaciones', 'Comer, visitar y disfrutar'], bag: ['Extras', 'Mejora tu estancia']},
-  zh: {n: '中文', loc: 'zh-CN', hi: ['早上好', '下午好', '晚上好'], w: '欢迎！祝您在湖畔度过轻松愉快的时光。', out: '退房', tap: '点按屏幕打开指南', back: '返回待机画面', by: '由 NovaWelo 提供', wifi: ['Wi-Fi', '连接网络'], rules: ['房屋守则', '简单守则'], car: ['停车', '停车位置'], call: ['紧急情况', '需要时获取帮助'], star: ['推荐', '吃喝玩乐'], bag: ['附加服务', '为入住增添服务']}
+  en: {"n": "English", "loc": "en-US", "hi": ["Good morning", "Good afternoon", "Good evening"], "sep": ",", "w": "Welcome! We hope you have a relaxing stay by the lake.", "out": "Checkout", "today": "today", "tap": "Tap anywhere to open the guide", "back": "Return to standby", "stay": "How was your stay?", "scan": "Scan for guide", "by": "Powered by NovaWelo", "wx": ["Now {}", "High {}", "Low {}"], "wifi": ["WiFi", "Get connected"], "rules": ["House rules", "Simple guidelines"], "car": ["Parking", "Where to park"], "call": ["Emergency", "Get help if needed"], "star": ["Recommendations", "Eat, visit and enjoy"], "bag": ["Extras", "Add to your stay"]},
+  fr: {"n": "Français", "loc": "fr-FR", "hi": ["Bonjour", "Bon après-midi", "Bonsoir"], "sep": ",", "w": "Bienvenue ! Nous vous souhaitons un séjour reposant au bord du lac.", "out": "Départ", "today": "aujourd’hui", "tap": "Touchez l’écran pour ouvrir le guide", "back": "Retour à l’accueil", "stay": "Comment s’est passé votre séjour ?", "scan": "Guide à scanner", "by": "Propulsé par NovaWelo", "wx": ["Maintenant {}", "Max. {}", "Min. {}"], "wifi": ["Wi-Fi", "Se connecter"], "rules": ["Règlement intérieur", "Quelques règles simples"], "car": ["Stationnement", "Où se garer"], "call": ["Urgences", "Besoin d’aide ?"], "star": ["Recommandations", "Manger, visiter, profiter"], "bag": ["Suppléments", "Pour votre séjour"]},
+  es: {"n": "Español", "loc": "es-ES", "hi": ["Buenos días", "Buenas tardes", "Buenas noches"], "sep": ",", "w": "¡Bienvenidos! Esperamos que disfruten de una estancia relajante junto al lago.", "out": "Salida", "today": "hoy", "tap": "Toca la pantalla para abrir la guía", "back": "Volver al inicio", "stay": "¿Qué tal tu estancia?", "scan": "Escanea la guía", "by": "Con tecnología de NovaWelo", "wx": ["Ahora {}", "Máx. {}", "Mín. {}"], "wifi": ["Wifi", "Conéctate"], "rules": ["Normas de la casa", "Normas sencillas"], "car": ["Aparcamiento", "Dónde aparcar"], "call": ["Emergencias", "Ayuda si la necesitas"], "star": ["Recomendaciones", "Comer, visitar y disfrutar"], "bag": ["Extras", "Añade a tu estancia"]},
+  de: {"n": "Deutsch", "loc": "de-DE", "hi": ["Guten Morgen", "Guten Tag", "Guten Abend"], "sep": ",", "w": "Willkommen! Wir wünschen Ihnen einen erholsamen Aufenthalt am See.", "out": "Check-out", "today": "heute", "tap": "Zum Öffnen auf den Bildschirm tippen", "back": "Zurück zum Startbildschirm", "stay": "Wie war Ihr Aufenthalt?", "scan": "Für den Guide scannen", "by": "Bereitgestellt von NovaWelo", "wx": ["Jetzt {}", "Max. {}", "Min. {}"], "wifi": ["WLAN", "WLAN nutzen"], "rules": ["Hausregeln", "Einfache Regeln"], "car": ["Parken", "Wo Sie parken können"], "call": ["Notfall", "Hilfe im Notfall"], "star": ["Empfehlungen", "Essen und Ausflüge"], "bag": ["Extras", "Für Ihren Aufenthalt"]},
+  pt: {"n": "Português", "loc": "pt-BR", "hi": ["Bom dia", "Boa tarde", "Boa noite"], "sep": ",", "w": "Boas-vindas! Desejamos uma estadia relaxante à beira do lago.", "out": "Check-out", "today": "hoje", "tap": "Toque na tela para abrir o guia", "back": "Voltar à tela inicial", "stay": "Como foi sua estadia?", "scan": "Escaneie o guia", "by": "Desenvolvido por NovaWelo", "wx": ["Agora {}", "Máx. {}", "Mín. {}"], "wifi": ["Wi-Fi", "Conecte-se"], "rules": ["Regras da casa", "Regras simples"], "car": ["Estacionamento", "Onde estacionar"], "call": ["Emergência", "Ajuda quando precisar"], "star": ["Recomendações", "Comer, passear, curtir"], "bag": ["Extras", "Para a sua estadia"]},
+  zh: {"n": "中文", "loc": "zh-CN", "hi": ["早上好", "下午好", "晚上好"], "sep": "，", "w": "欢迎！祝您在湖畔度过轻松愉快的时光。", "out": "退房", "today": "今天", "tap": "点击屏幕任意位置打开指南", "back": "返回待机画面", "stay": "您的入住体验如何？", "scan": "扫码看指南", "by": "由 NovaWelo 提供", "wx": ["现在 {}", "最高 {}", "最低 {}"], "wifi": ["Wi-Fi", "连接网络"], "rules": ["房屋守则", "简单守则"], "car": ["停车", "停车位置"], "call": ["紧急情况", "需要时寻求帮助"], "star": ["推荐", "吃喝玩乐"], "bag": ["附加服务", "为入住增添服务"]},
+  ja: {"n": "日本語", "loc": "ja-JP", "hi": ["おはようございます", "こんにちは", "こんばんは"], "sep": "、", "w": "ようこそ！湖畔でゆったりとお過ごしください。", "out": "チェックアウト", "today": "本日", "tap": "画面をタップするとガイドが開きます", "back": "待機画面に戻る", "stay": "ご滞在はいかがでしたか？", "scan": "スキャンしてガイドを見る", "by": "Powered by NovaWelo", "wx": ["現在 {}", "最高 {}", "最低 {}"], "wifi": ["Wi-Fi", "インターネットに接続"], "rules": ["ハウスルール", "簡単なルール"], "car": ["駐車場", "駐車場所"], "call": ["緊急時", "困ったときは"], "star": ["おすすめ", "食べる・巡る・楽しむ"], "bag": ["オプション", "ご滞在をもっと快適に"]},
+  ko: {"n": "한국어", "loc": "ko-KR", "hi": ["좋은 아침입니다", "안녕하세요", "좋은 저녁입니다"], "sep": ",", "w": "환영합니다! 호숫가에서 편안한 시간 보내시기 바랍니다.", "out": "체크아웃", "today": "오늘", "tap": "화면을 누르면 가이드가 열립니다", "back": "대기 화면으로 돌아가기", "stay": "숙박은 어떠셨나요?", "scan": "스캔하여 가이드 보기", "by": "Powered by NovaWelo", "wx": ["현재 {}", "최고 {}", "최저 {}"], "wifi": ["와이파이", "인터넷 연결하기"], "rules": ["숙소 이용 규칙", "간단한 이용 규칙"], "car": ["주차", "주차할 곳"], "call": ["긴급 상황", "도움이 필요할 때"], "star": ["추천 장소", "먹고, 보고, 즐기기"], "bag": ["추가 서비스", "숙박을 더 즐겁게"]}
 };
 const ORDER = ['wifi', 'rules', 'car', 'call', 'star', 'bag'];
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -24,22 +28,22 @@ const BODY = {
   clock: list(['Load the dishwasher and start it', 'Leave the keys on the kitchen counter', 'Close the windows and lock the door'])
 };
 
-const fresh = () => ({view: 'std', lang: 'en', home: 'Lakeview Cottage', name: 'Emma', w: null, out: '11:00 AM', now: null, off: null, rate: -1, last: false, dim: false, hot: ''});
+const fresh = () => ({view: 'std', lang: 'en', home: 'Lakeview Cottage', name: 'Emma', w: null, out: '11:00 AM', now: null, off: null, rate: -1, last: false, dim: false, hot: '', wx: [19, 22, 11]});
 function screen(s) {
   const L = LANG[s.lang], now = s.now || new Date(), h = now.getHours();
   const time = `${h % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}<small>${h < 12 ? 'AM' : 'PM'}</small>`;
   const day = d => d.toLocaleDateString(L.loc, {weekday: 'short', month: 'short', day: 'numeric'});
   const date = now.toLocaleDateString(L.loc, {weekday: 'long', month: 'long', day: 'numeric'});
   const off = s.off || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
-  const hi = L.hi[h < 12 ? 0 : h < 18 ? 1 : 2] + (s.name ? (s.lang === 'zh' ? '，' : ',') : ''), out = s.last ? L.today : day(off);
+  const hi = L.hi[h < 12 ? 0 : h < 18 ? 1 : 2] + (s.name ? L.sep : ''), out = s.last ? L.today : day(off);
   const pn = `<div class="pn">${esc(s.home)}</div>`, by = `<div class="pw">${ic('home')}${L.by}</div>`, w = esc(s.w ?? L.w);
   let v;
-  if (s.view === 'std') v = `<div class="v std">${pn}<div class="hr"></div>
+  if (s.view === 'std') v = `<div class="v std" lang="${s.lang}">${pn}<div class="hr"></div>
     <div class="l"><div class="hi">${hi}<em>${esc(s.name)}</em></div><div class="w">${w}</div><div class="o">${L.out} <b>${out} · ${s.out}</b></div></div>
-    <div class="r"><div class="d">${date}</div><div class="t">${time}</div>${s.last ? `<div class="pill stars">${L.stay}${[0, 1, 2, 3, 4].map(i => `<svg class="${i <= s.rate ? 'f' : ''}"><use href="#star"/></svg>`).join('')}</div>` : ''}</div>
+    <div class="r"><div class="d">${date}</div><div class="t">${time}</div><div class="wx">${ic('cloud')}${L.wx.map((x, i) => x.replace('{}', s.wx[i] + '°')).join('<i>·</i>')}</div>${s.last ? `<div class="pill stars">${L.stay}${[0, 1, 2, 3, 4].map(i => `<svg class="${i <= s.rate ? 'f' : ''}"><use href="#star"/></svg>`).join('')}</div>` : ''}</div>
     <button class="pill tap" data-go="gd">${ic('book')}<i></i>${L.tap}${ic('next')}</button>${by}
-    <div class="code"><img src="assets/qr-site.svg" alt=""><span>${L.scan || LANG.en.scan}</span></div></div>`;
-  else if (s.view === 'gd' || s.view === 'menu') v = `<div class="v gd"><div class="l">${pn}<div class="t">${time}</div><div class="d">${date}</div><div class="hi">${hi} ${esc(s.name)}</div><div class="w">${w}</div></div>
+    <div class="code"><img src="assets/qr-site.svg" alt=""><span>${L.scan}</span></div></div>`;
+  else if (s.view === 'gd' || s.view === 'menu') v = `<div class="v gd" lang="${s.lang}"><div class="l">${pn}<div class="t">${time}</div><div class="d">${date}</div><div class="hi">${hi} ${esc(s.name)}</div><div class="w">${w}</div></div>
     <div class="r"><button class="out" data-go="clock">${ic('clock')}<span>${L.out} ${out}<b>${s.out}</b></span><span class="e">${ic('next')}</span></button>
     <div class="tiles">${ORDER.map(k => `<button class="tile${s.hot === k ? ' hot' : ''}" data-go="${k}"><span class="disc">${ic(k)}</span><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><span class="e">${ic('next')}</span></button>`).join('')}</div>
     <div class="foot"><button class="pill" data-go="std">${ic('moon')}${L.back}</button><button class="pill" data-go="menu" aria-label="Language">${ic('globe')}</button></div></div>${by}</div>
@@ -88,7 +92,7 @@ const stay = $('#stay'), arts = [...stay.querySelectorAll('article')];
 const at = (d, h, m) => new Date(2026, 5, d, h, m); // a Thursday-to-Tuesday stay in June 2026
 const base = {...fresh(), off: at(9, 11, 0)};
 const SCENE = [
-  {now: at(4, 15, 0)}, {view: 'wifi', now: at(4, 15, 5)}, {view: 'gd', now: at(5, 18, 40)}, {now: at(5, 22, 0), dim: true}, {now: at(9, 9, 58), last: true, rate: 4}
+  {now: at(4, 15, 0)}, {view: 'wifi', now: at(4, 15, 5)}, {view: 'gd', now: at(5, 18, 40)}, {now: at(5, 22, 0), dim: true, wx: [13, 21, 11]}, {now: at(9, 9, 58), last: true, rate: 4, wx: [16, 24, 12]}
 ];
 /* all five screens are there from the start, one over the other; scrolling slides the next one up, so two screens never show through each other */
 $('#story').inert = true;
@@ -101,12 +105,12 @@ $('#float').innerHTML = [
 ].join('');
 const floats = [...$('#float').children];
 /* Friday's guide goes round its languages while it is the one on show */
-const tongues = ['en', 'fr', 'es', 'zh'].map(lang => { const t = document.createElement('template'); t.innerHTML = screen({...base, ...SCENE[2], lang}); return t.content.firstElementChild; });
+const tongues = Object.keys(LANG).map(lang => { const t = document.createElement('template'); t.innerHTML = screen({...base, ...SCENE[2], lang}); return t.content.firstElementChild; });
 layers[2].querySelector('.v').replaceWith(tongues[1]);
 let tick, turn = 1;
 function talk(on) {
   if (!on) { clearInterval(tick); tick = 0; }
-  else if (!tick && !still.matches) tick = setInterval(() => { const old = [...layers[2].querySelectorAll('.v')]; const next = tongues[++turn % 4]; next.classList.add('in'); layers[2].append(next); setTimeout(() => old.forEach(o => o !== next && o.remove()), 800); }, 2300);
+  else if (!tick && !still.matches) tick = setInterval(() => { const old = [...layers[2].querySelectorAll('.v')]; const next = tongues[++turn % tongues.length]; next.classList.add('in'); layers[2].append(next); setTimeout(() => old.forEach(o => o !== next && o.remove()), 800); }, 2300);
 }
 /* Sun and moon follow the scroll, as shares of the sky: [step, x, y]. The sun is high at arrival,
    sets behind the hills on Friday, and is up again on the other side on the last day. */
