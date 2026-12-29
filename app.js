@@ -67,12 +67,17 @@ function device(el) {
 /* the hero tablet: a visitor drives it, and it goes back to standby when idle, as the app does */
 const demo = device($('#demo'));
 let idle;
+/* an invitation on the tablet itself, until it is first tapped */
+const demoEl = $('#demo');
+demoEl.classList.add('new');
+demoEl.insertAdjacentHTML('beforeend', `<div class="touch" aria-hidden="true">${ic('hand')}Tap to try it</div>`);
 $('#demo').addEventListener('click', e => {
   const b = e.target.closest('button'), s = demo.s;
   if (b?.dataset.lang) { s.lang = b.dataset.lang; s.view = 'gd'; }
   else if (b) s.view = b.dataset.go;
   else if (s.view === 'std' || s.view === 'menu') s.view = 'gd';
   else return;
+  demoEl.classList.remove('new');
   const keep = $('#demo').contains(document.activeElement);
   demo.draw();
   if (keep) $('#demo button')?.focus({preventScroll: true});
