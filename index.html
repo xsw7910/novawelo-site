@@ -18,8 +18,14 @@
 <link rel="preload" href="assets/fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/room.webp" as="image" media="(max-width:1000px)">
 <link rel="preload" href="assets/room-wide.webp" as="image" media="(min-width:1001px)">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NovaWelo","applicationCategory":"TravelApplication","operatingSystem":"Android, Fire OS","url":"https://novawelo.novaaistudio.ca/","publisher":{"@type":"Organization","name":"NovaAI Studio"}}</script>
+<script>
+  // Keep links to the original homepage toolkit section working.
+  if (location.hash === "#free-host-toolkit") {
+    location.replace("/resources/" + location.search);
+  }
+</script>
 </head>
 <body>
 
@@ -60,7 +66,7 @@
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.novaaistudio.guest_tablet_app"><img src="assets/badge-google-play.svg" alt="Get it on Google Play" height="56"></a>
       <a class="badge" href="https://www.amazon.com/gp/mas/dl/android?p=com.novaaistudio.guest_tablet_app"><img src="assets/badge-amazon-appstore.png" alt="Available at Amazon Appstore, for Fire tablets" height="56"></a>
     </p>
-    <a class="toolkit-entry" href="#free-host-toolkit">Free printable host templates <span aria-hidden="true">↓</span></a>
+    <a class="toolkit-entry" id="free-host-toolkit" href="/resources/">Free Host Toolkit <span aria-hidden="true">→</span></a>
   </div>
   <div class="heroDevice">
     <div class="tablet" id="demo" role="group" aria-label="Working demo of the guest display"></div>
@@ -141,35 +147,6 @@
   </div>
 </section>
 
-<section class="toolkit" id="free-host-toolkit" aria-labelledby="toolkit-title">
-  <div class="wrap">
-    <div class="toolkit-heading">
-      <p class="toolkit-kicker">FREE RESOURCES FOR VACATION RENTAL HOSTS</p>
-      <h2 id="toolkit-title">Free Host Toolkit</h2>
-      <p>Get three practical templates for a smoother guest stay, from check-in to checkout. Print the PDF or customize the editable Word file. No signup or payment required.</p>
-    </div>
-    <div class="toolkit-grid">
-      <article>
-        <img src="resources/host-toolkit-preview-1.webp" alt="Preview of the guest arrival checklist" loading="lazy" width="420" height="544">
-        <div><h3>Guest check-in checklist</h3><p>12 practical steps to prepare your property and welcome guests.</p></div>
-      </article>
-      <article>
-        <img src="resources/host-toolkit-preview-2.webp" alt="Preview of the guest Wi-Fi sign with a QR placeholder" loading="lazy" width="420" height="544">
-        <div><h3>Guest Wi-Fi sign</h3><p>Add your guest network details and replace the placeholder with your own Wi-Fi QR code.</p></div>
-      </article>
-      <article>
-        <img src="resources/host-toolkit-preview-3.webp" alt="Preview of the checkout instructions template" loading="lazy" width="420" height="544">
-        <div><h3>Checkout instructions</h3><p>Make departure easy with a friendly, customizable checklist.</p></div>
-      </article>
-    </div>
-    <div class="toolkit-downloads">
-      <a class="btn dark" href="resources/NovaWelo_Free_Host_Toolkit.pdf" download>Download PDF</a>
-      <a class="btn line" href="resources/NovaWelo_Free_Host_Toolkit.docx" download>Download Word</a>
-    </div>
-    <p class="toolkit-note">Want a digital guest guide instead? <a href="#demo">Try the interactive NovaWelo demo.</a></p>
-  </div>
-</section>
-
 <section class="price" id="price">
   <div class="wrap">
     <div class="deal"><h2>Pay once. Welcome guests for good.</h2>
@@ -208,7 +185,7 @@
 
 <footer><div class="wrap">
   <a class="logo" href="#top"><img src="assets/icon.png" alt="" width="36" height="36">NovaWelo</a>
-  <p><a href="#free-host-toolkit">Free Host Toolkit</a><a href="https://tally.so/r/9NlOYp">Support</a><a href="privacy-google.html">Privacy policy</a><a href="terms.html">Terms</a></p>
+  <p><a href="/resources/">Free Host Toolkit</a><a href="https://tally.so/r/9NlOYp">Support</a><a href="privacy-google.html">Privacy policy</a><a href="terms.html">Terms</a></p>
   <small>© 2026 NovaAI Studio. Google Play and the Google Play logo are trademarks of Google LLC. Airbnb, Vrbo, Amazon and all related logos are trademarks of their owners. None of them is affiliated with NovaWelo. Moon map: USGS.</small>
 </div></footer>
 <script src="app.js?v=4"></script>
