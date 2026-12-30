@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/room.webp" as="image" media="(max-width:1000px)">
 <link rel="preload" href="assets/room-wide.webp" as="image" media="(min-width:1001px)">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NovaWelo","applicationCategory":"TravelApplication","operatingSystem":"Android, Fire OS","url":"https://novawelo.novaaistudio.ca/","publisher":{"@type":"Organization","name":"NovaAI Studio"}}</script>
 <script>
   // Keep links to the original homepage toolkit section working.
@@ -74,7 +74,7 @@
   <div class="room" aria-hidden="true"></div>
   <div class="heroText">
     <h1><span class="kick">Tablet guest guide for Airbnb and vacation rentals</span> The guest guide that lives in the room</h1>
-    <p>Turn a tablet into the welcome screen of your rental: Wi-Fi, checkout, house rules and local tips, one tap away.</p>
+    <p>Wi-Fi, checkout, house rules and local tips.</p>
     <ul class="perks" aria-label="At a glance"><li><svg aria-hidden="true"><use href="#tick"/></svg>Android &amp; Fire tablets</li><li><svg aria-hidden="true"><use href="#tick"/></svg>7-day free trial</li><li><svg aria-hidden="true"><use href="#tick"/></svg>One-time purchase</li><li><svg aria-hidden="true"><use href="#tick"/></svg>No subscription</li></ul>
     <a class="btn gold try" href="#demo"><svg aria-hidden="true"><use href="#hand"/></svg>Try Interactive Demo</a>
     <p class="cta">
@@ -89,7 +89,7 @@
   <div class="heroDevice">
     <div class="tablet" id="demo" role="group" aria-label="Working demo of the guest display"></div>
   </div>
-  <p class="hint">Go on, tap the tablet. It works. <span>Sample home and guest.</span></p>
+  <p class="hint"><span>Sample home and guest.</span></p>
 </section>
 
 <section class="asks" aria-labelledby="asksT">
@@ -115,17 +115,17 @@
     </div>
   </div>
   <div class="steps">
-    <article data-s="0"><div><p class="when">Thursday, 3 PM</p><h2>It knows who’s arriving</h2><p>Connect your calendar from Airbnb, Booking.com, Vrbo or another site, and each booking’s dates fill in by themselves. Add a first name, and that guest is greeted until checkout.</p></div></article>
-    <article data-s="1"><div><p class="when">3:05 PM</p><h2>Online before the bags are down</h2><p>Guests point their phone at the code and join your Wi-Fi. Nobody spells out a password.</p></div></article>
-    <article data-s="2"><div><p class="when">Friday evening</p><h2>In their own language</h2><p>One tap switches the guide between eight languages. NovaWelo translates what you wrote, and your own wording always wins.</p></div></article>
-    <article data-s="3"><div><p class="when">10 PM</p><h2>It dims when they do</h2><p>The welcome screen turns itself down until 7 AM, so nobody sleeps beside a bright panel. A touch brings it back.</p></div></article>
-    <article data-s="4"><div><p class="when">Tuesday, checkout day</p><h2>One last question, at the right moment</h2><p>“How was your stay?” The answer comes privately to you, and a code opens your public review page on the guest’s phone.</p></div></article>
+    <article data-s="0"><div><p class="when">Thursday, 3 PM</p><h2>It knows who’s arriving</h2><p>Bookings come in from your Airbnb, Vrbo or Booking.com calendar.</p></div></article>
+    <article data-s="1"><div><p class="when">3:05 PM</p><h2>Online before the bags are down</h2><p>One scan joins your Wi-Fi.</p></div></article>
+    <article data-s="2"><div><p class="when">Friday evening</p><h2>In their own language</h2><p>Eight languages, one tap.</p></div></article>
+    <article data-s="3"><div><p class="when">10 PM</p><h2>It dims when they do</h2><p>A touch brings it back.</p></div></article>
+    <article data-s="4"><div><p class="when">Tuesday, checkout day</p><h2>One last question, at the right moment</h2><p>You get a private rating. A code opens your review page.</p></div></article>
   </div>
 </section>
 
 <section class="edit" id="edit">
   <div class="wrap">
-    <div class="head"><h2>Edit on your phone. See it on the tablet.</h2><p>Try it: change the name or the welcome. In the app, a saved change reaches the tablet on its own. No phone at hand? Edit on the tablet itself.</p></div>
+    <div class="head"><h2>Edit on your phone. See it on the tablet.</h2><p>Try it: change the name or the welcome.</p></div>
     <div class="duo">
       <form class="phone" id="form" onsubmit="return false">
         <div class="pbar"><svg><use href="#back"/></svg><b id="ptitle">Lakeview Cottage</b></div>
@@ -143,13 +143,13 @@
 
 <section class="real" id="real">
   <div class="wrap">
-    <h2>Four ordinary moments, on the real app</h2>
-    <p class="lead">These are screens from NovaWelo itself, with a sample home and guest.</p>
+    <h2>The real app, on an ordinary day</h2>
+    <p class="lead">Sample home and guest.</p>
     <div class="moments">
-      <article><figure><img src="assets/help/index.webp" alt="The guide on a tablet, with cards for WiFi, arrival, house rules, parking, emergency, recommendations and extras" width="1200" height="750" loading="lazy"></figure><h3>9 PM: where do we park?</h3><p>Your guests tap Parking on the tablet. Your phone stays quiet.</p></article>
-      <article><figure><img src="assets/help/extras.webp" alt="The extras section on a tablet, with late checkout for 30 dollars and a kayak for 45 dollars" width="1200" height="750" loading="lazy"></figure><h3>They would love to stay until 2</h3><p>Late checkout is in Extras, at your price. They scan the code and pay on their phone.</p></article>
-      <article><figure><img src="assets/help/cleaning.webp" alt="The cleaning checklist on a tablet, with two of six tasks done" width="1200" height="750" loading="lazy"></figure><h3>One guest leaves, the next is coming</h3><p>Your cleaner ticks off the list on the tablet and taps Finished. You see that the home is ready.</p></article>
-      <article class="tall"><figure><img src="assets/help/sections.webp" alt="The guide’s sections in the host’s app on a phone, each with show, edit and delete" width="720" height="1303" loading="lazy"></figure><h3>The parking spot changed, and you are not there</h3><p>Edit the section on your phone. The tablet in the home picks up the change on its own.</p></article>
+      <article><figure><img src="assets/help/index.webp" alt="The guide on a tablet, with cards for WiFi, arrival, house rules, parking, emergency, recommendations and extras" width="1200" height="750" loading="lazy"></figure><h3>9 PM: where do we park?</h3><p>It’s on the tablet. Your phone stays quiet.</p></article>
+      <article><figure><img src="assets/help/extras.webp" alt="The extras section on a tablet, with late checkout for 30 dollars and a kayak for 45 dollars" width="1200" height="750" loading="lazy"></figure><h3>Late checkout, sold for you</h3><p>Your price, your payment link.</p></article>
+      <article><figure><img src="assets/help/cleaning.webp" alt="The cleaning checklist on a tablet, with two of six tasks done" width="1200" height="750" loading="lazy"></figure><h3>Your cleaner has a checklist</h3><p>You see when the home is ready.</p></article>
+      <article class="tall"><figure><img src="assets/help/sections.webp" alt="The guide’s sections in the host’s app on a phone, each with show, edit and delete" width="720" height="1303" loading="lazy"></figure><h3>Change it from anywhere</h3><p>Edit on your phone. The tablet follows.</p></article>
     </div>
   </div>
 </section>
@@ -158,30 +158,22 @@
     <h2>Built for homes, not hotels</h2>
     <div class="big">
       <article class="take">
-        <div><h3>The guide goes out the door too</h3><p>Send it before they travel, with directions and how to get in. Each guest can have a link that ends after checkout. Nothing to install, and your Wi-Fi details stay off it.</p></div>
+        <div><h3>The guide goes out the door too</h3><p>Send each guest a link before they travel. Nothing to install.</p></div>
         <div class="mini" aria-hidden="true"><b>Lakeview Cottage</b><i>Checkout is at 11:00 AM</i><span class="open">Arrival<small>Turn left after the red barn. The cottage is the last house before the lake.</small></span><span>House rules</span><span>Parking</span><span>Emergency</span><span>Recommendations</span><span>Extras</span></div>
       </article>
-      <article class="sell">
-        <div><h3>Late checkout, sold while you sleep</h3><p>List extras with a price and your own payment link. Guests scan and pay on their phone, straight to you.</p></div>
-        <ul aria-label="Sample extras"><li><b>Late checkout</b><span>$30</span></li><li><b>Kayak for the day</b><span>$45</span></li><li><b>Firewood bundle</b><span>$12</span></li></ul>
-      </article>
-      <article class="tidy">
-        <ul aria-label="Sample checklist"><li class="ok"><svg aria-hidden="true"><use href="#tick"/></svg>Change the beds and towels</li><li class="ok"><svg aria-hidden="true"><use href="#tick"/></svg>Clean the bathroom</li><li><svg aria-hidden="true"></svg>Take out the trash</li></ul>
-        <div><h3>Your cleaner has a side door</h3><p>A PIN of their own opens a checklist on the tablet, and nothing else. You see when the home is ready.</p></div>
-      </article>
       <article class="tell">
-        <div><h3>It tells you when something needs you</h3><p>Your phone hears about a silent tablet, a low battery, an unhappy guest or a finished cleaning.</p></div>
+        <div><h3>It tells you when something needs you</h3><p>A silent tablet, a low battery, an unhappy guest.</p></div>
         <div class="note" aria-hidden="true"><img src="assets/icon.png" alt="" width="40" height="40"><span><b>Cleaning finished</b>Tap to see the checklist.</span></div>
         <small>Android phones, with NovaWelo from Google Play.</small>
       </article>
     </div>
     <dl class="facts">
-      <div><dt>Keeps going offline</dt><dd>After its first sync, the guide stays up when the internet doesn’t.</dd></div>
-      <div><dt>Comes back after a restart</dt><dd>Allow it once, and the guide reopens by itself when the tablet restarts.</dd></div>
-      <div><dt>Locked to the guide</dt><dd>Leaving the display takes your PIN, so guests stay out of your settings.</dd></div>
-      <div><dt>Doesn’t watch or listen</dt><dd>No camera, microphone or location access, and no ads.</dd></div>
-      <div><dt>More than one home</dt><dd>Run every property from one phone. Start the next guide as a copy of the last.</dd></div>
-      <div><dt>Knows the weather</dt><dd>Pick your town, and today’s forecast sits beside the clock.</dd></div>
+      <div><dt>Keeps going offline</dt><dd>After the first sync.</dd></div>
+      <div><dt>Comes back after a restart</dt><dd>Allow it once in the app.</dd></div>
+      <div><dt>Locked to the guide</dt><dd>Only your PIN opens the settings.</dd></div>
+      <div><dt>Doesn’t watch or listen</dt><dd>No camera, microphone, location or ads.</dd></div>
+      <div><dt>More than one home</dt><dd>Run every property from one phone.</dd></div>
+      <div><dt>Knows the weather</dt><dd>Today’s forecast, beside the clock.</dd></div>
     </dl>
   </div>
 </section>
@@ -190,14 +182,14 @@
   <div class="wrap">
     <div class="deal"><h2>Pay once. Welcome guests for good.</h2>
       <p class="huge"><b>7 days</b> free, with everything on</p>
-      <p>Then one purchase unlocks NovaWelo for life, for every property and device you have. No subscription. The app shows the price in your currency.</p>
+      <p>Then one purchase, for every property and device you have. No subscription.</p>
       <a class="btn dark" href="#get">Start the free trial</a></div>
     <div class="start"><h3>One tablet is enough</h3>
-    <p>Write and show the guide on the same tablet, or run the tablet from your phone.</p>
+    <p>Or run it from your phone.</p>
     <ol class="setup" aria-label="Setting up">
-      <li><h3>Write your guide</h3><p>Install NovaWelo on the tablet or on your phone, add your property and fill in the sections.</p></li>
-      <li><h3>Show it on the tablet</h3><p><b>Same tablet:</b> tap Show on this device, then Start display. Your PIN takes you back to editing.</p><p><b>From your phone:</b> install NovaWelo on the tablet too, choose Display Mode and enter the short code from your phone.</p></li>
-      <li><h3>Put it where guests look</h3><p>By the door or on the kitchen counter, upright or on its side, plugged in.</p></li>
+      <li><h3>Write your guide</h3><p>On the tablet or on your phone.</p></li>
+      <li><h3>Show it on the tablet</h3><p>Same tablet: tap Show on this device. Another one: enter the code from your phone.</p></li>
+      <li><h3>Put it where guests look</h3><p>By the door or on the kitchen counter.</p></li>
     </ol></div>
   </div>
 </section>
@@ -206,7 +198,7 @@
   <div class="wrap">
     <h2>Before you ask</h2>
     <div>
-      <details open><summary>Which devices does it run on?</summary><p>Android phones and tablets through Google Play, and Amazon Fire tablets through the Amazon Appstore. Guests can open the phone guide on any phone, iPhone included.</p></details>
+      <details><summary>Which devices does it run on?</summary><p>Android phones and tablets through Google Play, and Amazon Fire tablets through the Amazon Appstore. Guests can open the phone guide on any phone, iPhone included.</p></details>
       <details><summary>Do I need a phone as well as a tablet?</summary><p>No. One tablet can do both: you edit the guide on it, then it shows the guide to guests behind your PIN. With NovaWelo on an Android phone too, you can change the guide from anywhere.</p></details>
       <details><summary>Do my guests need the app?</summary><p>No. They tap the tablet, or scan its code and read the guide in their phone’s browser.</p></details>
       <details><summary>What happens when the trial ends?</summary><p>Your guides are kept. Editing pauses and the displays show a paused screen until you unlock.</p></details>
