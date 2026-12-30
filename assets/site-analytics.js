@@ -35,7 +35,7 @@
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);tag.referrerPolicy='no-referrer';document.head.append(tag);
   }
   const banner=document.createElement('section');banner.className='analytics-banner';banner.hidden=true;banner.setAttribute('aria-label','Website analytics preferences');
-  banner.innerHTML='<strong>Help improve our website?</strong><p>Optional Google Analytics measures website visits, toolkit downloads and app-store clicks. You can use all site features without it. <a href="/website-privacy/">Website privacy</a>.</p><div class="actions"><button type="button" class="btn dark" data-consent="allow">Allow analytics</button><button type="button" class="btn line" data-consent="decline">Decline analytics</button></div>';
+  banner.innerHTML='<strong>Help improve our website?</strong><p><span class="short">Allow optional Google Analytics?</span><span class="full">Optional Google Analytics measures website visits, toolkit downloads and app-store clicks. You can use all site features without it.</span> <a href="/website-privacy/">Website privacy</a>.</p><div class="actions"><button type="button" class="btn dark" data-consent="allow">Allow<span> analytics</span></button><button type="button" class="btn line" data-consent="decline">Decline<span> analytics</span></button></div>';
   document.body.append(banner);
   function decline(){
     write('declined'); banner.hidden=true; window['ga-disable-'+id]=true;
