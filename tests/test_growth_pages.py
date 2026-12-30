@@ -3,6 +3,12 @@ import os, contextlib, functools, http.server, pathlib, threading, unittest, xml
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ['/guides/airbnb-guest-guide-tablet/', '/guides/fire-tablet-guest-guide/', '/guides/airbnb-welcome-book-template/', '/tools/wifi-qr-code/', '/tools/checkout-instructions/']
+NEW_GUIDES = {
+    '/guides/airbnb-house-rules-template/': 'NovaWelo_House_Rules_Template',
+    '/guides/vacation-rental-parking-instructions-template/': 'NovaWelo_Parking_Instructions_Template',
+    '/guides/reduce-repetitive-guest-questions/': 'NovaWelo_Guest_Questions_Checklist',
+}
+PAGES += list(NEW_GUIDES)
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -37,6 +43,25 @@ class SiteTests(unittest.TestCase):
         for path in PAGES: self.assertGreater(self.page.locator(f'a[href="{path}"]').count(),0)
         self.assertEqual(self.page.locator('a[href="NovaWelo_Free_Host_Toolkit.pdf"]').count(),1)
         self.assertEqual(self.page.locator('a[href="NovaWelo_Free_Host_Toolkit.docx"]').count(),1)
+    def test_new_guides_downloads_and_desktop(self):
+        for path, file_stem in NEW_GUIDES.items():
+            for size in ({'width': 390, 'height': 844}, {'width': 1440, 'height': 1000}):
+                self.page.set_viewport_size(size)
+                self.visit('/resources/')
+                self.page.locator(f'a[href="{path}"]').click()
+                self.assertEqual(self.page.url, self.origin+path)
+                self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'))
+                self.assertGreater(self.page.locator('a[href="/#demo"]').count(), 0)
+                self.assertGreater(self.page.locator('a[href="/resources/"]').count(), 0)
+            for extension, signature in (('pdf', b'%PDF-'), ('docx', b'PK')):
+                filename = f'{file_stem}.{extension}'
+                with self.page.expect_download() as dl:
+                    self.page.locator(f'a[download][href="/resources/{filename}"]').click()
+                self.assertEqual(dl.value.suggested_filename, filename)
+                contents = pathlib.Path(dl.value.path()).read_bytes()
+                self.assertGreater(len(contents), 1000)
+                self.assertTrue(contents.startswith(signature))
+                self.assertEqual(contents, (ROOT / 'resources' / filename).read_bytes())
     def test_wifi_generator_local_download(self):
         requests=[]
         self.page.on('request', lambda r: requests.append(r.url))
