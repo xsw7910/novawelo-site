@@ -78,6 +78,8 @@ function device(el) {
 /* the hero tablet: a visitor drives it, and it goes back to standby when idle, as the app does */
 const demo = device($('#demo'));
 let idle;
+/* for the optional website statistics: which part of the demo was used, never what was typed */
+const tell = (part, what) => document.dispatchEvent(new CustomEvent('novawelo:demo', {detail: {part, what}}));
 /* an invitation on the tablet itself, until it is first tapped */
 const demoEl = $('#demo');
 demoEl.classList.add('new');
@@ -90,6 +92,7 @@ $('#demo').addEventListener('click', e => {
   else if (s.view === 'menu') s.view = s.under;
   else return;
   demoEl.classList.remove('new');
+  if (b?.dataset.lang) tell('language', s.lang); else if (s.view !== 'menu') tell('screen', s.view);
   const keep = $('#demo').contains(document.activeElement);
   demo.draw();
   if (keep) $('#demo button')?.focus({preventScroll: true});
@@ -184,5 +187,5 @@ const sync = () => {
   Object.assign(live.s, {home: $('#fHome').value.trim() || 'Your property', name: $('#fName').value.trim(), w: $('#fWel').value, out: $('#fOut').value});
   $('#ptitle').textContent = live.s.home; live.draw();
 };
-$('#form').addEventListener('input', sync); sync();
+$('#form').addEventListener('input', () => { sync(); tell('edit', 'preview'); }); sync();
 }

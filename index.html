@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Airbnb &amp; Vacation Rental Tablet Guest Guide | NovaWelo</title>
+<title>Digital Guest Guide for Airbnb &amp; Vacation Rentals | NovaWelo</title>
 <meta name="claude:search" content="Product website for NovaWelo, an app that turns a tablet into a digital guest guide for vacation rentals. Visitors tap through a working demo tablet, scroll through one guest's stay as the sun sets and rises, type into a phone and watch the tablet change, then follow links to the app stores. Deep green and gold, with a sunlit living room at the top. Also: landing page, promo site, marketing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="NovaWelo turns a tablet into the guest guide for your Airbnb or vacation rental: Wi-Fi, checkout, house rules and local tips, one tap away. Free for 7 days, then one payment.">
 <meta name="theme-color" content="#0d2b2b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NovaWelo: the tablet guest guide for Airbnb and vacation rentals">
+<meta property="og:title" content="Digital Guest Guide for Airbnb &amp; Vacation Rentals | NovaWelo">
 <meta property="og:description" content="Turn a tablet into a welcome screen for your vacation rental. Edit it from your phone.">
 <meta property="og:image" content="https://novawelo.novaaistudio.ca/assets/share.jpg">
 <meta property="og:url" content="https://novawelo.novaaistudio.ca/">
@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/room.webp" as="image" media="(max-width:1000px)">
 <link rel="preload" href="assets/room-wide.webp" as="image" media="(min-width:1001px)">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NovaWelo","applicationCategory":"TravelApplication","operatingSystem":"Android, Fire OS","url":"https://novawelo.novaaistudio.ca/","publisher":{"@type":"Organization","name":"NovaAI Studio"}}</script>
 <script>
   // Keep links to the original homepage toolkit section working.
@@ -35,7 +35,7 @@
 .launch-badge-dot{width:8px;height:8px;border-radius:50%;background:#d84921;flex:none}
 @media(min-width:1001px){.hero-links{justify-content:flex-start}}
 </style>
-<script defer src="/assets/site-analytics.js?v=2"></script>
+<script defer src="/assets/site-analytics.js?v=3"></script>
 </head>
 <body>
 
@@ -74,7 +74,9 @@
   <div class="room" aria-hidden="true"></div>
   <div class="heroText">
     <h1><span class="kick">Tablet guest guide for Airbnb and vacation rentals</span> The guest guide that lives in the room</h1>
-    <p>NovaWelo turns a tablet into a welcome screen for your vacation rental. Wi-Fi, checkout, house rules and local tips, one tap away.</p>
+    <p>Turn a tablet into the welcome screen of your rental: Wi-Fi, checkout, house rules and local tips, one tap away.</p>
+    <ul class="perks" aria-label="At a glance"><li><svg aria-hidden="true"><use href="#tick"/></svg>Android &amp; Fire tablets</li><li><svg aria-hidden="true"><use href="#tick"/></svg>7-day free trial</li><li><svg aria-hidden="true"><use href="#tick"/></svg>One-time purchase</li><li><svg aria-hidden="true"><use href="#tick"/></svg>No subscription</li></ul>
+    <a class="btn gold try" href="#demo"><svg aria-hidden="true"><use href="#hand"/></svg>Try Interactive Demo</a>
     <p class="cta">
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.novaaistudio.guest_tablet_app"><img src="assets/badge-google-play.svg" alt="Get it on Google Play" height="56"></a>
       <a class="badge" href="https://www.amazon.com/gp/mas/dl/android?p=com.novaaistudio.guest_tablet_app"><img src="assets/badge-amazon-appstore.png" alt="Available at Amazon Appstore, for Fire tablets" height="56"></a>
@@ -123,7 +125,7 @@
 
 <section class="edit" id="edit">
   <div class="wrap">
-    <div class="head"><h2>Edit on your phone. See it on the tablet.</h2><p>Try it: change the name or the welcome. In the app, a saved change reaches the tablet on its own.</p></div>
+    <div class="head"><h2>Edit on your phone. See it on the tablet.</h2><p>Try it: change the name or the welcome. In the app, a saved change reaches the tablet on its own. No phone at hand? Edit on the tablet itself.</p></div>
     <div class="duo">
       <form class="phone" id="form" onsubmit="return false">
         <div class="pbar"><svg><use href="#back"/></svg><b id="ptitle">Lakeview Cottage</b></div>
@@ -139,6 +141,18 @@
   </div>
 </section>
 
+<section class="real" id="real">
+  <div class="wrap">
+    <h2>Four ordinary moments, on the real app</h2>
+    <p class="lead">These are screens from NovaWelo itself, with a sample home and guest.</p>
+    <div class="moments">
+      <article><figure><img src="assets/help/index.webp" alt="The guide on a tablet, with cards for WiFi, arrival, house rules, parking, emergency, recommendations and extras" width="1200" height="750" loading="lazy"></figure><h3>9 PM: where do we park?</h3><p>Your guests tap Parking on the tablet. Your phone stays quiet.</p></article>
+      <article><figure><img src="assets/help/extras.webp" alt="The extras section on a tablet, with late checkout for 30 dollars and a kayak for 45 dollars" width="1200" height="750" loading="lazy"></figure><h3>They would love to stay until 2</h3><p>Late checkout is in Extras, at your price. They scan the code and pay on their phone.</p></article>
+      <article><figure><img src="assets/help/cleaning.webp" alt="The cleaning checklist on a tablet, with two of six tasks done" width="1200" height="750" loading="lazy"></figure><h3>One guest leaves, the next is coming</h3><p>Your cleaner ticks off the list on the tablet and taps Finished. You see that the home is ready.</p></article>
+      <article class="tall"><figure><img src="assets/help/sections.webp" alt="The guide’s sections in the host’s app on a phone, each with show, edit and delete" width="720" height="1303" loading="lazy"></figure><h3>The parking spot changed, and you are not there</h3><p>Edit the section on your phone. The tablet in the home picks up the change on its own.</p></article>
+    </div>
+  </div>
+</section>
 <section class="features" id="features">
   <div class="wrap">
     <h2>Built for homes, not hotels</h2>
@@ -178,11 +192,13 @@
       <p class="huge"><b>7 days</b> free, with everything on</p>
       <p>Then one purchase unlocks NovaWelo for life, for every property and device you have. No subscription. The app shows the price in your currency.</p>
       <a class="btn dark" href="#get">Start the free trial</a></div>
+    <div class="start"><h3>One tablet is enough</h3>
+    <p>Write and show the guide on the same tablet, or run the tablet from your phone.</p>
     <ol class="setup" aria-label="Setting up">
-      <li><h3>Write your guide</h3><p>Install NovaWelo on your phone, add your property and fill in the sections.</p></li>
-      <li><h3>Pair the tablet</h3><p>Install it on the tablet too, choose Display Mode and enter the short code from your phone.</p></li>
+      <li><h3>Write your guide</h3><p>Install NovaWelo on the tablet or on your phone, add your property and fill in the sections.</p></li>
+      <li><h3>Show it on the tablet</h3><p><b>Same tablet:</b> tap Show on this device, then Start display. Your PIN takes you back to editing.</p><p><b>From your phone:</b> install NovaWelo on the tablet too, choose Display Mode and enter the short code from your phone.</p></li>
       <li><h3>Put it where guests look</h3><p>By the door or on the kitchen counter, upright or on its side, plugged in.</p></li>
-    </ol>
+    </ol></div>
   </div>
 </section>
 
@@ -191,6 +207,7 @@
     <h2>Before you ask</h2>
     <div>
       <details open><summary>Which devices does it run on?</summary><p>Android phones and tablets through Google Play, and Amazon Fire tablets through the Amazon Appstore. Guests can open the phone guide on any phone, iPhone included.</p></details>
+      <details><summary>Do I need a phone as well as a tablet?</summary><p>No. One tablet can do both: you edit the guide on it, then it shows the guide to guests behind your PIN. With NovaWelo on an Android phone too, you can change the guide from anywhere.</p></details>
       <details><summary>Do my guests need the app?</summary><p>No. They tap the tablet, or scan its code and read the guide in their phone’s browser.</p></details>
       <details><summary>What happens when the trial ends?</summary><p>Your guides are kept. Editing pauses and the displays show a paused screen until you unlock.</p></details>
       <details><summary>Does the calendar tell it my guests’ names?</summary><p>Most sites send dates but no names, so you can add a first name to a booking yourself. It stays there when the calendar refreshes.</p></details>
@@ -214,6 +231,6 @@
   <p><a href="help.html">How to use</a><a href="/resources/">Free Host Toolkit</a><a href="https://tally.so/r/9NlOYp">Support</a><a href="privacy-google.html">Privacy policy</a><a href="terms.html">Terms</a><a href="/website-privacy/">Website privacy</a><button type="button" class="analytics-settings">Analytics preferences</button></p>
   <small>© 2026 NovaAI Studio. Google Play and the Google Play logo are trademarks of Google LLC. Airbnb, Booking.com, Vrbo, Amazon and all related logos are trademarks of their owners. None of them is affiliated with NovaWelo. Moon map: USGS. Forecast in the app: MET Norway.</small>
 </div></footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
