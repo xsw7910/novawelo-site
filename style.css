@@ -268,5 +268,20 @@ footer p{flex-wrap:wrap;gap:10px 20px}
 .toolkit-next>p:not(.toolkit-kicker){max-width:680px;margin-inline:auto}
 .toolkit-next .toolkit-downloads{margin-top:22px}
 @media(max-width:520px){.resource-header .wrap{gap:12px;flex-wrap:wrap}.resource-header .logo{font-size:19px}.resource-header .resource-back{order:3;flex:1 0 50%;margin-left:0}.resource-header .resource-help{order:4}.resource-header .btn{margin-left:auto}}
-/* phones: the download buttons are on the first screen, above the analytics bar */
-@media(max-width:600px){.room{aspect-ratio:1086/600;background-position:0 -12vw;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}.heroText{margin-top:4px}.heroText p{margin:10px auto 16px}.heroText .cta{flex-direction:row;flex-wrap:nowrap;gap:8px}.badge img{height:clamp(36px,11.8vw,48px)}.kick{font-size:clamp(12.5px,3.85vw,15px);margin-bottom:6px}}
+/* what a host asks first, under the headline */
+.perks{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:600;line-height:1.35}
+.perks li{display:flex;align-items:center;gap:7px}.perks svg{width:18px;height:18px;stroke:var(--gold);stroke-width:2.6}
+.try{margin-bottom:14px}#demo{scroll-margin-top:84px}
+@media(min-width:1001px){.perks{display:grid;grid-template-columns:auto auto;justify-content:start;text-shadow:0 1px 14px #0c211e}.try{display:none}.heroText p{margin:14px 0 16px;max-width:21.5em}.perks{margin-bottom:18px}.toolkit-entry{margin-top:14px}.hint{margin-top:16px;font-size:0}.hint span{font-size:14px}}
+@media(min-width:1001px) and (max-width:1280px){.perks{font-size:14px;gap:6px 12px}.perks li{white-space:nowrap;gap:5px}.kick{font-size:15px}.heroText .cta{flex-wrap:nowrap;gap:10px}.heroText .badge img{height:clamp(38px,3.8vw,48px)}}
+/* real screens */
+.real{background:#fff;padding-block:clamp(64px,8vw,120px)}.real h2{color:var(--pine);max-width:18em}.real .lead{margin-top:14px}
+.moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,52px)}
+.moments figure{margin:0 0 18px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#ece5d8;box-shadow:0 0 0 1px var(--sand)}
+.moments img{display:block;width:100%;height:100%;object-fit:cover}.moments .tall figure{padding:20px 20px 0}.moments .tall img{width:min(300px,100%);margin:auto;object-position:top;border-radius:14px 14px 0 0}
+.start>p{margin-bottom:28px}.start>h3{font:400 clamp(25px,2.5vw,33px)/1.12 "Young Serif",serif}.setup p+p{margin-top:8px}
+.tool-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 12px}
+.tool-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#dff2e4;color:var(--pine);font-size:15px;font-weight:600;text-decoration:none}.tool-links a:hover{background:#c9e6d1}
+@media(max-width:700px){.moments{grid-template-columns:1fr}.tool-links{flex-wrap:nowrap;gap:8px}.tool-links a{flex:1;justify-content:center;padding:6px 10px;font-size:14px;line-height:1.2;gap:5px}}
+/* phones: the demo and download buttons are on the first screen, above the analytics bar */
+@media(max-width:600px){.room{height:50vw;aspect-ratio:auto;background-position:0 -20vw;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}.kick{font-size:clamp(12.5px,3.85vw,15px);margin-bottom:5px}.heroText{margin-top:4px}h1{font-size:clamp(28px,8.3vw,36px)}.heroText p{font-size:16px;line-height:1.42;margin:9px auto 11px}.perks{display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:14px;margin-bottom:13px}.perks svg{width:16px;height:16px}.try{width:min(328px,100%);min-height:48px;margin-bottom:10px}.heroText .cta{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:0}.badge img{height:clamp(36px,11.6vw,46px)}.heroDevice{margin-top:32px}}

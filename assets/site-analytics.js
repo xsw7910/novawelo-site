@@ -1,10 +1,11 @@
 /* Explicit opt-in on the marketing site only. No GA script on the generator forms. */
 (function () {
   'use strict';
-  const id='G-KWNZEKM66T', key='novawelo_site_analytics_v1';
+  const id='G-KWNZEKM66T', key='novawelo_site_analytics_v2', oldKey='novawelo_site_analytics_v1';
   if(location.pathname.startsWith('/tools/')) return;
   let active=false;
-  const read=()=>{try{return localStorage.getItem(key);}catch{return null;}};
+  /* v2 also covers the demo: an earlier "no" still counts, an earlier "yes" is asked again */
+  const read=()=>{try{return localStorage.getItem(key)||(localStorage.getItem(oldKey)==='declined'?'declined':null);}catch{return null;}};
   const write=value=>{try{localStorage.setItem(key,value);}catch{}};
   function safeLocation(){
     const url=new URL(location.origin+location.pathname);
@@ -35,7 +36,7 @@
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);tag.referrerPolicy='no-referrer';document.head.append(tag);
   }
   const banner=document.createElement('section');banner.className='analytics-banner';banner.hidden=true;banner.setAttribute('aria-label','Website analytics preferences');
-  banner.innerHTML='<strong>Help improve our website?</strong><p><span class="short">Allow optional Google Analytics?</span><span class="full">Optional Google Analytics measures website visits, toolkit downloads and app-store clicks. You can use all site features without it.</span> <a href="/website-privacy/">Website privacy</a>.</p><div class="actions"><button type="button" class="btn dark" data-consent="allow">Allow<span> analytics</span></button><button type="button" class="btn line" data-consent="decline">Decline<span> analytics</span></button></div>';
+  banner.innerHTML='<strong>Help improve our website?</strong><p><span class="short">Allow optional Google Analytics?</span><span class="full">Optional Google Analytics measures website visits, demo use, toolkit downloads and app-store clicks. You can use all site features without it.</span> <a href="/website-privacy/">Website privacy</a>.</p><div class="actions"><button type="button" class="btn dark" data-consent="allow">Allow<span> analytics</span></button><button type="button" class="btn line" data-consent="decline">Decline<span> analytics</span></button></div>';
   document.body.append(banner);
   function decline(){
     write('declined'); banner.hidden=true; window['ga-disable-'+id]=true;
@@ -55,14 +56,33 @@
   banner.querySelector('[data-consent="allow"]').addEventListener('click',()=>{write('allowed');banner.hidden=true;start();});
   banner.querySelector('[data-consent="decline"]').addEventListener('click',decline);
   document.querySelectorAll('.analytics-settings').forEach(b=>b.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('[data-consent="allow"]').focus();}));
+  /* The way from the demo to the store: demo_open (link to it), demo_start (first tap), demo_screen,
+     demo_language, edit_demo_start, then store_click with demo_used. Known names only, each sent once
+     per page view, nothing typed, and nothing from before the visitor allowed analytics. */
+  const SCREENS={gd:'guide',wifi:'wifi',key:'arrival',rules:'house_rules',car:'parking',call:'emergency',star:'recommendations',cup:'appliances',bag:'extras',clock:'checkout'};
+  const sent=new Set();let demoUsed=false;
+  function once(name,details){
+    const mark=name+JSON.stringify(details);
+    if(sent.has(mark))return;
+    sent.add(mark);window.gtag('event',name,details);
+  }
+  document.addEventListener('novawelo:demo',event=>{
+    if(!active||typeof window.gtag!=='function')return;
+    const {part,what}=event.detail||{};
+    if(part==='edit'){once('edit_demo_start',{});return;}
+    demoUsed=true;once('demo_start',{});
+    if(part==='screen'&&Object.hasOwn(SCREENS,what))once('demo_screen',{screen:SCREENS[what]});
+    else if(part==='language'&&/^[a-z]{2}$/.test(what))once('demo_language',{language:what});
+  });
+  const place=a=>a.closest('.hero')?'top':a.closest('#get')?'bottom':'page';
   document.addEventListener('click',event=>{
     if(!active||typeof window.gtag!=='function')return;
     const a=event.target.closest('a[href]');if(!a)return;
     let u;try{u=new URL(a.href);}catch{return;}
     let name,details={};
     if(u.origin===location.origin && /\/resources\/NovaWelo_Free_Host_Toolkit\.(pdf|docx)$/.test(u.pathname)){name='toolkit_download';details={format:u.pathname.endsWith('.pdf')?'pdf':'docx'};}
-    else if(u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'google_play'};}
-    else if(u.hostname==='www.amazon.com'&&u.pathname==='/gp/mas/dl/android'&&u.searchParams.get('p')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'amazon_appstore'};}
+    else if(u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'google_play',place:place(a),demo_used:demoUsed?'yes':'no'};}
+    else if(u.hostname==='www.amazon.com'&&u.pathname==='/gp/mas/dl/android'&&u.searchParams.get('p')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'amazon_appstore',place:place(a),demo_used:demoUsed?'yes':'no'};}
     else if(u.origin===location.origin && ['/tools/wifi-qr-code/','/tools/checkout-instructions/'].includes(u.pathname)){name='tool_open';details={tool:u.pathname.includes('wifi')?'wifi_qr':'checkout'};}
     else if(u.origin===location.origin&&u.pathname==='/'&&u.hash==='#demo'){name='demo_open';}
     if(name)window.gtag('event',name,details);
