@@ -1,0 +1,26 @@
+name: IndexNow after Pages deployment
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out pushed revision
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test notification logic
+        run: python3 -m unittest discover -s tests -p test_indexnow.py -v
+      - name: Wait for successful Pages deploy and notify changed URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: python3 scripts/indexnow.py --deployment-sha "$DEPLOY_SHA" --submit
