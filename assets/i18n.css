@@ -1,0 +1,33 @@
+/* Language navigation: small, keyboard-accessible, and wrapped at narrow widths. */
+.nw-language{background:var(--linen);border-bottom:1px solid var(--sand);color:var(--pine);padding:10px 16px}
+.nw-language>div,.nw-home-language>div{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap}
+.nw-language span,.nw-home-language span{font-size:13px;font-weight:650}
+.nw-language a,.nw-home-language a{font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.nw-language a[aria-current="page"]{background:var(--pine);color:white;padding:4px 10px;border-radius:99px;text-decoration:none}
+.nw-home-language{margin-top:12px;color:white}
+.nw-home-language>div{gap:4px 9px}
+.nw-home-language a,.nw-home-language span{font-size:13px}
+.nw-home-language a{color:inherit}
+@media(min-width:1001px){.nw-home-language>div{justify-content:flex-start}}
+.localized-page .resource-header .wrap{flex-wrap:wrap}
+.localized-page .resource-header .btn{white-space:normal;text-align:center;max-width:100%}
+.localized-page .growth-intro h1,.localized-page .growth-links a{overflow-wrap:anywhere}
+.localized-page .toolkit-downloads{flex-wrap:wrap}
+.localized-page .toolkit-downloads .btn{white-space:normal;text-align:center;min-width:0;max-width:100%}
+.localized-page .growth-hub h3{overflow-wrap:anywhere}
+@media(max-width:740px){
+  .localized-page .analytics-banner{flex-wrap:wrap;gap:6px 8px}
+  .localized-page .analytics-banner p{min-width:145px}
+  .localized-page .analytics-banner .actions{margin-left:auto}
+}
+@media(max-width:520px){
+  .localized-page .resource-header .resource-back{flex:1 1 45%;order:3}
+  .localized-page .resource-header .resource-help{flex:1 1 45%;order:4}
+  .localized-page .resource-header .btn{flex:0 1 55%;font-size:13px;padding:8px 12px}
+  .localized-page .resource-header .logo{flex:none}
+  .nw-language>div{gap:8px 12px}
+  .nw-language span{flex:1 0 100%;text-align:center}
+}
+@media print{.nw-language,.nw-home-language{display:none!important}}
+.localized-page .tool-links{flex-wrap:wrap}
+.localized-page .tool-links a{min-width:0;text-align:center;white-space:normal;overflow-wrap:anywhere}

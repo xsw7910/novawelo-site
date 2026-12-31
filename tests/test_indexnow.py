@@ -35,6 +35,17 @@ class IndexNowTests(unittest.TestCase):
                 HOST+"/guides/x/#fragment", "https://evil.test/guides/x/", HOST+"/guides/x/index.html"]
         self.assertEqual(indexnow.marketing_urls(sitemap(*urls)), {})
 
+    def test_only_supported_localized_marketing_routes(self):
+        paths=['resources/','tools/wifi-qr-code/','tools/checkout-instructions/',
+               'guides/airbnb-guest-guide-tablet/','guides/fire-tablet-guest-guide/']
+        urls=[HOST+'/'+lang+'/'+path for lang in ('fr','es','de') for path in paths]
+        rejects=[HOST+'/it/resources/',HOST+'/fr/website-privacy/',
+                 HOST+'/es/guides/not-localized/',HOST+'/de/tools/checkout-instructions/?private=x',
+                 HOST+'/fr/tools/../account/',HOST+'/es/help.html']
+        result=indexnow.marketing_urls(sitemap(*(urls+rejects)))
+        self.assertEqual(set(result),set(urls))
+        self.assertEqual(result[HOST+'/fr/tools/wifi-qr-code/'],'fr/tools/wifi-qr-code/index.html')
+
     def test_sitemap_only_changes_do_not_notify_existing_page(self):
         root=HOST+"/"
         read=lambda sha,p: (sitemap(root)+b"\n"*(sha=="head")) if p=="sitemap.xml" else html(root)

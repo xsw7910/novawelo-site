@@ -1,0 +1,221 @@
+{
+  "common": {
+    "skip": "Ir al contenido",
+    "resources": "Kit gratuito para anfitriones",
+    "help_en": "Cómo usar NovaWelo (en inglés)",
+    "get": "Consigue NovaWelo (sitio en inglés)",
+    "home_en": "Inicio (en inglés)",
+    "privacy": "Privacidad del sitio web",
+    "terms_en": "Términos (en inglés)",
+    "prefs": "Preferencias de análisis",
+    "copyright": "© 2026 NovaAI Studio. Independiente, sin afiliación con Airbnb, Vrbo, Amazon ni Google.",
+    "language_label": "Idioma",
+    "related": "Más recursos gratuitos para anfitriones",
+    "digital_kicker": "LA ALTERNATIVA DIGITAL",
+    "digital_title": "Lleva toda la guía para huéspedes a una tablet.",
+    "digital_body": "Usa una tablet Fire o Android con NovaWelo para compartir el Wi-Fi, las instrucciones de salida, las normas de la casa, el estacionamiento y más. Prueba la demostración antes de instalar la aplicación.",
+    "demo": "Probar la demostración (sitio en inglés)",
+    "demo_note": "En el menú de idiomas de la demostración puedes seleccionar español.",
+    "guide_kicker": "GUÍA PARA ANFITRIONES",
+    "tools_kicker": "RECURSOS GRATUITOS PARA ANFITRIONES",
+    "download_pdf_en": "Descargar PDF (en inglés)",
+    "download_word_en": "Descargar Word (en inglés)",
+    "english_label": "en inglés",
+    "more_en_guides": "Más guías en inglés",
+    "toolkit_link": "Todos los recursos gratuitos para anfitriones"
+  },
+  "hub": {
+    "title": "Kit gratuito para anfitriones de alquileres vacacionales",
+    "description": "Descarga una lista de verificación de llegada, un cartel de Wi-Fi para huéspedes y una plantilla de instrucciones de salida. PDF imprimible y Word editable, sin registro.",
+    "intro": "Crea gratis un cartel de Wi-Fi y unas instrucciones de salida en español para facilitar la estancia desde la llegada hasta la partida. El kit de tres plantillas imprimibles y editables está disponible en inglés. No necesitas registrarte ni pagar.",
+    "kicker": "RECURSOS GRATUITOS PARA ANFITRIONES DE ALQUILERES VACACIONALES",
+    "download_note": "Los archivos PDF y Word disponibles están en inglés. Los generadores en línea de arriba producen resultados en español.",
+    "formats": "Tres plantillas gratuitas en inglés • PDF imprimible • Documento Word editable",
+    "cards": [
+      {
+        "title": "Lista de verificación de llegada de huéspedes",
+        "body": "12 pasos prácticos para preparar tu alojamiento y recibir a tus huéspedes.",
+        "alt": "Vista previa en inglés de la lista de llegada de huéspedes"
+      },
+      {
+        "title": "Cartel de Wi-Fi para huéspedes",
+        "body": "Añade los datos de la red para huéspedes y sustituye el marcador por tu propio código QR de Wi-Fi.",
+        "alt": "Vista previa en inglés de un cartel de Wi-Fi con un marcador de código QR"
+      },
+      {
+        "title": "Instrucciones de salida",
+        "body": "Facilita la salida con una lista de tareas amable y personalizable.",
+        "alt": "Vista previa en inglés de la plantilla de instrucciones de salida"
+      }
+    ],
+    "tools_heading": "Personaliza tus materiales en segundos",
+    "tools_intro": "HERRAMIENTAS GRATUITAS EN LÍNEA • SIN REGISTRO",
+    "wifi_card_title": "Código QR de Wi-Fi para huéspedes",
+    "wifi_card_body": "Crea un QR que se pueda escanear, descarga un PNG o imprime un cartel. Los datos de tu red se quedan en tu dispositivo.",
+    "wifi_button": "Generar QR de Wi-Fi",
+    "checkout_card_title": "Instrucciones de salida",
+    "checkout_card_body": "Elige la hora de salida y las tareas; después imprime, copia o descarga el resultado.",
+    "checkout_button": "Generar instrucciones",
+    "guides_heading": "Guías útiles para anfitriones",
+    "english_guides": [
+      "Plantilla gratuita de manual de bienvenida de Airbnb para anfitriones",
+      "Plantilla de normas de la casa para Airbnb",
+      "Plantilla de instrucciones de estacionamiento para alquileres vacacionales",
+      "Cómo reducir las preguntas repetitivas de los huéspedes"
+    ]
+  },
+  "wifi": {
+    "title": "Generador gratuito de códigos QR de Wi-Fi para huéspedes",
+    "description": "Genera e imprime gratis un código QR de Wi-Fi para huéspedes de Airbnb y alquileres vacacionales. Los datos de la red se quedan en tu navegador; descarga un PNG o imprime un cartel.",
+    "intro": "Crea un código QR que permita escanear el Wi-Fi de tu red para huéspedes. Descarga un PNG de alta resolución o imprime un cartel sencillo. Sin cuenta ni pago.",
+    "network_details": "Datos de la red",
+    "ssid_label": "Nombre de la red (SSID)",
+    "ssid_placeholder": "Ej. Casa del Lago - Huéspedes",
+    "security_label": "Tipo de seguridad",
+    "wpa_label": "WPA / WPA2 (con contraseña)",
+    "open_label": "Abierta (sin contraseña)",
+    "password_label": "Contraseña de Wi-Fi",
+    "password_placeholder": "Contraseña de la red para huéspedes",
+    "hidden_label": "Red oculta",
+    "generate": "Generar código QR",
+    "reset": "Restablecer",
+    "privacy_note": "🔒 El generador funciona en este dispositivo. No se envían nombres ni contraseñas de Wi-Fi ni imágenes QR a NovaWelo o a servicios de análisis. El código QR contiene la contraseña de la red; compártelo solo con tus huéspedes autorizados.",
+    "preview_title": "Cartel imprimible para huéspedes",
+    "preview_intro": "Genera un código QR para ver la vista previa del cartel.",
+    "sign_kicker": "BIENVENIDOS • WI-FI PARA HUÉSPEDES",
+    "sign_title": "Escanea para conectarte",
+    "sign_hint": "Abre la cámara de tu teléfono y escanea el código.",
+    "made_with": "Creado con NovaWelo · novawelo.novaaistudio.ca",
+    "download": "Descargar PNG",
+    "print": "Imprimir / guardar PDF",
+    "instructions_title": "Cómo usar el cartel de Wi-Fi",
+    "instructions": [
+      "Introduce el nombre y la contraseña reales de la red para huéspedes.",
+      "Genera el código QR y pruébalo con tu propio teléfono antes de compartirlo.",
+      "Descarga el PNG o imprime el cartel y colócalo en un lugar visible para los huéspedes al llegar."
+    ],
+    "instructions_note": "No todos los teléfonos ni los tipos de seguridad de red admiten códigos QR de Wi-Fi. Si algún dispositivo no puede conectarse, facilita a ese huésped los datos adecuados para la conexión manual. Usa una red exclusiva para huéspedes, no tu red privada."
+  },
+  "checkout": {
+    "title": "Generador gratuito de instrucciones de salida",
+    "description": "Crea instrucciones de salida gratuitas y personalizables para Airbnb y otros alquileres vacacionales. Elige una hora de salida, selecciona las tareas e imprime, copia o descarga el resultado.",
+    "intro": "Crea en segundos una lista de salida con un tono amable. Elige la hora de salida y las tareas, añade tus propias instrucciones y copia o imprime el resultado. No necesitas registrarte.",
+    "customize_title": "Personalizar instrucciones",
+    "property_label": "Nombre del alojamiento",
+    "property_placeholder": "Ej. Casa del Lago",
+    "time_label": "Hora de salida",
+    "tasks_label": "Tareas de salida",
+    "tasks": [
+      "Devolver las llaves al lugar indicado",
+      "Comprobar que no quedes con objetos personales olvidados",
+      "Apagar las luces y los electrodomésticos que queden sin supervisión",
+      "Cerrar las ventanas y la puerta con llave",
+      "Dejar las toallas usadas en el lugar indicado",
+      "Depositar la basura en los contenedores indicados"
+    ],
+    "extra_label": "Instrucciones adicionales",
+    "extra_placeholder": "¿Hay algo específico de tu alojamiento?",
+    "generate": "Generar instrucciones",
+    "reset": "Restablecer",
+    "privacy_note": "🔒 El nombre del alojamiento y las instrucciones se quedan en este dispositivo. No incluyas códigos de acceso privados ni datos personales en un cartel público.",
+    "preview_title": "Vista previa lista para huéspedes",
+    "preview_intro": "Genera las instrucciones y después cópialas, descárgalas o imprímelas.",
+    "made_with": "Creado con NovaWelo · novawelo.novaaistudio.ca",
+    "copy": "Copiar texto",
+    "download": "Descargar texto",
+    "print": "Imprimir / guardar PDF",
+    "advice_title": "Simplifica la salida",
+    "advice_body": "Usa la hora de salida confirmada e incluye solo las tareas esenciales de tu alojamiento. Revisa la redacción, comprueba que coincida con las instrucciones de reserva y envía el resultado a los huéspedes o imprime un cartel. Puedes dejar el nombre del alojamiento en blanco."
+  },
+  "guide1": {
+    "title": "Tablet como guía para huéspedes de Airbnb: guía práctica de configuración",
+    "description": "Convierte una tablet Android o Fire en una guía para huéspedes de alquileres vacacionales. Descubre qué incluir, dónde colocarla y cómo mantener tu guía al día.",
+    "intro": "Una guía para huéspedes en una tablet ofrece las respuestas que necesitan los visitantes desde el momento de llegar. Puede reducir las preguntas repetitivas sobre Wi-Fi, salida y estacionamiento sin pedir a los visitantes que instalen una aplicación.",
+    "sections": [
+      {
+        "heading": "Qué incluir en la tablet para huéspedes",
+        "text": "Comienza con el Wi-Fi para huéspedes, la hora de salida, el estacionamiento, las normas de la casa, los contactos de emergencia y las recomendaciones locales. Procura que las instrucciones sean breves, legibles y específicas de tu alojamiento. Evita mostrar datos privados del propietario o códigos de acceso confidenciales."
+      },
+      {
+        "heading": "Configura la pantalla",
+        "text": "Elige una tablet Android o Amazon Fire compatible. Colócala en un soporte estable o móntala cerca de la entrada, conéctala a la corriente y a tu red para huéspedes. Configura la guía y revisa todas sus secciones como si llegaras por primera vez al alojamiento."
+      },
+      {
+        "heading": "Facilita las actualizaciones",
+        "text": "Revisa la guía cada vez que cambien las instrucciones. Con NovaWelo, puedes administrar el contenido en la misma tablet o desde otro teléfono Android mientras la tablet sirve de pantalla para huéspedes. No necesitas dos tablets. Después de la primera sincronización, la pantalla puede mostrar el contenido guardado incluso cuando no haya conexión a internet."
+      },
+      {
+        "heading": "Cuándo es mejor un cartel impreso",
+        "text": "Un cartel imprimible con un QR sencillo puede ser útil si prefieres no dejar una tablet en el alojamiento. Prueba primero nuestro generador gratuito de códigos QR de Wi-Fi y el generador de instrucciones de salida. Pasa a una guía digital cuando te resulte conveniente."
+      }
+    ]
+  },
+  "guide2": {
+    "title": "Cómo usar una tablet Amazon Fire como guía para huéspedes de un alquiler vacacional",
+    "description": "Configura una tablet Fire como pantalla de bienvenida para tu alquiler de corta estancia. Compara una guía impresa con una digital y prueba NovaWelo.",
+    "intro": "Una tablet Fire puede convertirse en una práctica pantalla de bienvenida para tu alojamiento vacacional. Con un modelo compatible, un soporte y una aplicación diseñada para informar a los huéspedes, puedes ofrecer respuestas claras sin crear un sitio web ni un quiosco personalizado.",
+    "sections": [
+      {
+        "heading": "Elige la ubicación y la alimentación eléctrica",
+        "text": "Coloca la tablet donde los huéspedes puedan verla al llegar. Utiliza un soporte estable, un adaptador de corriente adecuado y un cable que no suponga un riesgo de tropiezo. Comprueba la visibilidad y el manejo táctil de la pantalla en la habitación donde estará instalada."
+      },
+      {
+        "heading": "Instala y configura la guía para huéspedes",
+        "text": "Comprueba la compatibilidad en Amazon Appstore e instala NovaWelo. Configura tu alojamiento en el modo Anfitrión y cambia al modo Pantalla para huéspedes. Puedes usar la misma tablet para ambos modos o administrar el contenido desde otro teléfono Android."
+      },
+      {
+        "heading": "Introduce información útil para los huéspedes",
+        "text": "Añade un código QR de Wi-Fi, las normas de la casa, el estacionamiento y las instrucciones de salida. Utiliza una red Wi-Fi independiente para huéspedes, verifica cada enlace y comprueba la pantalla después de reiniciar. NovaWelo incluye una salida protegida por PIN y una opción de atenuación nocturna; configura ambas funciones para que se adapten al espacio."
+      },
+      {
+        "heading": "Conserva una copia impresa de respaldo",
+        "text": "Un cartel imprimible de Wi-Fi y una lista de salida son útiles si el dispositivo no está disponible. Nuestro kit gratuito en inglés incluye ambas plantillas y una lista de llegada. Utiliza los generadores gratuitos en español para adaptar los carteles a tu alojamiento."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacidad del sitio web de NovaWelo",
+    "description": "Conoce cómo el sitio web promocional de NovaWelo mide el tráfico con consentimiento y cómo las herramientas gratuitas procesan los datos localmente.",
+    "intro": "Este aviso se aplica al sitio web promocional público, no a la aplicación NovaWelo ni a la guía para huéspedes en el teléfono.",
+    "stats_title": "Estadísticas opcionales del sitio web",
+    "stats_body": "Con tu permiso, Google Analytics mide las visitas, los enlaces de referencia y de campañas, las secciones abiertas de la demostración interactiva, los clics para descargar el kit, las visitas a las herramientas gratuitas y los clics en los enlaces de las tiendas de aplicaciones. Lo que escribas en la demostración nunca se envía. Google puede utilizar cookies, información del dispositivo y del navegador y datos de la red para proporcionar el servicio de análisis. No utilizamos esta configuración de análisis web para publicidad ni enviamos nombres, contraseñas, datos escritos libremente o información de huéspedes como parámetros de eventos. El análisis está desactivado a menos que lo aceptes; puedes cambiar tu decisión en cualquier momento en las páginas que lo permiten.",
+    "google_prefix": "Consulta ",
+    "google_link": "cómo utiliza Google la información de los sitios web o aplicaciones que usan sus servicios",
+    "google_suffix": ".",
+    "contact": "Para consultas sobre este sitio web, escribe a ",
+    "tools_title": "Herramientas gratuitas en línea",
+    "tools_body": "Los generadores de códigos QR de Wi-Fi e instrucciones de salida funcionan localmente en tu navegador. Las páginas de estos dos formularios no cargan Google Analytics ni scripts de terceros. Los datos introducidos no se transmiten ni se guardan en el sitio. Los materiales descargados o impresos permanecen en tu dispositivo. Un código QR de Wi-Fi guardado contiene los datos de acceso a la red.",
+    "app_title": "La aplicación NovaWelo",
+    "app_body": "Las estadísticas opcionales del sitio web no cambian las prácticas de datos de la aplicación. Consulta la ",
+    "app_link": "política de privacidad de la aplicación NovaWelo (en inglés)",
+    "app_suffix": " para obtener información sobre la aplicación y la guía para huéspedes."
+  },
+  "js": {
+    "ssid_error": "Introduce el nombre de la red (de 1 a 32 bytes en UTF-8, sin caracteres de control).",
+    "security_error": "Elige un tipo de seguridad de red compatible.",
+    "password_error": "Introduce la contraseña de la red Wi-Fi para huéspedes.",
+    "wpa_error": "Las contraseñas WPA suelen requerir entre 8 y 63 bytes o 64 dígitos hexadecimales.",
+    "time_error": "Introduce una hora de salida válida.",
+    "checkout_heading": "Instrucciones de salida",
+    "checkout_time_prefix": "Hora de salida: ",
+    "thank_you": "¡Gracias por alojarte con nosotros!",
+    "qr_aria": "Código QR de Wi-Fi para huéspedes que se puede escanear",
+    "qr_ready": "Código QR generado. Escanéalo con tu teléfono para probarlo antes de imprimirlo.",
+    "qr_error": "No se pudo generar el código. Revisa los datos e inténtalo de nuevo.",
+    "wifi_filename": "novawelo-wifi-huespedes.png",
+    "checkout_ready": "Instrucciones listas. Revísalas antes de compartirlas.",
+    "copy_ready": "Texto copiado al portapapeles.",
+    "copy_error": "El portapapeles no está disponible. Selecciona y copia el texto de la vista previa o descárgalo.",
+    "checkout_error": "No se pudieron generar las instrucciones. Revisa los datos e inténtalo de nuevo.",
+    "checkout_filename": "novawelo-instrucciones-salida.txt"
+  },
+  "analytics": {
+    "aria": "Preferencias de análisis del sitio web",
+    "title": "¿Nos ayudas a mejorar el sitio web?",
+    "short": "¿Permitir Google Analytics opcional?",
+    "full": "Google Analytics opcional mide las visitas al sitio, el uso de la demostración, las descargas del kit y los clics en las tiendas de aplicaciones. Puedes utilizar todas las funciones del sitio sin activarlo.",
+    "allow": "Permitir",
+    "decline": "Rechazar",
+    "suffix": " el análisis"
+  }
+}
