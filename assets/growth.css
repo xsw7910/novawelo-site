@@ -44,3 +44,7 @@
 .input-card .check{margin:3px 0}
 .input-card label:not(.check){margin:8px 0 0}
 @media(max-width:740px){.tool-layout .actions .btn{min-width:125px;padding:9px 16px}.tool-layout .actions{gap:8px}}
+.partners{margin:44px 0}.partners h2{font-size:clamp(25px,3vw,36px);color:var(--pine);margin:10px 0 16px}
+.partners article{display:flex;align-items:center;gap:20px 32px;background:#fff;border:1px solid var(--sand);border-radius:16px;padding:24px}.partners article>div{flex:1}
+.partners h3{color:var(--pine);font-size:25px;margin:2px 0 8px}.partner-place{color:var(--green);font-size:15px;font-weight:600}.partner-note{font-size:14px;color:#54605a;margin-top:12px}
+@media(max-width:640px){.partners article{flex-direction:column;align-items:stretch}}
