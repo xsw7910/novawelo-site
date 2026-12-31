@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ['/guides/airbnb-guest-guide-tablet/', '/guides/fire-tablet-guest-guide/', '/guides/airbnb-welcome-book-template/', '/tools/wifi-qr-code/', '/tools/checkout-instructions/']
 NEW_GUIDES = {
+    '/guides/airbnb-cleaning-checklist/': 'NovaWelo_Turnover_Checklist',
     '/guides/airbnb-house-rules-template/': 'NovaWelo_House_Rules_Template',
     '/guides/vacation-rental-parking-instructions-template/': 'NovaWelo_Parking_Instructions_Template',
     '/guides/reduce-repetitive-guest-questions/': 'NovaWelo_Guest_Questions_Checklist',

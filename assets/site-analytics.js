@@ -93,7 +93,9 @@
     ['NovaWelo_Free_Host_Toolkit','host_toolkit'],
     ['NovaWelo_House_Rules_Template','house_rules'],
     ['NovaWelo_Parking_Instructions_Template','parking_instructions'],
-    ['NovaWelo_Guest_Questions_Checklist','guest_questions']
+    ['NovaWelo_Guest_Questions_Checklist','guest_questions'],
+    ['NovaWelo_Turnover_Checklist','turnover_checklist'],
+    ['NovaWelo_Guest_Message_Templates','guest_messages']
   ].flatMap(([stem,resource])=>['pdf','docx'].map(format=>[
     '/resources/'+stem+'.'+format,{format,resource}
   ])));
