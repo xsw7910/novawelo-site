@@ -3,7 +3,10 @@
   'use strict';
   const id='G-KWNZEKM66T', key='novawelo_site_analytics_v2', oldKey='novawelo_site_analytics_v1';
   if(location.pathname.startsWith('/tools/')) return;
-  let active=false;
+  let active=false, landingSent=false;
+  // Distinguish a page opened at the demo fragment from a later CTA click.
+  // Read no arbitrary fragment; this boolean is used only after opt-in.
+  const initialDemoLanding=location.pathname==='/'&&location.hash==='#demo';
   /* v2 also covers the demo: an earlier "no" still counts, an earlier "yes" is asked again */
   const read=()=>{try{return localStorage.getItem(key)||(localStorage.getItem(oldKey)==='declined'?'declined':null);}catch{return null;}};
   const write=value=>{try{localStorage.setItem(key,value);}catch{}};
@@ -33,6 +36,8 @@
     g('js',new Date());
     g('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_google_ad_storage:false,page_location:safeLocation(),page_referrer:referrer(),page_title:document.title,cookie_expires:7776000});
     g('event','page_view',{page_location:safeLocation(),page_referrer:referrer(),page_title:document.title});
+    // One landing signal per consented page view, not a replay of earlier clicks.
+    if(initialDemoLanding&&!landingSent&&location.hash==='#demo'){landingSent=true;g('event','demo_landing',{});}
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);tag.referrerPolicy='no-referrer';document.head.append(tag);
   }
   const banner=document.createElement('section');banner.className='analytics-banner';banner.hidden=true;banner.setAttribute('aria-label','Website analytics preferences');
@@ -74,13 +79,23 @@
     if(part==='screen'&&Object.hasOwn(SCREENS,what))once('demo_screen',{screen:SCREENS[what]});
     else if(part==='language'&&/^[a-z]{2}$/.test(what))once('demo_language',{language:what});
   });
+  // Explicit public files only. Never send a raw download URL, query, or filename.
+  const DOWNLOADS=new Map([
+    ['NovaWelo_Free_Host_Toolkit','host_toolkit'],
+    ['NovaWelo_House_Rules_Template','house_rules'],
+    ['NovaWelo_Parking_Instructions_Template','parking_instructions'],
+    ['NovaWelo_Guest_Questions_Checklist','guest_questions']
+  ].flatMap(([stem,resource])=>['pdf','docx'].map(format=>[
+    '/resources/'+stem+'.'+format,{format,resource}
+  ])));
   const place=a=>a.closest('.hero')?'top':a.closest('#get')?'bottom':'page';
   document.addEventListener('click',event=>{
     if(!active||typeof window.gtag!=='function')return;
     const a=event.target.closest('a[href]');if(!a)return;
     let u;try{u=new URL(a.href);}catch{return;}
     let name,details={};
-    if(u.origin===location.origin && /\/resources\/NovaWelo_Free_Host_Toolkit\.(pdf|docx)$/.test(u.pathname)){name='toolkit_download';details={format:u.pathname.endsWith('.pdf')?'pdf':'docx'};}
+    if(u.origin===location.origin && DOWNLOADS.has(u.pathname)){name='toolkit_download';details=DOWNLOADS.get(u.pathname);}
+    else if(u.origin===location.origin&&u.pathname==='/resources/'&&location.pathname!=='/resources/'){name='toolkit_open';}
     else if(u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'google_play',place:place(a),demo_used:demoUsed?'yes':'no'};}
     else if(u.hostname==='www.amazon.com'&&u.pathname==='/gp/mas/dl/android'&&u.searchParams.get('p')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'amazon_appstore',place:place(a),demo_used:demoUsed?'yes':'no'};}
     else if(u.origin===location.origin && ['/tools/wifi-qr-code/','/tools/checkout-instructions/'].includes(u.pathname)){name='tool_open';details={tool:u.pathname.includes('wifi')?'wifi_qr':'checkout'};}
