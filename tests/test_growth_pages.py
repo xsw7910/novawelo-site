@@ -62,6 +62,22 @@ class SiteTests(unittest.TestCase):
                 self.assertGreater(len(contents), 1000)
                 self.assertTrue(contents.startswith(signature))
                 self.assertEqual(contents, (ROOT / 'resources' / filename).read_bytes())
+    def test_14_day_trial_consistent_on_public_entry_points(self):
+        for size in ({'width':390,'height':844},{'width':1440,'height':1000}):
+            self.page.set_viewport_size(size)
+            self.visit('/')
+            if self.page.get_by_role('button',name='Decline analytics').is_visible():
+                self.page.get_by_role('button',name='Decline analytics').click()
+            self.assertIn('Free for 14 days',self.page.locator('meta[name=description]').get_attribute('content'))
+            self.assertEqual(self.page.locator('.perks').get_by_text('14-day free trial',exact=True).count(),1)
+            self.assertIn('14 days',self.page.locator('#price .huge').inner_text())
+            self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'))
+            self.page.locator('header a[href="help.html"]').click()
+            self.assertEqual(self.page.url,self.origin+'/help.html')
+            self.assertIn('Your 14 free days start the first time you use it.',self.page.locator('#install .note').inner_text())
+            self.page.locator('footer a[href="terms.html"]').click()
+            self.assertEqual(self.page.url,self.origin+'/terms.html')
+            self.assertIn('NovaWelo is free to try for 14 days.',self.page.locator('main').inner_text())
     def test_wifi_generator_local_download(self):
         requests=[]
         self.page.on('request', lambda r: requests.append(r.url))
