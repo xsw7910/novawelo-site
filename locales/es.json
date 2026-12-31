@@ -20,7 +20,7 @@
     "tools_kicker": "RECURSOS GRATUITOS PARA ANFITRIONES",
     "download_pdf_en": "Descargar PDF (en inglés)",
     "download_word_en": "Descargar Word (en inglés)",
-    "english_label": "En inglés",
+    "english_label": "en inglés",
     "more_en_guides": "Más guías en inglés",
     "toolkit_link": "Todos los recursos gratuitos para anfitriones"
   },
@@ -58,10 +58,10 @@
     "checkout_button": "Generar instrucciones",
     "guides_heading": "Guías útiles para anfitriones",
     "english_guides": [
-      "Plantilla gratuita de manual de bienvenida de Airbnb para anfitriones (en inglés)",
-      "Plantilla de normas de la casa para Airbnb (en inglés)",
-      "Plantilla de instrucciones de estacionamiento para alquileres vacacionales (en inglés)",
-      "Cómo reducir las preguntas repetitivas de los huéspedes (en inglés)"
+      "Plantilla gratuita de manual de bienvenida de Airbnb para anfitriones",
+      "Plantilla de normas de la casa para Airbnb",
+      "Plantilla de instrucciones de estacionamiento para alquileres vacacionales",
+      "Cómo reducir las preguntas repetitivas de los huéspedes"
     ]
   },
   "wifi": {

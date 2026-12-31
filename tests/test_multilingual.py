@@ -1,5 +1,6 @@
 """Static localized SEO graph, local links and generated-source reproducibility."""
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
 import json
@@ -86,6 +87,14 @@ class MultilingualStaticTests(unittest.TestCase):
                     downloads=[a for a in p.a if 'download' in a]
                     self.assertEqual(len(downloads),2)
                     self.assertTrue(all(a.get('hreflang')=='en' and a['href'].startswith('/resources/') for a in downloads))
+                    d=json.loads((ROOT/'locales'/f'{lang}.json').read_text())
+                    label=d['common']['english_label']
+                    english_guides=['/guides/airbnb-welcome-book-template/','/guides/airbnb-house-rules-template/',
+                                    '/guides/vacation-rental-parking-instructions-template/','/guides/reduce-repetitive-guest-questions/']
+                    for href,title in zip(english_guides,d['hub']['english_guides']):
+                        self.assertNotIn('('+label.lower()+')',title.lower())
+                        self.assertIn(f'href="{href}" hreflang="en">{escape(title)} ({escape(label)})</a>',text)
+
         home=Page((ROOT/'index.html').read_text())
         self.assertEqual(home.alternates,{})
         for lang in LANGS[1:]:

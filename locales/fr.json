@@ -20,7 +20,7 @@
     "tools_kicker": "RESSOURCES GRATUITES POUR LES HÔTES",
     "download_pdf_en": "Télécharger le PDF (en anglais)",
     "download_word_en": "Télécharger le document Word (en anglais)",
-    "english_label": "En anglais",
+    "english_label": "en anglais",
     "more_en_guides": "Autres guides en anglais",
     "toolkit_link": "Toutes les ressources gratuites pour les hôtes"
   },
@@ -58,10 +58,10 @@
     "checkout_button": "Générer les consignes",
     "guides_heading": "Guides pratiques pour les hôtes",
     "english_guides": [
-      "Modèle gratuit de livret d’accueil Airbnb (en anglais)",
-      "Modèle de règlement intérieur Airbnb (en anglais)",
-      "Modèle de consignes de stationnement pour les locations de vacances (en anglais)",
-      "Réduire les questions répétitives des voyageurs (en anglais)"
+      "Modèle gratuit de livret d’accueil Airbnb",
+      "Modèle de règlement intérieur Airbnb",
+      "Modèle de consignes de stationnement pour les locations de vacances",
+      "Réduire les questions répétitives des voyageurs"
     ]
   },
   "wifi": {
