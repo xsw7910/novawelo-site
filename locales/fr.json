@@ -1,0 +1,221 @@
+{
+  "common": {
+    "skip": "Aller au contenu",
+    "resources": "Ressources gratuites pour les hôtes",
+    "help_en": "Comment utiliser NovaWelo (en anglais)",
+    "get": "Obtenir NovaWelo (page en anglais)",
+    "home_en": "Accueil (en anglais)",
+    "privacy": "Confidentialité du site Web",
+    "terms_en": "Conditions d’utilisation (en anglais)",
+    "prefs": "Préférences de mesure d’audience",
+    "copyright": "© 2026 NovaAI Studio. Entreprise indépendante, sans affiliation avec Airbnb, Vrbo, Amazon ou Google.",
+    "language_label": "Langue",
+    "related": "Autres ressources gratuites pour les hôtes",
+    "digital_kicker": "LA SOLUTION NUMÉRIQUE",
+    "digital_title": "Rassemblez tout le guide d’accueil sur une tablette.",
+    "digital_body": "Avec NovaWelo, utilisez une tablette Fire ou Android pour partager le Wi-Fi, les consignes de départ, les renseignements sur le stationnement et bien plus encore.",
+    "demo": "Essayer la démo (page en anglais)",
+    "demo_note": "Le menu des langues de la démo permet de choisir le français.",
+    "guide_kicker": "GUIDE POUR LES HÔTES",
+    "tools_kicker": "RESSOURCES GRATUITES POUR LES HÔTES",
+    "download_pdf_en": "Télécharger le PDF (en anglais)",
+    "download_word_en": "Télécharger le document Word (en anglais)",
+    "english_label": "En anglais",
+    "more_en_guides": "Autres guides en anglais",
+    "toolkit_link": "Toutes les ressources gratuites pour les hôtes"
+  },
+  "hub": {
+    "title": "Trousse gratuite pour les hôtes de locations de vacances",
+    "description": "Téléchargez gratuitement une liste de vérification pour l’arrivée, une affiche Wi-Fi et un modèle de consignes de départ en anglais. PDF imprimable et document Word modifiable, sans inscription.",
+    "intro": "Créez gratuitement une affiche Wi-Fi et des consignes de départ en français, puis préparez votre logement de l’arrivée au départ. La trousse de trois modèles imprimables et modifiables est disponible en anglais. Aucun compte ni paiement requis.",
+    "kicker": "RESSOURCES GRATUITES POUR LES HÔTES DE LOCATIONS DE VACANCES",
+    "download_note": "Les fichiers PDF et Word à télécharger sont actuellement disponibles uniquement en anglais. Les générateurs en ligne ci-dessus produisent des résultats en français.",
+    "formats": "Trois modèles gratuits en anglais • PDF imprimable • Document Word modifiable",
+    "cards": [
+      {
+        "title": "Liste de vérification pour l’arrivée",
+        "body": "12 étapes pratiques pour préparer votre logement et accueillir les voyageurs.",
+        "alt": "Aperçu de la liste de vérification pour l’arrivée des voyageurs"
+      },
+      {
+        "title": "Affiche Wi-Fi pour les voyageurs",
+        "body": "Ajoutez les renseignements sur votre réseau Wi-Fi invité et remplacez le code QR de démonstration par le vôtre.",
+        "alt": "Aperçu de l’affiche Wi-Fi avec un emplacement réservé au code QR"
+      },
+      {
+        "title": "Consignes de départ",
+        "body": "Facilitez le départ avec une liste de tâches conviviale et personnalisable.",
+        "alt": "Aperçu du modèle de consignes de départ"
+      }
+    ],
+    "tools_heading": "Personnalisez vos documents en quelques secondes",
+    "tools_intro": "Outils gratuits en ligne, sans inscription.",
+    "wifi_card_title": "Code QR Wi-Fi pour les voyageurs",
+    "wifi_card_body": "Créez un code QR à numériser, téléchargez une image PNG ou imprimez une affiche. Vos identifiants réseau restent sur votre appareil.",
+    "wifi_button": "Générer un code QR Wi-Fi",
+    "checkout_card_title": "Consignes de départ",
+    "checkout_card_body": "Choisissez l’heure de départ et les tâches à accomplir, puis imprimez, copiez ou téléchargez le résultat.",
+    "checkout_button": "Générer les consignes",
+    "guides_heading": "Guides pratiques pour les hôtes",
+    "english_guides": [
+      "Modèle gratuit de livret d’accueil Airbnb (en anglais)",
+      "Modèle de règlement intérieur Airbnb (en anglais)",
+      "Modèle de consignes de stationnement pour les locations de vacances (en anglais)",
+      "Réduire les questions répétitives des voyageurs (en anglais)"
+    ]
+  },
+  "wifi": {
+    "title": "Générateur gratuit de code QR Wi-Fi pour les voyageurs",
+    "description": "Créez gratuitement un code QR Wi-Fi imprimable pour vos locations Airbnb ou autres locations de vacances. Les identifiants restent dans votre navigateur. Téléchargez le PNG ou imprimez une affiche.",
+    "intro": "Créez un code QR à numériser pour votre réseau Wi-Fi invité. Téléchargez une image PNG haute résolution ou imprimez une affiche simple pour les voyageurs. Aucun compte ni paiement requis.",
+    "network_details": "Renseignements sur le réseau",
+    "ssid_label": "Nom du réseau (SSID)",
+    "ssid_placeholder": "p. ex. Chalet du lac – invités",
+    "security_label": "Type de sécurité",
+    "wpa_label": "WPA / WPA2 (protégé par mot de passe)",
+    "open_label": "Réseau ouvert (sans mot de passe)",
+    "password_label": "Mot de passe Wi-Fi",
+    "password_placeholder": "Mot de passe du réseau invité",
+    "hidden_label": "Réseau masqué",
+    "generate": "Générer le code QR",
+    "reset": "Réinitialiser",
+    "privacy_note": "🔒 Le générateur fonctionne sur cet appareil. Aucun nom de réseau Wi-Fi, mot de passe ou image QR n’est transmis à NovaWelo ni à un service de mesure d’audience. Le code QR contient le mot de passe du réseau : partagez-le seulement avec les voyageurs concernés.",
+    "preview_title": "Affiche Wi-Fi imprimable",
+    "preview_intro": "Générez un code QR pour afficher un aperçu de votre affiche.",
+    "sign_kicker": "BIENVENUE • WI-FI INVITÉ",
+    "sign_title": "Numérisez pour vous connecter",
+    "sign_hint": "Ouvrez l’appareil photo de votre téléphone et numérisez le code.",
+    "made_with": "Créé avec NovaWelo · novawelo.novaaistudio.ca",
+    "download": "Télécharger le PNG",
+    "print": "Imprimer / enregistrer en PDF",
+    "instructions_title": "Comment utiliser l’affiche Wi-Fi",
+    "instructions": [
+      "Saisissez le véritable nom du réseau invité et son mot de passe.",
+      "Générez le code QR et testez-le avec votre téléphone avant de le partager.",
+      "Téléchargez le PNG ou imprimez l’affiche, puis placez-la à un endroit visible dès l’arrivée des voyageurs."
+    ],
+    "instructions_note": "Certains téléphones et certains modes de sécurité réseau ne prennent pas en charge les codes QR Wi-Fi. Si un appareil ne parvient pas à se connecter, transmettez au voyageur les renseignements nécessaires à une connexion manuelle. Utilisez un réseau invité dédié, plutôt que votre réseau privé."
+  },
+  "checkout": {
+    "title": "Générateur gratuit de consignes de départ",
+    "description": "Créez des consignes de départ gratuites et personnalisables pour Airbnb et d’autres locations de vacances. Choisissez une heure, sélectionnez des tâches, puis imprimez, copiez ou téléchargez le résultat.",
+    "intro": "Créez une liste de tâches conviviale pour le départ en quelques secondes. Choisissez l’heure de départ, sélectionnez les tâches, ajoutez vos propres consignes et copiez ou imprimez le résultat. Aucune inscription requise.",
+    "customize_title": "Personnaliser les consignes",
+    "property_label": "Nom du logement",
+    "property_placeholder": "p. ex. Chalet du lac",
+    "time_label": "Heure de départ",
+    "tasks_label": "Tâches à accomplir avant le départ",
+    "tasks": [
+      "Remettre les clés à l’endroit indiqué",
+      "Vérifier que vous n’oubliez aucun effet personnel",
+      "Éteindre les lumières et les appareils électriques laissés sans surveillance",
+      "Fermer les fenêtres et verrouiller la porte",
+      "Déposer les serviettes utilisées à l’endroit indiqué",
+      "Déposer les déchets dans les bacs prévus à cet effet"
+    ],
+    "extra_label": "Consignes supplémentaires",
+    "extra_placeholder": "Y a-t-il des consignes propres à votre logement?",
+    "generate": "Générer les consignes",
+    "reset": "Réinitialiser",
+    "privacy_note": "🔒 Le nom de votre logement et vos consignes restent sur cet appareil. N’ajoutez pas de codes d’accès privés ni de renseignements personnels à une affiche publique.",
+    "preview_title": "Aperçu prêt à partager",
+    "preview_intro": "Générez les consignes, puis copiez-les, téléchargez-les ou imprimez-les.",
+    "made_with": "Créé avec NovaWelo · novawelo.novaaistudio.ca",
+    "copy": "Copier le texte",
+    "download": "Télécharger le texte",
+    "print": "Imprimer / enregistrer en PDF",
+    "advice_title": "Simplifiez le départ",
+    "advice_body": "Indiquez l’heure de départ confirmée et limitez-vous aux tâches essentielles pour votre logement. Relisez les consignes, vérifiez qu’elles concordent avec les renseignements de réservation, puis transmettez-les aux voyageurs ou imprimez une affiche. Le nom du logement est facultatif."
+  },
+  "guide1": {
+    "title": "Tablette d’accueil Airbnb : guide pratique de configuration",
+    "description": "Transformez une tablette Android ou Fire en guide d’accueil pour votre location de vacances. Découvrez les renseignements à inclure, l’endroit où l’installer et la façon de tenir le guide à jour.",
+    "intro": "Une tablette d’accueil présente les réponses aux questions des voyageurs dès leur arrivée. Elle peut réduire les questions répétitives sur le Wi-Fi, le départ et le stationnement, sans que les visiteurs aient à installer une application.",
+    "sections": [
+      {
+        "heading": "Quels renseignements afficher sur la tablette d’accueil?",
+        "text": "Commencez par les paramètres du Wi-Fi invité, l’heure de départ, le stationnement, le règlement intérieur, les coordonnées d’urgence et les recommandations locales. Privilégiez des consignes courtes, lisibles et adaptées au logement. Évitez d’afficher les renseignements personnels des propriétaires et les codes d’accès sensibles."
+      },
+      {
+        "heading": "Installer la tablette",
+        "text": "Choisissez une tablette Android ou Amazon Fire compatible. Installez-la sur un support stable ou une fixation près de l’entrée. Branchez-la à l’alimentation et connectez-la au réseau invité. Configurez ensuite le guide et parcourez chacune de ses sections comme si vous arriviez pour la première fois."
+      },
+      {
+        "heading": "Faciliter les mises à jour",
+        "text": "Vérifiez le guide chaque fois que les consignes changent. NovaWelo permet aux hôtes de gérer les renseignements sur la même tablette ou depuis un téléphone Android distinct, tandis que la tablette sert de guide d’accueil. Il n’est pas nécessaire d’avoir deux tablettes. Après la première synchronisation, l’affichage peut présenter le contenu enregistré même sans connexion Internet."
+      },
+      {
+        "heading": "Quand vaut-il mieux utiliser une affiche imprimée?",
+        "text": "Une simple affiche QR imprimable est pratique si vous ne souhaitez pas laisser une tablette dans le logement. Essayez d’abord notre générateur gratuit de code QR Wi-Fi et notre générateur de consignes de départ. Passez ensuite au guide numérique si cette formule convient à votre location."
+      }
+    ]
+  },
+  "guide2": {
+    "title": "Transformer une tablette Amazon Fire en guide d’accueil pour une location de vacances",
+    "description": "Configurez une tablette Fire comme écran d’accueil pour votre location de courte durée. Comparez le guide imprimé au guide numérique et essayez NovaWelo.",
+    "intro": "Une tablette Fire peut devenir un écran d’accueil pratique pour votre location de vacances. Avec un modèle compatible, un support et une application conçue pour présenter les renseignements aux voyageurs, vous pouvez fournir des réponses claires sans créer de site Web ni de borne personnalisée.",
+    "sections": [
+      {
+        "heading": "Choisir l’emplacement et l’alimentation",
+        "text": "Placez la tablette à un endroit où les voyageurs la verront à leur arrivée. Utilisez un support stable, un adaptateur d’alimentation approprié et un câble installé sans risque de trébuchement. Vérifiez la lisibilité de l’écran et le bon fonctionnement des commandes tactiles dans la pièce où il sera installé."
+      },
+      {
+        "heading": "Installer et configurer le guide d’accueil",
+        "text": "Vérifiez la compatibilité de l’appareil dans l’Amazon Appstore, installez NovaWelo, configurez votre logement dans le mode hôte (Host Mode), puis passez au mode d’affichage pour les voyageurs (Guest Display Mode). Vous pouvez utiliser la même tablette pour les deux modes ou gérer l’affichage depuis un téléphone Android distinct."
+      },
+      {
+        "heading": "Présenter des renseignements utiles aux voyageurs",
+        "text": "Ajoutez un code QR Wi-Fi, le règlement intérieur, les consignes de stationnement et de départ. Utilisez un réseau Wi-Fi invité distinct, vérifiez chaque lien, puis contrôlez l’affichage après un redémarrage. NovaWelo offre une protection par NIP pour quitter l’affichage et une option pour réduire la luminosité la nuit. Configurez ces options en fonction de la pièce."
+      },
+      {
+        "heading": "Prévoir une solution imprimée de secours",
+        "text": "Une affiche Wi-Fi imprimable et une liste de tâches pour le départ sont utiles si la tablette n’est pas disponible. Notre trousse gratuite en anglais comprend ces deux modèles ainsi qu’une liste de vérification pour l’arrivée. Les générateurs gratuits en français permettent de personnaliser vos affiches selon votre logement."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Confidentialité du site Web NovaWelo",
+    "description": "Découvrez comment le site Web de présentation de NovaWelo mesure son audience avec votre consentement et comment les outils gratuits traitent les données sur votre appareil.",
+    "intro": "Cet avis s’applique au site Web public de présentation, et non à l’application NovaWelo ni au guide destiné aux voyageurs sur leur téléphone.",
+    "stats_title": "Statistiques facultatives du site Web",
+    "stats_body": "Avec votre consentement, Google Analytics mesure les visites, les liens de recommandation et de campagne, les sections de la démo interactive ouvertes, les clics de téléchargement de la trousse, les visites des outils gratuits et les clics sur les liens vers les boutiques d’applications. Ce que vous saisissez dans la démo n’est jamais transmis. Google peut utiliser des témoins (cookies), des renseignements sur votre appareil et votre navigateur ainsi que des renseignements réseau pour fournir ce service de mesure d’audience. Nous n’utilisons pas cette configuration de mesure d’audience à des fins publicitaires et ne transmettons pas les noms, mots de passe, textes saisis librement ou renseignements sur les voyageurs comme paramètres d’événements. La mesure d’audience est désactivée à moins que vous l’acceptiez. Vous pouvez modifier votre choix en tout temps sur les pages qui proposent ces statistiques.",
+    "google_prefix": "Découvrez ",
+    "google_link": "comment Google utilise les informations provenant de sites ou d’applications qui utilisent ses services",
+    "google_suffix": ".",
+    "contact": "Pour toute question concernant ce site Web, vous pouvez nous écrire à ",
+    "tools_title": "Outils gratuits en ligne",
+    "tools_body": "Les générateurs de code QR Wi-Fi et de consignes de départ fonctionnent localement dans votre navigateur. Les deux pages contenant ces formulaires ne chargent ni Google Analytics ni scripts de tiers. Les données saisies ne sont ni transmises ni enregistrées par le site. Le contenu téléchargé ou imprimé demeure sur votre appareil. Un code QR Wi-Fi enregistré contient les identifiants du réseau.",
+    "app_title": "L’application NovaWelo",
+    "app_body": "Les statistiques facultatives du site Web ne modifient pas les pratiques de traitement des données de l’application. Consultez la ",
+    "app_link": "politique de confidentialité de l’application NovaWelo (en anglais)",
+    "app_suffix": " pour en savoir plus sur l’application et le guide des voyageurs."
+  },
+  "js": {
+    "ssid_error": "Saisissez un nom de réseau (1 à 32 octets UTF-8, sans caractères de contrôle).",
+    "security_error": "Choisissez un type de sécurité réseau pris en charge.",
+    "password_error": "Saisissez le mot de passe de votre réseau Wi-Fi invité.",
+    "wpa_error": "Les mots de passe WPA exigent généralement de 8 à 63 octets ou 64 chiffres hexadécimaux.",
+    "time_error": "Saisissez une heure de départ valide.",
+    "checkout_heading": "Consignes de départ",
+    "checkout_time_prefix": "Heure de départ : ",
+    "thank_you": "Merci d’avoir séjourné chez nous!",
+    "qr_aria": "Code QR Wi-Fi invité à numériser",
+    "qr_ready": "Code QR généré. Testez-le avec votre téléphone avant de l’imprimer.",
+    "qr_error": "Impossible de générer le code. Vérifiez les renseignements saisis et réessayez.",
+    "wifi_filename": "novawelo-wifi-invite.png",
+    "checkout_ready": "Consignes prêtes. Relisez-les avant de les partager.",
+    "copy_ready": "Texte copié dans le presse-papiers.",
+    "copy_error": "Le presse-papiers n’est pas disponible. Sélectionnez et copiez le texte dans l’aperçu ou téléchargez-le.",
+    "checkout_error": "Impossible de générer les consignes. Vérifiez les renseignements saisis et réessayez.",
+    "checkout_filename": "novawelo-consignes-depart.txt"
+  },
+  "analytics": {
+    "aria": "Préférences de mesure d’audience du site Web",
+    "title": "Vous souhaitez contribuer à améliorer notre site Web?",
+    "short": "Autoriser Google Analytics, qui est facultatif?",
+    "full": "Le service facultatif Google Analytics mesure les visites du site Web, l’utilisation de la démo, les téléchargements de la trousse et les clics vers les boutiques d’applications. Toutes les fonctionnalités du site sont accessibles sans l’accepter.",
+    "allow": "Autoriser",
+    "decline": "Refuser",
+    "suffix": " les statistiques"
+  }
+}

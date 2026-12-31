@@ -1,0 +1,221 @@
+{
+  "common": {
+    "skip": "Zum Inhalt springen",
+    "resources": "Kostenlose Gastgeber-Tools",
+    "help_en": "Anleitung (Englisch)",
+    "get": "NovaWelo herunterladen (englische Seite)",
+    "home_en": "Startseite (Englisch)",
+    "privacy": "Datenschutz der Website",
+    "terms_en": "Nutzungsbedingungen (Englisch)",
+    "prefs": "Analytics-Einstellungen",
+    "copyright": "© 2026 NovaAI Studio. Unabhängig und nicht mit Airbnb, Vrbo, Amazon oder Google verbunden.",
+    "language_label": "Sprache der Ressourcen",
+    "related": "Weitere kostenlose Ressourcen",
+    "digital_kicker": "DIE DIGITALE ALTERNATIVE",
+    "digital_title": "Den gesamten Gästeführer auf einem Tablet bereitstellen.",
+    "digital_body": "Mit NovaWelo können Gäste auf einem kompatiblen Android- oder Fire-Tablet WLAN, Abreiseinformationen, Parkhinweise und mehr abrufen. Probieren Sie vor der Installation die interaktive Demo aus.",
+    "demo": "Demo ausprobieren (englische Website)",
+    "demo_note": "Über das Sprachmenü im Demo-Gästeführer können Sie Deutsch auswählen.",
+    "guide_kicker": "RATGEBER FÜR GASTGEBER",
+    "tools_kicker": "KOSTENLOSE GASTGEBER-TOOLS",
+    "download_pdf_en": "PDF herunterladen (Englisch)",
+    "download_word_en": "Word herunterladen (Englisch)",
+    "english_label": "Englisch",
+    "more_en_guides": "Weitere Ratgeber auf Englisch",
+    "toolkit_link": "Zu allen kostenlosen Gastgeber-Ressourcen"
+  },
+  "hub": {
+    "title": "Kostenlose Gastgeber-Tools für Ferienwohnungen",
+    "description": "Kostenlose Online-Tools für Ferienwohnungen: WLAN-QR-Code erstellen, Abreisehinweise verfassen und praktische Ratgeber lesen. Ohne Anmeldung.",
+    "intro": "Bereiten Sie Ihren Gästen einen unkomplizierten Aufenthalt vom Check-in bis zur Abreise. Erstellen Sie kostenlos ein WLAN-Schild oder individuelle Abreisehinweise. Die drei vorhandenen PDF- und Word-Vorlagen stehen auf Englisch bereit.",
+    "kicker": "KOSTENLOSE RESSOURCEN FÜR FERIENVERMIETER",
+    "download_note": "Die druckbare PDF-Datei und die bearbeitbare Word-Datei sind auf Englisch. Zum Erstellen der deutschen Schilder und Abreiseinformationen können Sie die kostenlosen Online-Tools weiter unten verwenden.",
+    "formats": "Drei englische Vorlagen • Druckbare PDF-Datei • Bearbeitbare Word-Datei",
+    "cards": [
+      {
+        "title": "Check-in-Checkliste",
+        "body": "Zwölf praktische Schritte, um Ihre Unterkunft vorzubereiten und Gäste willkommen zu heißen.",
+        "alt": "Vorschau der englischen Check-in-Checkliste"
+      },
+      {
+        "title": "WLAN-Schild für Gäste",
+        "body": "Fügen Sie die Daten Ihres Gastnetzwerks hinzu und ersetzen Sie den Platzhalter durch Ihren eigenen WLAN-QR-Code.",
+        "alt": "Vorschau des englischen WLAN-Schilds mit QR-Platzhalter"
+      },
+      {
+        "title": "Abreisehinweise",
+        "body": "Gestalten Sie die Abreise mit einer freundlichen, anpassbaren Checkliste einfacher.",
+        "alt": "Vorschau der englischen Vorlage für Abreisehinweise"
+      }
+    ],
+    "tools_heading": "In wenigen Schritten selbst gestalten",
+    "tools_intro": "Kostenlose Online-Tools ohne Anmeldung. Die Eingaben bleiben im Browser auf Ihrem Gerät.",
+    "wifi_card_title": "WLAN-QR-Code für Gäste",
+    "wifi_card_body": "Erstellen Sie einen scanbaren Code, laden Sie ihn als PNG herunter oder drucken Sie ein WLAN-Schild. Ihre Zugangsdaten bleiben auf Ihrem Gerät.",
+    "wifi_button": "WLAN-QR-Code erstellen",
+    "checkout_card_title": "Abreisehinweise",
+    "checkout_card_body": "Wählen Sie die Abreisezeit und passende Aufgaben aus und kopieren, drucken oder speichern Sie das Ergebnis.",
+    "checkout_button": "Abreisehinweise erstellen",
+    "guides_heading": "Praktische Ratgeber für Gastgeber",
+    "english_guides": [
+      "Kostenlose Vorlage für eine Airbnb-Willkommensmappe",
+      "Vorlage für Hausregeln",
+      "Vorlage für Parkhinweise bei Ferienwohnungen",
+      "Wiederkehrende Gästefragen reduzieren"
+    ]
+  },
+  "wifi": {
+    "title": "Kostenloser WLAN-QR-Code-Generator für Gäste",
+    "description": "Erstellen Sie kostenlos einen druckbaren WLAN-QR-Code für Gäste Ihrer Ferienwohnung. Die Zugangsdaten bleiben im Browser. PNG herunterladen oder Schild drucken.",
+    "intro": "Erstellen Sie einen scanbaren QR-Code für Ihr Gast-WLAN. Speichern Sie eine hochauflösende PNG-Datei oder drucken Sie ein einfaches WLAN-Schild für Gäste. Eine Anmeldung oder Zahlung ist nicht erforderlich.",
+    "network_details": "Netzwerkdaten",
+    "ssid_label": "Netzwerkname (SSID)",
+    "ssid_placeholder": "z. B. Gäste-Ferienhaus",
+    "security_label": "Sicherheitstyp",
+    "wpa_label": "WPA / WPA2 (passwortgeschützt)",
+    "open_label": "Offen (ohne Passwort)",
+    "password_label": "WLAN-Passwort",
+    "password_placeholder": "Passwort des Gastnetzwerks",
+    "hidden_label": "Verstecktes Netzwerk",
+    "generate": "QR-Code erstellen",
+    "reset": "Zurücksetzen",
+    "privacy_note": "🔒 Der Generator läuft auf diesem Gerät. WLAN-Namen, Passwörter und QR-Bilder werden weder an NovaWelo noch an einen Analysedienst übermittelt. Der QR-Code enthält das Netzwerkpasswort; geben Sie ihn nur an die vorgesehenen Gäste weiter.",
+    "preview_title": "Druckbares WLAN-Schild",
+    "preview_intro": "Erstellen Sie einen QR-Code, um Ihr Schild in der Vorschau zu sehen.",
+    "sign_kicker": "WILLKOMMEN • GAST-WLAN",
+    "sign_title": "Scannen und verbinden",
+    "sign_hint": "Öffnen Sie die Kamera Ihres Smartphones und scannen Sie den Code.",
+    "made_with": "Erstellt mit NovaWelo · novawelo.novaaistudio.ca",
+    "download": "PNG herunterladen",
+    "print": "Drucken / als PDF speichern",
+    "instructions_title": "So verwenden Sie das WLAN-Schild",
+    "instructions": [
+      "Geben Sie den tatsächlichen Netzwerknamen und das Passwort Ihres Gastnetzwerks ein.",
+      "Erstellen Sie den QR-Code und testen Sie ihn vor der Weitergabe mit Ihrem eigenen Smartphone.",
+      "Speichern Sie die PNG-Datei oder drucken Sie das Schild und platzieren Sie es gut sichtbar für ankommende Gäste."
+    ],
+    "instructions_note": "Nicht alle Smartphones und Netzwerksicherheitsverfahren unterstützen WLAN-QR-Codes. Wenn sich ein Gerät nicht verbinden lässt, geben Sie dem betreffenden Gast die passenden Zugangsdaten zur manuellen Verbindung. Verwenden Sie ein eigenes Gastnetzwerk und nicht Ihr privates Netzwerk."
+  },
+  "checkout": {
+    "title": "Kostenloser Generator für Abreisehinweise in Ferienwohnungen",
+    "description": "Erstellen Sie individuelle Abreisehinweise für Airbnb und andere Ferienwohnungen. Abreisezeit und Aufgaben auswählen, Ergebnis kopieren, speichern oder drucken.",
+    "intro": "Erstellen Sie in wenigen Sekunden eine freundliche Checkliste für die Abreise. Wählen Sie die Abreisezeit, passende Aufgaben und eigene Hinweise aus. Anschließend können Sie das Ergebnis kopieren, herunterladen oder drucken. Ohne Anmeldung.",
+    "customize_title": "Abreisehinweise anpassen",
+    "property_label": "Name der Unterkunft",
+    "property_placeholder": "z. B. Ferienhaus am See",
+    "time_label": "Abreisezeit",
+    "tasks_label": "Aufgaben für die Abreise",
+    "tasks": [
+      "Schlüssel am vereinbarten Ort hinterlegen",
+      "Prüfen, ob alle persönlichen Gegenstände mitgenommen wurden",
+      "Licht und unbeaufsichtigte Geräte ausschalten",
+      "Fenster schließen und Tür abschließen",
+      "Benutzte Handtücher am vorgesehenen Ort ablegen",
+      "Abfall in den vorgesehenen Behältern entsorgen"
+    ],
+    "extra_label": "Weitere Hinweise",
+    "extra_placeholder": "Was ist bei Ihrer Unterkunft besonders zu beachten?",
+    "generate": "Abreisehinweise erstellen",
+    "reset": "Zurücksetzen",
+    "privacy_note": "🔒 Name der Unterkunft und Hinweise bleiben auf diesem Gerät. Verwenden Sie keine privaten Zugangscodes oder personenbezogenen Daten auf öffentlich sichtbaren Schildern.",
+    "preview_title": "Vorschau für Gäste",
+    "preview_intro": "Erstellen Sie die Hinweise und kopieren, speichern oder drucken Sie sie anschließend.",
+    "made_with": "Erstellt mit NovaWelo · novawelo.novaaistudio.ca",
+    "copy": "Text kopieren",
+    "download": "Text herunterladen",
+    "print": "Drucken / als PDF speichern",
+    "advice_title": "Die Abreise einfach halten",
+    "advice_body": "Verwenden Sie die bestätigte Abreisezeit und beschränken Sie sich auf die wirklich notwendigen Aufgaben für Ihre Unterkunft. Lesen Sie die Hinweise vor dem Teilen noch einmal durch und prüfen Sie, ob sie mit den Buchungsinformationen übereinstimmen. Senden Sie das Ergebnis an Gäste oder drucken Sie ein Schild. Der Name der Unterkunft kann frei bleiben."
+  },
+  "guide1": {
+    "title": "Tablet als digitaler Gästeführer für Airbnb: Praxisratgeber",
+    "description": "So richten Sie ein kompatibles Android- oder Fire-Tablet als Gästeführer in Ihrer Ferienwohnung ein. WLAN, Parken, Hausregeln und Abreise verständlich bereitstellen.",
+    "intro": "Ein Tablet als Gästeführer beantwortet typische Fragen dort, wo Gäste ankommen. WLAN, Abreisezeit und Parkmöglichkeiten sind ohne die Installation einer App durch den Gast leicht zu finden. So kann ein digitaler Gästeführer wiederholte Fragen verringern.",
+    "sections": [
+      {
+        "heading": "Welche Informationen gehören auf das Gästetablet?",
+        "text": "Beginnen Sie mit dem Gast-WLAN, der bestätigten Abreisezeit, den Parkhinweisen, den Hausregeln, Notfallkontakten und lokalen Empfehlungen. Halten Sie die Texte kurz und lesbar. Beschreiben Sie den tatsächlichen Weg vom Parkplatz zur Unterkunft. Zeigen Sie keine privaten Daten des Eigentümers oder vertraulichen Zugangscodes an."
+      },
+      {
+        "heading": "Das Display einrichten und überprüfen",
+        "text": "Wählen Sie ein kompatibles Android- oder Amazon-Fire-Tablet. Stellen Sie es auf einen stabilen Ständer oder montieren Sie es in der Nähe des Eingangs. Schließen Sie es an die Stromversorgung und das Gastnetzwerk an. Richten Sie danach den Gästeführer ein und testen Sie jeden Abschnitt so, als wären Sie gerade zum ersten Mal angekommen."
+      },
+      {
+        "heading": "Änderungen unkompliziert vornehmen",
+        "text": "Prüfen Sie den Inhalt des Gästeführers, wenn sich Hinweise ändern. Mit NovaWelo können Gastgeber die Informationen auf demselben Tablet verwalten oder ein separates Android-Smartphone verwenden, während das Tablet den Gästeführer anzeigt. Sie brauchen keine zwei Tablets. Nach der ersten Synchronisierung kann das Display die gespeicherten Inhalte auch ohne Internetverbindung anzeigen."
+      },
+      {
+        "heading": "Wann ein ausgedrucktes Schild sinnvoller ist",
+        "text": "Wenn Sie kein Tablet in der Unterkunft lassen möchten, eignet sich ein einfaches druckbares QR-Schild. Erstellen Sie zunächst kostenlos einen WLAN-QR-Code und Abreisehinweise. Ob ein digitaler Gästeführer oder ein ausgedrucktes Schild besser geeignet ist, hängt von Ihrer Unterkunft und Ihren Gästen ab."
+      }
+    ]
+  },
+  "guide2": {
+    "title": "Amazon Fire Tablet als Gästeführer in einer Ferienwohnung nutzen",
+    "description": "Richten Sie ein kompatibles Amazon Fire Tablet als digitales Gästedisplay ein: Standort, Stromversorgung, Gast-WLAN, Informationen und einfache Pflege.",
+    "intro": "Ein Fire-Tablet lässt sich als praktisches Willkommensdisplay für eine Ferienwohnung nutzen. Mit einem kompatiblen Modell, einem stabilen Ständer und einer App für Gästeinformationen können Sie Antworten bereitstellen, ohne eine eigene Website oder eine individuell entwickelte Kiosk-Lösung zu entwickeln.",
+    "sections": [
+      {
+        "heading": "Standort und Stromversorgung auswählen",
+        "text": "Platzieren Sie das Tablet gut sichtbar für ankommende Gäste. Verwenden Sie einen stabilen Ständer, einen geeigneten Netzadapter und ein Kabel, das keine Stolpergefahr darstellt. Überprüfen Sie die Lesbarkeit und Bedienung des Touchscreens im tatsächlichen Raum, auch bei ungünstigen Lichtverhältnissen."
+      },
+      {
+        "heading": "Den Gästeführer installieren und einrichten",
+        "text": "Prüfen Sie die Kompatibilität im Amazon Appstore, installieren Sie NovaWelo und richten Sie Ihre Unterkunft im Host-Modus ein. Wechseln Sie anschließend in den Anzeigemodus für Gäste. Sie können dasselbe Tablet für beide Modi verwenden oder den Gästeführer von einem separaten Android-Smartphone aus verwalten."
+      },
+      {
+        "heading": "Verständliche Informationen für Gäste bereitstellen",
+        "text": "Fügen Sie einen WLAN-QR-Code, Hausregeln, Parkhinweise und die Abreisezeit hinzu. Nutzen Sie ein separates Gast-WLAN, überprüfen Sie alle Links und testen Sie die Anzeige nach einem Neustart. NovaWelo bietet einen PIN-geschützten Ausgang und eine Option zur nächtlichen Bildschirmdimmung. Richten Sie diese Funktionen passend zur Unterkunft ein."
+      },
+      {
+        "heading": "Eine ausgedruckte Alternative bereithalten",
+        "text": "Falls das Gerät nicht verfügbar ist, sind ein gedrucktes WLAN-Schild und eine Abreise-Checkliste hilfreich. Das vorhandene kostenlose Vorlagenpaket enthält diese beiden Vorlagen und eine Check-in-Checkliste auf Englisch. Mit den kostenlosen deutschen Generatoren können Sie WLAN-Schild und Abreisehinweise an Ihre Unterkunft anpassen."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutz der NovaWelo-Website",
+    "description": "Informationen zur freiwilligen Website-Analyse und zur lokalen Verarbeitung der WLAN-QR- und Abreisegeneratoren.",
+    "intro": "Dieser Hinweis gilt für die öffentliche Marketing-Website, nicht für die NovaWelo-App oder den Gästeführer auf dem Smartphone.",
+    "stats_title": "Freiwillige Website-Statistik",
+    "stats_body": "Mit Ihrer Zustimmung erfasst Google Analytics Besuche, Verweis- und Kampagnenlinks, welche Bereiche der interaktiven Demo geöffnet werden, Klicks auf Vorlagen-Downloads, Besuche unserer kostenlosen Tools und Klicks auf App-Store-Links. Ihre Eingaben in die Demo werden nicht übermittelt. Google kann Cookies, Geräte- und Browserinformationen sowie Netzwerkinformationen zur Bereitstellung des Analysedienstes verwenden. Wir nutzen diese Website-Analyse nicht für Werbung und übermitteln keine Namen, Passwörter, Freitexteingaben oder Gästedaten als Ereignisparameter. Die Analyse ist deaktiviert, sofern Sie nicht zustimmen. Auf Seiten mit Analysefunktion können Sie Ihre Auswahl jederzeit ändern.",
+    "google_prefix": "Lesen Sie, ",
+    "google_link": "wie Google Daten von Websites oder Apps nutzt, die Google-Dienste verwenden",
+    "google_suffix": ".",
+    "contact": "Bei Fragen zu dieser Website erreichen Sie uns unter",
+    "tools_title": "Kostenlose Online-Tools",
+    "tools_body": "Der WLAN-QR-Code-Generator und der Generator für Abreisehinweise laufen lokal in Ihrem Browser. Diese beiden Formularseiten laden weder Google Analytics noch Skripte von Drittanbietern. Die eingegebenen Daten werden von der Website nicht übermittelt oder gespeichert. Heruntergeladene oder ausgedruckte Inhalte bleiben auf Ihrem Gerät. Ein gespeicherter WLAN-QR-Code enthält die Zugangsdaten zum Netzwerk.",
+    "app_title": "Die NovaWelo-App",
+    "app_body": "Die freiwillige Website-Statistik ändert nichts am Umgang mit Daten in der App. Informationen zur App und zum Gästeführer finden Sie in der ",
+    "app_link": "Datenschutzerklärung für die NovaWelo-App (Englisch)",
+    "app_suffix": "."
+  },
+  "js": {
+    "ssid_error": "Geben Sie einen Netzwerknamen ein (1–32 UTF-8-Bytes, keine Steuerzeichen).",
+    "security_error": "Wählen Sie einen unterstützten Sicherheitstyp für das Netzwerk aus.",
+    "password_error": "Geben Sie das Passwort Ihres Gast-WLANs ein.",
+    "wpa_error": "WPA-Passwörter benötigen in der Regel 8–63 Bytes oder 64 Hexadezimalzeichen.",
+    "time_error": "Geben Sie eine gültige Abreisezeit ein.",
+    "checkout_heading": "Abreisehinweise",
+    "checkout_time_prefix": "Abreise:",
+    "thank_you": "Vielen Dank für Ihren Aufenthalt!",
+    "qr_aria": "Scanbarer QR-Code für das Gast-WLAN",
+    "qr_ready": "QR-Code erstellt. Testen Sie ihn vor dem Druck mit Ihrem Smartphone.",
+    "qr_error": "Der Code konnte nicht erstellt werden. Prüfen Sie die Daten und versuchen Sie es erneut.",
+    "wifi_filename": "novawelo-gast-wlan.png",
+    "checkout_ready": "Hinweise erstellt. Prüfen Sie sie vor der Weitergabe.",
+    "copy_ready": "In die Zwischenablage kopiert.",
+    "copy_error": "Die Zwischenablage ist nicht verfügbar. Markieren und kopieren Sie den Text in der Vorschau oder laden Sie ihn herunter.",
+    "checkout_error": "Die Hinweise konnten nicht erstellt werden. Prüfen Sie Ihre Eingaben.",
+    "checkout_filename": "novawelo-abreisehinweise.txt"
+  },
+  "analytics": {
+    "aria": "Einstellungen zur Website-Analyse",
+    "title": "Möchten Sie helfen, unsere Website zu verbessern?",
+    "short": "Freiwillige Google-Analyse zulassen?",
+    "full": "Die freiwillige Google-Analyse erfasst Website-Besuche, Demo-Nutzung, Vorlagen-Downloads und App-Store-Klicks. Sie können alle Funktionen auch ohne Analyse verwenden.",
+    "allow": "Zulassen",
+    "decline": "Ablehnen",
+    "suffix": " (Analyse)"
+  }
+}

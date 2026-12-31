@@ -19,7 +19,7 @@ KEY_URL = f"{ORIGIN}/{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 GH_API = "https://api.github.com/repos/xsw7910/novawelo-site"
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PATH = re.compile(r"/(?:help\.html|resources/|(?:guides|tools)/[a-z0-9]+(?:-[a-z0-9]+)*/)?")
+PUBLIC_PATH = re.compile(r"/(?:help\.html|resources/|(?:guides|tools)/[a-z0-9]+(?:-[a-z0-9]+)*/|(?:fr|es|de)/(?:resources/|tools/(?:wifi-qr-code|checkout-instructions)/|guides/(?:airbnb-guest-guide-tablet|fire-tablet-guest-guide)/))?")
 SHA = re.compile(r"[a-f0-9]{40}")
 
 def marketing_urls(xml):

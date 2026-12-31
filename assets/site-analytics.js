@@ -2,7 +2,15 @@
 (function () {
   'use strict';
   const id='G-KWNZEKM66T', key='novawelo_site_analytics_v2', oldKey='novawelo_site_analytics_v1';
-  if(location.pathname.startsWith('/tools/')) return;
+  // Generator pages remain telemetry-free in every supported language.
+  const publicPath=path=>path.replace(/^\/(?:fr|es|de)(?=\/)/,'');
+  if(publicPath(location.pathname).startsWith('/tools/')) return;
+  const lang=document.documentElement.lang;
+  const localized=/^(fr|es|de)$/.test(lang);
+  const copy=localized?window.NovaLocaleCopy?.[lang]?.analytics:null;
+  // Never fall back to an untranslated consent prompt if locale copy fails to load.
+  if(localized&&!copy)return;
+  const escape=text=>text.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let active=false, landingSent=false;
   // Distinguish a page opened at the demo fragment from a later CTA click.
   // Read no arbitrary fragment; this boolean is used only after opt-in.
@@ -40,8 +48,9 @@
     if(initialDemoLanding&&!landingSent&&location.hash==='#demo'){landingSent=true;g('event','demo_landing',{});}
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);tag.referrerPolicy='no-referrer';document.head.append(tag);
   }
-  const banner=document.createElement('section');banner.className='analytics-banner';banner.hidden=true;banner.setAttribute('aria-label','Website analytics preferences');
+  const banner=document.createElement('section');banner.className='analytics-banner';banner.hidden=true;banner.setAttribute('aria-label',copy?copy.aria:'Website analytics preferences');
   banner.innerHTML='<strong>Help improve our website?</strong><p><span class="short">Allow optional Google Analytics?</span><span class="full">Optional Google Analytics measures website visits, demo use, toolkit downloads and app-store clicks. You can use all site features without it.</span> <a href="/website-privacy/">Website privacy</a>.</p><div class="actions"><button type="button" class="btn dark" data-consent="allow">Allow<span> analytics</span></button><button type="button" class="btn line" data-consent="decline">Decline<span> analytics</span></button></div>';
+  if(copy)banner.innerHTML='<strong>'+escape(copy.title)+'</strong><p><span class="short">'+escape(copy.short)+'</span><span class="full">'+escape(copy.full)+'</span> <a href="/'+lang+'/website-privacy/">'+escape(copy.privacy)+'</a></p><div class="actions"><button type="button" class="btn dark" data-consent="allow">'+escape(copy.allow)+'<span>'+escape(copy.suffix)+'</span></button><button type="button" class="btn line" data-consent="decline">'+escape(copy.decline)+'<span>'+escape(copy.suffix)+'</span></button></div>';
   document.body.append(banner);
   function decline(){
     write('declined'); banner.hidden=true; window['ga-disable-'+id]=true;
@@ -95,10 +104,10 @@
     let u;try{u=new URL(a.href);}catch{return;}
     let name,details={};
     if(u.origin===location.origin && DOWNLOADS.has(u.pathname)){name='toolkit_download';details=DOWNLOADS.get(u.pathname);}
-    else if(u.origin===location.origin&&u.pathname==='/resources/'&&location.pathname!=='/resources/'){name='toolkit_open';}
+    else if(u.origin===location.origin&&publicPath(u.pathname)==='/resources/'&&publicPath(location.pathname)!=='/resources/'){name='toolkit_open';}
     else if(u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'google_play',place:place(a),demo_used:demoUsed?'yes':'no'};}
     else if(u.hostname==='www.amazon.com'&&u.pathname==='/gp/mas/dl/android'&&u.searchParams.get('p')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'amazon_appstore',place:place(a),demo_used:demoUsed?'yes':'no'};}
-    else if(u.origin===location.origin && ['/tools/wifi-qr-code/','/tools/checkout-instructions/'].includes(u.pathname)){name='tool_open';details={tool:u.pathname.includes('wifi')?'wifi_qr':'checkout'};}
+    else if(u.origin===location.origin && ['/tools/wifi-qr-code/','/tools/checkout-instructions/'].includes(publicPath(u.pathname))){name='tool_open';details={tool:publicPath(u.pathname).includes('wifi')?'wifi_qr':'checkout'};}
     else if(u.origin===location.origin&&u.pathname==='/'&&u.hash==='#demo'){name='demo_open';}
     if(name)window.gtag('event',name,details);
   });
