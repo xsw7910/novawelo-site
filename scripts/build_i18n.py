@@ -196,7 +196,10 @@ def sitemap(text):
             addr=ORIGIN+url(lang,key)
             if f'<loc>{addr}</loc>' not in text:text=text.replace('</urlset>',f'  <url><loc>{addr}</loc><lastmod>{LASTMOD}</lastmod></url>\n</urlset>')
         addr=ORIGIN+url('en',key)
-        text=re.sub(r'(<loc>'+re.escape(addr)+r'</loc><lastmod>)[^<]+(<\/lastmod>)',lambda m:m[1]+LASTMOD+m[2],text)
+        # Keep later English edits (e.g. new resource links) from being backdated
+        # by the fixed localization release date.
+        text=re.sub(r'(<loc>'+re.escape(addr)+r'</loc><lastmod>)([^<]+)(<\/lastmod>)',
+                    lambda m:m[1]+(max(LASTMOD,m[2]) if re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',m[2]) else LASTMOD)+m[3],text)
     return text
 
 def main():
