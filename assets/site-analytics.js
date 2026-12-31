@@ -22,7 +22,7 @@
     const url=new URL(location.origin+location.pathname);
     const source=new URLSearchParams(location.search);
     const fields={
-      utm_source:/^(tiktok|instagram|youtube|facebook|threads|pinterest|x|producthunt|google|reddit|newsletter|linkedin)$/i,
+      utm_source:/^(tiktok|instagram|youtube|facebook|threads|pinterest|x|producthunt|google|reddit|newsletter|linkedin|yyccloud9)$/i,
       utm_medium:/^(organic_video|organic_social|organic_search|referral|social|email|video|organic)$/i,
       utm_campaign:/^(free_host_toolkit|[a-z][a-z0-9_]{0,45}_day[0-9]{2})$/i
     };
