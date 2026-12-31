@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TOOLKIT = {
+    'NovaWelo_Turnover_Checklist': ('turnover_checklist', '/guides/airbnb-cleaning-checklist/'),
     'NovaWelo_Free_Host_Toolkit': ('host_toolkit', '/resources/'),
     'NovaWelo_House_Rules_Template': ('house_rules', '/guides/airbnb-house-rules-template/'),
     'NovaWelo_Parking_Instructions_Template': ('parking_instructions', '/guides/vacation-rental-parking-instructions-template/'),
@@ -133,7 +134,7 @@ class ConversionEvents(unittest.TestCase):
         self.assertEqual(self.events('tool_open'),[{'tool':'wifi_qr'},{'tool':'checkout'}])
         self.assertFalse(self.events('toolkit_open'))
 
-    def test_all_eight_download_clicks_use_only_known_resource_and_format(self):
+    def test_all_ten_download_clicks_use_only_known_resource_and_format(self):
         self.visit('/resources/')
         self.allow()
         for stem,(resource,path) in TOOLKIT.items():
