@@ -280,3 +280,7 @@ footer p{flex-wrap:wrap;gap:10px 20px}
 @media(max-width:700px){.moments{grid-template-columns:1fr}.tool-links{flex-wrap:nowrap;gap:8px}.tool-links a{flex:1;justify-content:center;padding:6px 10px;font-size:14px;line-height:1.2;gap:5px}}
 /* phones: the demo and download buttons are on the first screen, above the analytics bar */
 @media(max-width:600px){.room{height:50vw;aspect-ratio:auto;background-position:0 -20vw;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}.kick{font-size:clamp(12.5px,3.85vw,15px);margin-bottom:5px}.heroText{margin-top:4px}h1{font-size:clamp(28px,8.3vw,36px)}.heroText p{font-size:16px;line-height:1.42;margin:9px auto 11px}.perks{display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:14px;margin-bottom:13px}.perks svg{width:16px;height:16px}.try{width:min(328px,100%);min-height:48px;margin-bottom:10px}.heroText .cta{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:0}.badge img{height:clamp(36px,11.6vw,46px)}.heroDevice{margin-top:32px}}
+/* a dated line of news over the page; it scrolls away and the header stays */
+.news{display:block;position:relative;z-index:21;padding:8px 12px;background:var(--gold);color:#1c2a22;text-align:center;text-decoration:none;font-size:15px;line-height:20px}.news:hover{background:#ffcb57}.news b{font-weight:700}
+.news~#nav{position:sticky;top:0;height:68px;margin-bottom:-68px}
+@media(max-width:600px){.news{font-size:clamp(13px,3.7vw,15px);padding-block:6px;line-height:18px}.news span{display:block}}
