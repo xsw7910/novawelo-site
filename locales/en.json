@@ -130,6 +130,37 @@
     ],
     "card_title": "Printable guest signs",
     "card_body": "Welcome, Wi-Fi, house rules, parking, checkout and emergency info. One form, one PDF.",
-    "button": "Make guest signs"
+    "button": "Make guest signs",
+    "gallery": {
+      "title": "Six printable guest sign examples",
+      "note": "These English examples use the Classic design and fictional details. The Wi-Fi QR code is for a mock network only, and the emergency number is intentionally blank. Make your own signs above in English, French, Spanish or German.",
+      "cta": "Customize your own signs",
+      "items": {
+        "welcome": {
+          "alt": "Printable Airbnb welcome sign with an example cottage name and welcome message",
+          "caption": "A welcome sign introduces your vacation rental and makes guests feel at home."
+        },
+        "wifi": {
+          "alt": "Vacation rental guest Wi-Fi sign with an example QR code and fictional network name",
+          "caption": "A Wi-Fi QR sign gives guests an easy way to join your own guest network."
+        },
+        "rules": {
+          "alt": "Airbnb house rules sign showing no smoking, no parties and quiet hours",
+          "caption": "A house rules sign makes the most important property rules easy to find."
+        },
+        "parking": {
+          "alt": "Vacation rental parking sign with guest parking and driveway instructions",
+          "caption": "A parking sign shows guests where to park and which areas to keep clear."
+        },
+        "checkout": {
+          "alt": "Airbnb checkout sign with an 11 AM example departure time and checklist",
+          "caption": "A checkout sign shows departure time and the tasks to complete before leaving."
+        },
+        "emergency": {
+          "alt": "Vacation rental emergency information sign with blank number and placeholder address and host details",
+          "caption": "An emergency information sign can include the correct local emergency number, property address and host contact."
+        }
+      }
+    }
   }
 }

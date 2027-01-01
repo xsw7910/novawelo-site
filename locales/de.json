@@ -349,6 +349,37 @@
     ],
     "card_title": "Gästeschilder zum Drucken",
     "card_body": "Willkommen, WLAN, Hausregeln, Parken, Abreise und Notfall. Ein Formular, ein PDF.",
-    "button": "Gästeschilder erstellen"
+    "button": "Gästeschilder erstellen",
+    "gallery": {
+      "title": "Sechs Beispiele für druckbare Gästeschilder",
+      "note": "Diese Beispiele auf Englisch verwenden den klassischen Stil und fiktive Angaben. Der WLAN-QR-Code gilt nur für ein erfundenes Netzwerk; die Notrufnummer bleibt bewusst leer. Erstellen Sie oben eigene Schilder auf Deutsch, Englisch, Französisch oder Spanisch.",
+      "cta": "Eigene Schilder gestalten",
+      "items": {
+        "welcome": {
+          "alt": "Druckbares Airbnb-Willkommensschild mit Beispielnamen der Unterkunft und Begrüßung",
+          "caption": "Ein Willkommensschild stellt Ihre Ferienunterkunft vor und begrüßt die Gäste."
+        },
+        "wifi": {
+          "alt": "WLAN-Schild für eine Ferienunterkunft mit Beispiel-QR-Code und fiktivem Netzwerknamen",
+          "caption": "Ein WLAN-Schild mit QR-Code erleichtert Gästen die Verbindung zu Ihrem eigenen Gästenetz."
+        },
+        "rules": {
+          "alt": "Airbnb-Hausordnung mit Rauchverbot, Partyverbot und Ruhezeiten",
+          "caption": "Ein Schild mit der Hausordnung zeigt die wichtigsten Regeln der Unterkunft auf einen Blick."
+        },
+        "parking": {
+          "alt": "Parkschild für Ferienunterkünfte mit Hinweisen zum Gästeparkplatz und zur Einfahrt",
+          "caption": "Ein Parkschild zeigt, wo Gäste parken dürfen und welche Zufahrten frei bleiben müssen."
+        },
+        "checkout": {
+          "alt": "Airbnb-Abreiseschild mit Beispiel-Abreisezeit 11 Uhr und Checkliste",
+          "caption": "Ein Abreiseschild zeigt die Abreisezeit und die Aufgaben vor dem Verlassen der Unterkunft."
+        },
+        "emergency": {
+          "alt": "Notfallschild mit leerer Notrufnummer sowie Platzhaltern für Adresse und Gastgeberkontakt",
+          "caption": "Ein Notfallschild kann die korrekte örtliche Notrufnummer, die Adresse der Unterkunft und den Gastgeberkontakt enthalten."
+        }
+      }
+    }
   }
 }
