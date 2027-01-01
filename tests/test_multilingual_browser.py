@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA={l:json.loads((ROOT/'locales'/f'{l}.json').read_text()) for l in ('fr','es','de')}
-PAGES=('/resources/','/tools/wifi-qr-code/','/tools/checkout-instructions/',
+PAGES=('/resources/','/tools/wifi-qr-code/','/tools/checkout-instructions/','/tools/guest-sign-generator/',
        '/guides/airbnb-guest-guide-tablet/','/guides/fire-tablet-guest-guide/','/website-privacy/')
 
 class MultilingualBrowserTests(unittest.TestCase):

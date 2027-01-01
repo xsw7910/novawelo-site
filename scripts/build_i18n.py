@@ -16,6 +16,7 @@ ORIGIN='https://novawelo.novaaistudio.ca'
 LANGS={'en':'English','fr':'Français','es':'Español','de':'Deutsch'}
 LOCALIZED=('fr','es','de')
 PAGES={'hub':'/resources/','wifi':'/tools/wifi-qr-code/','checkout':'/tools/checkout-instructions/',
+       'signs':'/tools/guest-sign-generator/',
        'guide1':'/guides/airbnb-guest-guide-tablet/','guide2':'/guides/fire-tablet-guest-guide/',
        'privacy':'/website-privacy/'}
 OTHER_GUIDES=['/guides/airbnb-welcome-book-template/','/guides/airbnb-house-rules-template/',
@@ -25,11 +26,17 @@ ALT_START='<!-- locale-alternates:start -->'
 ALT_END='<!-- locale-alternates:end -->'
 NAV_START='<!-- locale-navigation:start -->'
 NAV_END='<!-- locale-navigation:end -->'
+SIGNS_START='<!-- signs:start -->'
+SIGNS_END='<!-- signs:end -->'
+TOOL_KEYS=('wifi','checkout','signs')
 STYLE='<link rel="stylesheet" href="/assets/i18n.css?v=1">'
 COPY_SCRIPT='<script defer src="/assets/locale-copy.js?v=1"></script>'
 ANALYTICS='<script defer src="/assets/site-analytics.js?v=5"></script>'
-TOOLS='<script defer src="/assets/host-tools.js?v=2"></script>'
-UI='<script defer src="/assets/host-tools-ui.js?v=2"></script>'
+TOOLS='<script defer src="/assets/host-tools.js?v=3"></script>'
+UI='<script defer src="/assets/host-tools-ui.js?v=3"></script>'
+QR='<script defer src="/assets/vendor/qrcode-2.0.4.js"></script>'
+SIGNS=('<link rel="stylesheet" href="/assets/guest-signs.css?v=1">'+QR+'<script defer src="/assets/guest-signs-copy.js?v=1"></script>'
+       '<script defer src="/assets/guest-signs.js?v=1"></script><script defer src="/assets/guide-demo.js?v=1"></script><script defer src="/assets/guest-signs-ui.js?v=1"></script>')
 E=html.escape
 
 def url(lang,key):
@@ -71,7 +78,7 @@ def header(lang,key,c):
 def footer(lang,key,c):
     items=[link('/',c['home_en'],extra=' hreflang="en"'),link('/help.html',c['help_en'],extra=' hreflang="en"'),
            link(url(lang,'hub'),c['resources']),link(url(lang,'privacy'),c['privacy']),link('/terms.html',c['terms_en'],extra=' hreflang="en"')]
-    if key not in ('wifi','checkout'):
+    if key not in TOOL_KEYS:
         items.insert(-1,f'<button type="button" class="analytics-settings">{E(c["prefs"])}</button>')
     return '<footer class="growth-footer"><div class="wrap"><a class="logo" href="/"><img src="/assets/icon.png" alt="" width="36" height="36">NovaWelo</a><p>'+''.join(items)+'</p><small>'+E(c['copyright'])+'</small></div></footer></body></html>\n'
 
@@ -82,7 +89,7 @@ def digital(lang,c):
             link('/#get',c['get'],'btn line',' hreflang="en"')+'</div></section>')
 
 def related(lang,key,d):
-    c=d['common'];r=[link(url(lang,k),d[k]['title']) for k in ('guide1','guide2','wifi','checkout') if k!=key]
+    c=d['common'];r=[link(url(lang,k),d[k]['title']) for k in ('guide1','guide2','signs','wifi','checkout') if k!=key]
     r.append(link(url(lang,'hub'),c['toolkit_link']))
     return '<section class="related no-print">'+heading(c['related'])+'<div class="growth-links">'+''.join(r)+'</div></section>'
 
@@ -91,8 +98,9 @@ def head(lang,key,d):
     desc=d[key]['description']
     canon=ORIGIN+url(lang,key)
     scripts=COPY_SCRIPT
-    if key=='wifi':scripts+=TOOLS+'<script defer src="/assets/vendor/qrcode-2.0.4.js"></script>'+UI
+    if key=='wifi':scripts+=TOOLS+QR+UI
     elif key=='checkout':scripts+=TOOLS+UI
+    elif key=='signs':scripts+=TOOLS+SIGNS
     else:scripts+=ANALYTICS
     return ('<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#0d2b2b">\n'
@@ -103,12 +111,14 @@ def head(lang,key,d):
 def hub(lang,d):
     c,h=d['common'],d['hub']
     out=intro(h['kicker'],h['title'],h['intro'])
-    out+='<nav class="tool-links" aria-label="'+E(c['tools_kicker'])+'">'+link(url(lang,'wifi'),h['wifi_button'])+link(url(lang,'checkout'),h['checkout_button'])+'</nav>'
+    out+='<nav class="tool-links" aria-label="'+E(c['tools_kicker'])+'">'+link(url(lang,'signs'),d['signs']['button'])+link(url(lang,'wifi'),h['wifi_button'])+link(url(lang,'checkout'),h['checkout_button'])+'</nav>'
     out+='<div class="toolkit-downloads">'+link('/resources/NovaWelo_Free_Host_Toolkit.pdf',c['download_pdf_en'],'btn dark',' download hreflang="en"')+link('/resources/NovaWelo_Free_Host_Toolkit.docx',c['download_word_en'],'btn line',' download hreflang="en"')+'</div>'
     out+='<p class="toolkit-formats">'+E(h['formats'])+'</p>'+para(h['download_note'])+'<div class="toolkit-grid">'
     for i,card in enumerate(h['cards'],1):
         out+=f'<article><img src="/resources/host-toolkit-preview-{i}.webp" alt="{E(card["alt"])}" loading="lazy" width="420" height="544"><div>'+heading(card['title'],3)+para(card['body'])+'</div></article>'
     out+='</div><section class="growth-hub">'+heading(h['tools_heading'])+para(h['tools_intro'])+'<div class="growth-cards">'
+    s=d['signs']
+    out+='<article class="wide">'+heading(s['card_title'],3)+para(s['card_body'])+link(url(lang,'signs'),s['button'],'btn dark')+'</article>'
     for key in ('wifi','checkout'):
         out+='<article>'+heading(h[key+'_card_title'],3)+para(h[key+'_card_body'])+link(url(lang,key),h[key+'_button'],'btn dark')+'</article>'
     out+='</div>'+heading(h['guides_heading'])+'<div class="growth-links">'+''.join(link(url(lang,k),d[k]['title']) for k in ('guide1','guide2'))+'</div>'
@@ -151,6 +161,55 @@ def checkout(lang,d):
     out+='<section class="guide-article no-print">'+heading(w['advice_title'])+para(w['advice_body'])+'</section>'
     return out+digital(lang,c)+related(lang,'checkout',d)
 
+def icon(name):
+    return f'<svg aria-hidden="true"><use href="#{name}"/></svg>'
+
+def step(text):
+    number,words=text.split('. ',1)
+    return f'<h2 class="sign-step"><span>{number}</span>{E(words)}</h2>'
+
+def signs_tool(w):
+    """The three steps of the sign generator. The English page has this part too, between markers."""
+    def text(field,label_text,placeholder='',limit=80,extra=''):
+        return label(field,label_text)+f'<input id="{field}" type="text" maxlength="{limit}" autocomplete="off"'+(f' placeholder="{E(placeholder)}"' if placeholder else '')+extra+'>'
+    def area(field,label_text,placeholder='',limit=600,rows=3):
+        return label(field,label_text)+f'<textarea id="{field}" maxlength="{limit}" rows="{rows}"'+(f' placeholder="{E(placeholder)}"' if placeholder else '')+'></textarea>'
+    def check(name,value,label_text,on=False,extra=''):
+        return f'<label class="check"><input type="checkbox" name="{name}" value="{value}"'+(' checked' if on else '')+f'{extra}> {E(label_text)}</label>'
+    def group(sign,symbol,body):
+        return (f'<details class="sign-group" data-sign="{sign}"'+(' open' if sign in ('welcome','wifi') else '')+f'><summary>{icon(symbol)}<span>{E(w["signs"][sign])}</span><small data-state="{sign}"></small></summary><div>{body}</div></details>')
+    rules=''.join(check('rules',k,v,k in ('smoking','parties','quiet')) for k,v in w['rules'].items())
+    rules+=('<div class="sign-pair"><div>'+label('quiet-from',w['quiet_from'])+'<input id="quiet-from" type="time" value="22:00"></div><div>'+label('quiet-to',w['quiet_to'])+'<input id="quiet-to" type="time" value="08:00"></div></div>')
+    wifi=(text('sign-ssid',w['ssid_label'],w['ssid_placeholder'],32)+label('sign-security',w['security_label'])+f'<select id="sign-security"><option value="WPA">{E(w["wpa_label"])}</option><option value="nopass">{E(w["open_label"])}</option></select>'+
+          text('sign-password',w['password_label'],w['password_placeholder'],64,' autocapitalize="none" spellcheck="false"')+check('show-password','1',w['show_password'],True)+check('hidden-network','1',w['hidden_label'])+'<p class="status" id="sign-wifi-error" role="status"></p>')
+    out='<form id="sign-form" class="sign-tool" autocomplete="off"><div class="sign-steps"><section class="input-card">'+step(w['step1'])
+    out+=group('welcome','home',text('sign-home',w['home_label'],w['home_placeholder'])+area('sign-message',w['message_label'],w['message_placeholder'],240,2))
+    out+=group('wifi','wifi',wifi)
+    out+=group('checkout','clock',label('sign-time',w['time_label'])+'<input id="sign-time" type="time" value="11:00"><fieldset><legend>'+E(w['tasks_label'])+'</legend>'+''.join(check('tasks',i,x,i<4) for i,x in enumerate(w['tasks']))+'</fieldset>'+area('checkout-more',w['checkout_extra'],rows=2))
+    out+=group('parking','car',area('sign-parking',w['parking_label'],w['parking_placeholder'])+''.join(check('parking',k,v) for k,v in w['parking'].items()))
+    out+=group('rules','rules',rules+area('rules-more',w['rules_extra'],rows=2))
+    out+=group('emergency','call',text('sign-emergency',w['emergency_label'],w['emergency_placeholder'],20)+text('sign-address',w['address_label'],limit=140)+text('sign-host',w['host_label'])+area('sign-notes',w['notes_label'],w['notes_placeholder'],400,2)+'<p class="sign-hint">'+E(w['blank_note'])+'</p>')
+    out+='<p class="privacy-note">'+E(w['privacy_note'])+'</p></section><section class="input-card">'+step(w['step2'])+'<fieldset class="sign-styles"><legend>'+E(w['style_label'])+'</legend>'
+    for k,v in w['styles'].items():
+        out+=f'<label><input type="radio" name="style" value="{k}"'+(' checked' if k=='classic' else '')+f'><canvas data-style="{k}" aria-hidden="true"></canvas><span>{E(v)}</span></label>'
+    out+='</fieldset>'+label('sign-language',w['language_label'])+'<select id="sign-language">'+''.join(f'<option value="{l}" lang="{l}">{name}</option>' for l,name in LANGS.items())+'</select><p class="sign-hint">'+E(w['language_note'])+'</p>'
+    out+='<fieldset class="sign-paper"><legend>'+E(w['paper_label'])+f'</legend><label class="check"><input type="radio" name="paper" value="letter" checked> {E(w["paper_letter"])}</label><label class="check"><input type="radio" name="paper" value="a4"> {E(w["paper_a4"])}</label></fieldset></section></div>'
+    out+='<section class="preview-card sign-preview">'+step(w['step3'])+'<div class="sign-thumbs">'
+    for k,v in w['signs'].items():
+        out+=f'<button type="button" data-show="{k}"'+(' aria-pressed="true"' if k=='welcome' else ' aria-pressed="false"')+f'><canvas aria-hidden="true"></canvas><span>{E(v)}</span></button>'
+    out+='</div><div class="sign-page"><canvas id="sign-canvas" role="img"></canvas><b id="sign-example" hidden>'+E(w['js']['example'])+'</b></div><p id="sign-note" class="sign-hint" role="status"></p>'
+    out+='<div class="actions"><button class="btn dark" type="button" id="signs-all" disabled>'+E(w['download_all'])+'</button><button class="btn line" type="button" id="signs-one" disabled>'+E(w['download_one'])+'</button></div><p id="signs-count" class="sign-hint"></p><p id="signs-status" class="status" role="status" aria-live="polite"></p>'
+    out+='<button class="sign-reset" type="button" id="signs-reset">'+E(w['reset'])+'</button></section></form>'
+    out+='<section id="signs-result" class="sign-result" tabindex="-1" hidden><div><p class="toolkit-kicker">'+E(w['result_kicker'])+'</p>'+heading(w['result_title'])+para(w['result_body'])+'<ul>'+''.join('<li>'+E(x)+'</li>' for x in w['result_points'])+'</ul>'+link('/#get',w['result_button'],'btn gold',' hreflang="en"')+'</div><div class="tablet" id="signs-demo" role="group" aria-label="NovaWelo"></div></section>'
+    out+='<section class="guide-article">'+heading(w['about_title'])+'<ol>'+''.join('<li>'+E(x)+'</li>' for x in w['about'])+'</ol>'+para(w['about_note'])+heading(w['faq_title'])+''.join(heading(q,3)+para(a) for q,a in w['faq'])+'</section>'
+    words=json.dumps(dict(w['js'],signs=w['signs']),ensure_ascii=False).replace('<','\\u003c')
+    sprite=re.search(r'<svg width="0" height="0".*?</svg>',(ROOT/'index.html').read_text(),re.S)[0]
+    return out+f'<script type="application/json" id="sign-words">{words}</script>'+sprite
+
+def signs(lang,d):
+    c,w=d['common'],d['signs']
+    return intro(c['tools_kicker'],w['title'],w['intro'])+signs_tool(w)+digital(lang,c)+related(lang,'signs',d)
+
 def guide(lang,key,d):
     c,g=d['common'],d[key]
     out=intro(c['guide_kicker'],g['title'],g['intro'])+'<div class="guide-article">'
@@ -166,9 +225,9 @@ def privacy(lang,d):
             heading(w['tools_title'])+para(w['tools_body'])+heading(w['app_title'])+'<p>'+E(w['app_body'].rstrip())+' '+link('/privacy-google.html',w['app_link'],extra=' hreflang="en"')+E(w['app_suffix'])+'</p></div>')
 
 def render(lang,key,d):
-    body={'hub':hub,'wifi':wifi,'checkout':checkout,'privacy':privacy}.get(key)
+    body={'hub':hub,'wifi':wifi,'checkout':checkout,'signs':signs,'privacy':privacy}.get(key)
     content=body(lang,d) if body else guide(lang,key,d)
-    width='wrap' if key in ('hub','wifi','checkout') else 'wrap guide-wrap'
+    width='wrap' if key in ('hub',)+TOOL_KEYS else 'wrap guide-wrap'
     return head(lang,key,d)+header(lang,key,d['common'])+f'<main id="main" class="growth-main"><div class="{width}">'+content+'</div></main>'+footer(lang,key,d['common'])
 
 def marker(text,start,end,new,insert):
@@ -181,8 +240,12 @@ def english(text,key):
     text=marker(text,NAV_START,NAV_END,language_nav('en',key,'Resource language'),lambda t,n:t.replace('</header>','</header>\n'+n,1))
     if STYLE not in text:text=text.replace('</head>',STYLE+'\n</head>',1)
     if key in ('wifi','checkout'):
-        text=text.replace('/assets/host-tools.js"', '/assets/host-tools.js?v=2"').replace('/assets/host-tools-ui.js"', '/assets/host-tools-ui.js?v=2"')
+        text=text.replace('/assets/host-tools.js"', '/assets/host-tools.js?v=3"').replace('/assets/host-tools-ui.js"', '/assets/host-tools-ui.js?v=3"')
     return text
+
+def english_signs(text):
+    words=json.loads((ROOT/'locales/en.json').read_text())['signs']
+    return marker(text,SIGNS_START,SIGNS_END,SIGNS_START+'\n'+signs_tool(words)+'\n'+SIGNS_END,None)
 
 def home_links(text):
     text=marker(text,NAV_START,NAV_END,language_nav('en','hub','Resource languages',home=True),lambda t,n:t.replace('  </div>\n  <div class="heroDevice">',n+'\n  </div>\n  <div class="heroDevice">',1))
@@ -211,7 +274,7 @@ def main():
     locale_js={lang:{"tools":d['js'],"analytics":dict(d['analytics'],privacy=d['common']['privacy'])} for lang,d in translations.items()}
     expected[ROOT/'assets/locale-copy.js']='/* Generated by scripts/build_i18n.py from locales/*.json. Public UI copy only. */\n(function(root){\n  const copy='+json.dumps(locale_js,ensure_ascii=False,indent=2)+';\n  if(typeof module==="object"&&module.exports)module.exports=copy;else root.NovaLocaleCopy=copy;\n})(typeof window==="undefined"?globalThis:window);\n'
     for key,path in PAGES.items():
-        p=ROOT/path.lstrip('/')/'index.html';expected[p]=english(p.read_text(),key)
+        p=ROOT/path.lstrip('/')/'index.html';expected[p]=english(english_signs(p.read_text()) if key=='signs' else p.read_text(),key)
     p=ROOT/'index.html';expected[p]=home_links(p.read_text())
     p=ROOT/'sitemap.xml';expected[p]=sitemap(p.read_text())
     changed=[]

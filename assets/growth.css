@@ -44,3 +44,4 @@
 .input-card .check{margin:3px 0}
 .input-card label:not(.check){margin:8px 0 0}
 @media(max-width:740px){.tool-layout .actions .btn{min-width:125px;padding:9px 16px}.tool-layout .actions{gap:8px}}
+.growth-cards .wide{grid-column:1/-1}

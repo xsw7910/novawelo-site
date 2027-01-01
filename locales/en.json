@@ -1,0 +1,135 @@
+{
+  "signs": {
+    "title": "Free Guest Sign Generator",
+    "description": "Make free printable signs for your Airbnb or vacation rental: welcome, Wi-Fi QR code, house rules, parking, checkout and emergency info. Download a PDF, no signup.",
+    "intro": "Six printable signs for your rental in one go. Type your details once, pick a style, and download the PDF. No account, no payment.",
+    "step1": "1. Your details",
+    "step2": "2. Style and language",
+    "step3": "3. Preview and download",
+    "home_label": "Property name",
+    "home_placeholder": "e.g. Lakeview Cottage",
+    "message_label": "Welcome message (optional)",
+    "message_placeholder": "Leave empty to use ours",
+    "ssid_label": "Network name (SSID)",
+    "ssid_placeholder": "e.g. Lakeview Guest",
+    "security_label": "Security type",
+    "wpa_label": "WPA / WPA2 (password)",
+    "open_label": "Open (no password)",
+    "password_label": "Wi-Fi password",
+    "password_placeholder": "Guest network password",
+    "show_password": "Print the password under the code",
+    "hidden_label": "Hidden network",
+    "rules": {
+      "smoking": "No smoking indoors",
+      "parties": "No parties or events",
+      "pets": "No pets",
+      "guests": "Registered guests only",
+      "shoes": "Shoes off inside",
+      "quiet": "Quiet hours"
+    },
+    "quiet_from": "From",
+    "quiet_to": "To",
+    "rules_extra": "More rules, one per line",
+    "parking_label": "Where to park, one instruction per line",
+    "parking_placeholder": "e.g. Use the gravel spot on the left",
+    "parking": {
+      "assigned": "Park only in this space",
+      "block": "Keep the driveway clear for neighbors",
+      "lock": "Lock the car, take valuables"
+    },
+    "time_label": "Checkout time",
+    "tasks_label": "Before guests leave",
+    "tasks": [
+      "Return keys to the designated location",
+      "Check for personal belongings",
+      "Turn off lights and unattended appliances",
+      "Close windows and lock the door",
+      "Put used towels in the designated area",
+      "Place rubbish in the designated bins"
+    ],
+    "checkout_extra": "More tasks, one per line",
+    "emergency_label": "Emergency number",
+    "emergency_placeholder": "e.g. 911 or 112",
+    "address_label": "Property address",
+    "host_label": "Host name and phone",
+    "notes_label": "Good to know, one per line",
+    "notes_placeholder": "e.g. First-aid kit: under the sink",
+    "blank_note": "Anything you leave empty becomes a line to fill in by hand.",
+    "style_label": "Style",
+    "styles": {
+      "classic": "Classic",
+      "living": "Living room",
+      "cabin": "Cabin",
+      "simple": "Simple (saves ink)"
+    },
+    "language_label": "Language on the signs",
+    "language_note": "Your own text is printed as you typed it.",
+    "paper_label": "Paper size",
+    "paper_letter": "US Letter",
+    "paper_a4": "A4",
+    "privacy_note": "🔒 Your signs are made on this device. Nothing you type is sent or saved. Do not put door codes on a sign.",
+    "download_all": "Download all signs (PDF)",
+    "download_one": "Download only this sign",
+    "reset": "Start over",
+    "signs": {
+      "welcome": "Welcome",
+      "wifi": "Wi-Fi",
+      "rules": "House Rules",
+      "parking": "Parking",
+      "checkout": "Checkout",
+      "emergency": "Emergency Info"
+    },
+    "js": {
+      "ready": "Ready",
+      "example": "Example",
+      "need": {
+        "welcome": "Add the property name to make this sign.",
+        "wifi": "Add your network name to make this sign.",
+        "rules": "Choose or write a rule to make this sign.",
+        "parking": "Say where to park to make this sign."
+      },
+      "too_long": "This text is too long for one page. Please shorten it.",
+      "count": "{n} of 6 signs are ready and go into the PDF.",
+      "working": "Making your PDF…",
+      "done": "Downloaded. Print it at 100% size.",
+      "done_wifi": "Downloaded. Print it at 100% size, and scan the Wi-Fi code once before guests arrive.",
+      "failed": "The PDF could not be made. Please try again.",
+      "preview": "Preview of the sign: {sign}",
+      "tap": "Tap to try it"
+    },
+    "result_kicker": "YOUR SIGNS ARE READY",
+    "result_title": "Now see them on a tablet",
+    "result_body": "This is the same information in NovaWelo, the digital guest guide. Tap the tablet to try it.",
+    "result_points": [
+      "Change the Wi-Fi or checkout time from your phone, with nothing to reprint",
+      "Guests choose from eight languages",
+      "Signs stay free. The app is free for 14 days, then one payment"
+    ],
+    "result_button": "Try NovaWelo free for 14 days",
+    "about_title": "How to use the signs",
+    "about": [
+      "Type your details. A sign joins the PDF as soon as it has what it needs.",
+      "Choose a style, the language of the signs and your paper size.",
+      "Download all signs or only one, and print at 100% size."
+    ],
+    "about_note": "Scan the printed Wi-Fi code with your own phone before guests arrive, and use a guest network rather than your private one. Check emergency numbers for your country.",
+    "faq_title": "Questions",
+    "faq": [
+      [
+        "Is it really free?",
+        "Yes. All six signs are free to download and print, with no account. NovaWelo, the app that shows the same information on a tablet, is the paid product."
+      ],
+      [
+        "Where do my details go?",
+        "Nowhere. The signs are drawn in your browser, and nothing is kept after you close the page."
+      ],
+      [
+        "Can I print signs in another language?",
+        "Yes, in English, French, Spanish and German. Ready-made lines are translated; your own text is printed as you typed it."
+      ]
+    ],
+    "card_title": "Printable guest signs",
+    "card_body": "Welcome, Wi-Fi, house rules, parking, checkout and emergency info. One form, one PDF.",
+    "button": "Make guest signs"
+  }
+}

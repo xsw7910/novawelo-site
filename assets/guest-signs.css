@@ -1,0 +1,44 @@
+/* Free guest sign generator: details and style on the left, the signs themselves on the right. */
+.sign-tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.sign-steps{display:grid;gap:24px;min-width:0}
+.sign-tool .input-card{display:flex;flex-direction:column;gap:10px}
+.sign-group{border:1px solid var(--sand);border-radius:12px;background:#fdfcfa}
+.sign-group summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 40px 6px 14px;cursor:pointer;font-weight:650;font-size:17px;color:var(--pine);list-style:none}
+.sign-group summary::-webkit-details-marker{display:none}
+.sign-group summary svg{width:24px;height:24px;flex:none;color:var(--green)}
+.sign-group summary small{margin-left:auto;font-size:13px;font-weight:600;color:#6a5a3a}.sign-group summary small.ok{color:var(--green)}
+.sign-group summary::after{right:16px;top:18px}
+.sign-group>div{display:flex;flex-direction:column;gap:9px;padding:2px 14px 16px}
+.sign-tool svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sign-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sign-tool textarea{resize:vertical;min-height:64px}
+.sign-tool .privacy-note{margin-top:6px}
+.sign-hint{font-size:14px;line-height:1.45;color:#4b5d52;margin:0}
+#sign-wifi-error:empty,#signs-status:empty,#sign-note:empty{display:none}#sign-wifi-error{color:#a3361b;margin:0}
+.input-card .sign-styles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:0;padding:0}.sign-styles legend{margin-bottom:8px}
+.input-card .sign-styles label{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;font-size:13px;line-height:1.25;text-align:center;cursor:pointer}
+.input-card .sign-styles input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.sign-styles canvas,.sign-thumbs canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--sand)}
+.sign-styles input:checked+canvas,.sign-thumbs [aria-pressed=true] canvas{box-shadow:0 0 0 3px var(--green)}
+.sign-styles input:focus-visible+canvas,.sign-thumbs button:focus-visible canvas{box-shadow:0 0 0 3px var(--gold)}
+.input-card .sign-paper{display:flex;flex-wrap:wrap;gap:6px 26px}.sign-paper .check{align-items:center}.input-card .sign-paper input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--green)}
+.sign-preview{position:sticky;top:16px}
+.sign-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sign-thumbs button{border:0;background:none;padding:0;font:600 12px/1.25 Figtree,sans-serif;color:var(--pine);cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center;min-width:0}
+.sign-thumbs span{overflow-wrap:anywhere;hyphens:auto}.sign-thumbs .example canvas{opacity:.42}
+.sign-page{position:relative;margin:18px auto 12px;width:min(100%,58vh,520px);min-width:min(100%,270px)}
+.sign-page canvas{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--sand),0 12px 30px #102d2b22}
+.sign-page b{position:absolute;right:10px;top:10px;padding:5px 12px;border-radius:99px;background:var(--gold);color:#1c2a22;font-size:13px}
+.sign-page b[hidden]{display:none}
+.sign-preview .actions{margin-top:16px}.sign-preview #signs-count{margin-top:12px}.sign-preview .status{margin:8px 0 0}
+.sign-reset{border:0;background:none;padding:10px 0;font:600 14px Figtree,sans-serif;color:var(--pine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sign-result{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px);align-items:center;margin:32px 0;padding:clamp(22px,4vw,48px);border-radius:20px;background:var(--pine);color:#fff;outline:none;scroll-margin-top:12px}
+.sign-result[hidden]{display:none}
+.sign-result .toolkit-kicker{color:var(--gold)}.sign-result h2{font-size:clamp(27px,3.2vw,42px);margin:8px 0 12px}
+.sign-result ul{margin:16px 0 24px;padding-left:20px;display:grid;gap:8px}.sign-result p,.sign-result li{font-size:16px;line-height:1.5}
+.sign-result .tablet{margin-bottom:26px}.sign-result .tablet:not(.new) .touch{opacity:0;visibility:hidden}
+.guide-article h3{font-size:19px;color:var(--pine);margin:18px 0 4px}
+@media(max-width:900px){.sign-tool,.sign-result{grid-template-columns:minmax(0,1fr)}.sign-preview{position:static}.sign-page{width:min(100%,440px)}}
+@media(max-width:520px){.sign-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}.sign-thumbs button{font-size:13px}.sign-preview .actions .btn{flex:1 0 100%}.sign-result .btn{width:100%;text-align:center;padding-block:10px}.sign-result{margin-inline:-6px;padding-inline:16px}}
+.sign-tool .sign-step{display:flex;align-items:center;gap:12px;margin-bottom:10px}.sign-step span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--pine);color:var(--gold);font:700 18px/1 Figtree,sans-serif}
+.input-card .sign-styles legend{padding:0}.guide-article p+h2{margin-top:30px}

@@ -86,7 +86,7 @@ class GeoTests(unittest.TestCase):
         i18n = importlib.util.module_from_spec(spec); spec.loader.exec_module(i18n)
         xml = (ROOT/"sitemap.xml").read_text()
         updated = i18n.sitemap(xml)
-        self.assertIn("<loc>" + ORIGIN + "/resources/</loc><lastmod>2026-12-31</lastmod>", updated)
+        self.assertIn("<loc>" + ORIGIN + "/resources/</loc><lastmod>2027-01-01</lastmod>", updated)
         self.assertEqual(xml, updated)
 
     def test_product_facts_and_home_schema_agree(self):

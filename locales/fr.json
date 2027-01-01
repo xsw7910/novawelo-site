@@ -217,5 +217,138 @@
     "allow": "Autoriser",
     "decline": "Refuser",
     "suffix": " les statistiques"
+  },
+  "signs": {
+    "title": "Générateur gratuit d’affiches pour les voyageurs",
+    "description": "Créez gratuitement les affiches de votre location de vacances : bienvenue, code QR Wi-Fi, règlement, stationnement, départ et urgences. PDF à imprimer, sans inscription.",
+    "intro": "Six affiches à imprimer pour votre logement, en une seule fois. Saisissez vos renseignements, choisissez un style et téléchargez le PDF. Aucun compte ni paiement requis.",
+    "step1": "1. Vos renseignements",
+    "step2": "2. Style et langue",
+    "step3": "3. Aperçu et téléchargement",
+    "home_label": "Nom du logement",
+    "home_placeholder": "p. ex. Chalet du lac",
+    "message_label": "Message de bienvenue (facultatif)",
+    "message_placeholder": "Laissez vide pour utiliser le nôtre",
+    "ssid_label": "Nom du réseau (SSID)",
+    "ssid_placeholder": "p. ex. Chalet du lac – invités",
+    "security_label": "Type de sécurité",
+    "wpa_label": "WPA / WPA2 (avec mot de passe)",
+    "open_label": "Réseau ouvert (sans mot de passe)",
+    "password_label": "Mot de passe Wi-Fi",
+    "password_placeholder": "Mot de passe du réseau invité",
+    "show_password": "Imprimer le mot de passe sous le code",
+    "hidden_label": "Réseau masqué",
+    "rules": {
+      "smoking": "Interdiction de fumer à l’intérieur",
+      "parties": "Pas de fêtes ni d’événements",
+      "pets": "Animaux non admis",
+      "guests": "Voyageurs inscrits seulement",
+      "shoes": "Chaussures à enlever à l’intérieur",
+      "quiet": "Heures calmes"
+    },
+    "quiet_from": "De",
+    "quiet_to": "À",
+    "rules_extra": "Autres règles, une par ligne",
+    "parking_label": "Où se garer, une consigne par ligne",
+    "parking_placeholder": "p. ex. Place en gravier, à gauche",
+    "parking": {
+      "assigned": "Se garer uniquement à cet emplacement",
+      "block": "Laisser l’allée libre pour les voisins",
+      "lock": "Verrouiller la voiture, emporter les objets de valeur"
+    },
+    "time_label": "Heure de départ",
+    "tasks_label": "Avant le départ",
+    "tasks": [
+      "Remettre les clés à l’endroit indiqué",
+      "Vérifier que vous n’oubliez aucun effet personnel",
+      "Éteindre les lumières et les appareils électriques laissés sans surveillance",
+      "Fermer les fenêtres et verrouiller la porte",
+      "Déposer les serviettes utilisées à l’endroit indiqué",
+      "Déposer les déchets dans les bacs prévus à cet effet"
+    ],
+    "checkout_extra": "Autres tâches, une par ligne",
+    "emergency_label": "Numéro d’urgence",
+    "emergency_placeholder": "p. ex. 911 ou 112",
+    "address_label": "Adresse du logement",
+    "host_label": "Nom et téléphone de l’hôte",
+    "notes_label": "Bon à savoir, une ligne par élément",
+    "notes_placeholder": "p. ex. Trousse de secours : sous l’évier",
+    "blank_note": "Ce que vous laissez vide devient une ligne à remplir à la main.",
+    "style_label": "Style",
+    "styles": {
+      "classic": "Classique",
+      "living": "Salon",
+      "cabin": "Chalet",
+      "simple": "Simple (économise l’encre)"
+    },
+    "language_label": "Langue des affiches",
+    "language_note": "Votre propre texte est imprimé tel que vous l’avez saisi.",
+    "paper_label": "Format du papier",
+    "paper_letter": "Lettre US",
+    "paper_a4": "A4",
+    "privacy_note": "🔒 Vos affiches sont créées sur cet appareil. Rien de ce que vous saisissez n’est envoyé ni enregistré. N’inscrivez pas de codes d’accès sur une affiche.",
+    "download_all": "Télécharger toutes les affiches (PDF)",
+    "download_one": "Télécharger cette affiche seulement",
+    "reset": "Recommencer",
+    "signs": {
+      "welcome": "Bienvenue",
+      "wifi": "Wi-Fi",
+      "rules": "Règlement",
+      "parking": "Stationnement",
+      "checkout": "Départ",
+      "emergency": "Urgences"
+    },
+    "js": {
+      "ready": "Prête",
+      "example": "Exemple",
+      "need": {
+        "welcome": "Ajoutez le nom du logement pour créer cette affiche.",
+        "wifi": "Ajoutez le nom du réseau pour créer cette affiche.",
+        "rules": "Choisissez ou écrivez une règle pour créer cette affiche.",
+        "parking": "Indiquez où se garer pour créer cette affiche."
+      },
+      "too_long": "Ce texte est trop long pour une page. Veuillez le raccourcir.",
+      "count": "{n} affiches sur 6 sont prêtes et figurent dans le PDF.",
+      "working": "Création du PDF…",
+      "done": "Téléchargé. Imprimez à 100 %.",
+      "done_wifi": "Téléchargé. Imprimez à 100 % et scannez une fois le code Wi-Fi avant l’arrivée des voyageurs.",
+      "failed": "Impossible de créer le PDF. Veuillez réessayer.",
+      "preview": "Aperçu de l’affiche : {sign}",
+      "tap": "Touchez pour essayer"
+    },
+    "result_kicker": "VOS AFFICHES SONT PRÊTES",
+    "result_title": "Voyez-les maintenant sur une tablette",
+    "result_body": "Voici les mêmes renseignements dans NovaWelo, le guide d’accueil numérique. Touchez la tablette pour l’essayer.",
+    "result_points": [
+      "Changez le Wi-Fi ou l’heure de départ depuis votre téléphone, sans rien réimprimer",
+      "Les voyageurs choisissent parmi huit langues",
+      "Les affiches restent gratuites. L’application est gratuite pendant 14 jours, puis un seul paiement"
+    ],
+    "result_button": "Essayer NovaWelo gratuitement pendant 14 jours",
+    "about_title": "Comment utiliser les affiches",
+    "about": [
+      "Saisissez vos renseignements. Une affiche s’ajoute au PDF dès qu’elle est complète.",
+      "Choisissez un style, la langue des affiches et le format du papier.",
+      "Téléchargez toutes les affiches ou une seule, puis imprimez à 100 %."
+    ],
+    "about_note": "Scannez le code Wi-Fi imprimé avec votre téléphone avant l’arrivée des voyageurs, et utilisez un réseau invité plutôt que votre réseau privé. Vérifiez les numéros d’urgence de votre pays.",
+    "faq_title": "Questions",
+    "faq": [
+      [
+        "Est-ce vraiment gratuit?",
+        "Oui. Les six affiches se téléchargent et s’impriment gratuitement, sans compte. NovaWelo, l’application qui présente ces renseignements sur une tablette, est le produit payant."
+      ],
+      [
+        "Où vont mes renseignements?",
+        "Nulle part. Les affiches sont dessinées dans votre navigateur et rien n’est conservé une fois la page fermée."
+      ],
+      [
+        "Puis-je imprimer les affiches dans une autre langue?",
+        "Oui, en français, en anglais, en espagnol et en allemand. Les phrases proposées sont traduites; votre propre texte est imprimé tel quel."
+      ]
+    ],
+    "card_title": "Affiches à imprimer",
+    "card_body": "Bienvenue, Wi-Fi, règlement, stationnement, départ et urgences. Un formulaire, un PDF.",
+    "button": "Créer des affiches"
   }
 }
