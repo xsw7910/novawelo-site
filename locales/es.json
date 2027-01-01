@@ -349,6 +349,37 @@
     ],
     "card_title": "Carteles para imprimir",
     "card_body": "Bienvenida, Wi-Fi, normas, estacionamiento, salida y emergencias. Un formulario, un PDF.",
-    "button": "Crear carteles"
+    "button": "Crear carteles",
+    "gallery": {
+      "title": "Seis ejemplos de carteles imprimibles para huéspedes",
+      "note": "Estos ejemplos en inglés utilizan el estilo Clásico y datos ficticios. El código QR de Wi-Fi corresponde únicamente a una red ficticia y el número de emergencia se ha dejado en blanco intencionadamente. Crea tus propios carteles arriba en español, inglés, francés o alemán.",
+      "cta": "Personalizar tus carteles",
+      "items": {
+        "welcome": {
+          "alt": "Ejemplo de cartel de bienvenida de Airbnb con nombre del alojamiento y mensaje de bienvenida",
+          "caption": "Un cartel de bienvenida presenta tu alojamiento vacacional y ayuda a los huéspedes a sentirse en casa."
+        },
+        "wifi": {
+          "alt": "Cartel de Wi-Fi para alojamiento vacacional con código QR y nombre de red ficticios",
+          "caption": "Un cartel con QR de Wi-Fi facilita la conexión de los huéspedes a tu propia red de invitados."
+        },
+        "rules": {
+          "alt": "Cartel de normas de Airbnb con prohibiciones de fumar y de fiestas, y horario de silencio",
+          "caption": "Un cartel con normas de la casa presenta las reglas más importantes del alojamiento."
+        },
+        "parking": {
+          "alt": "Cartel de aparcamiento para alojamiento vacacional con indicaciones de plazas y accesos",
+          "caption": "Un cartel de aparcamiento indica dónde aparcar y qué accesos deben quedar libres."
+        },
+        "checkout": {
+          "alt": "Cartel de salida de Airbnb con hora de ejemplo a las 11 y lista de tareas",
+          "caption": "Un cartel de salida muestra la hora y las tareas que deben completarse antes de salir."
+        },
+        "emergency": {
+          "alt": "Cartel de emergencias con número en blanco y campos de ejemplo para dirección y contacto del anfitrión",
+          "caption": "Un cartel de emergencias puede incluir el número local correcto, la dirección del alojamiento y el contacto del anfitrión."
+        }
+      }
+    }
   }
 }

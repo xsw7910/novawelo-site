@@ -35,7 +35,7 @@ ANALYTICS='<script defer src="/assets/site-analytics.js?v=5"></script>'
 TOOLS='<script defer src="/assets/host-tools.js?v=3"></script>'
 UI='<script defer src="/assets/host-tools-ui.js?v=3"></script>'
 QR='<script defer src="/assets/vendor/qrcode-2.0.4.js"></script>'
-SIGNS=('<link rel="stylesheet" href="/assets/guest-signs.css?v=1">'+QR+'<script defer src="/assets/guest-signs-copy.js?v=1"></script>'
+SIGNS=('<link rel="stylesheet" href="/assets/guest-signs.css?v=2">'+QR+'<script defer src="/assets/guest-signs-copy.js?v=1"></script>'
        '<script defer src="/assets/guest-signs.js?v=1"></script><script defer src="/assets/guide-demo.js?v=1"></script><script defer src="/assets/guest-signs-ui.js?v=1"></script>')
 E=html.escape
 
@@ -168,6 +168,20 @@ def step(text):
     number,words=text.split('. ',1)
     return f'<h2 class="sign-step"><span>{number}</span>{E(words)}</h2>'
 
+SIGN_EXAMPLES={
+    'welcome':'airbnb-welcome-sign.webp', 'wifi':'vacation-rental-wifi-qr-sign.webp',
+    'rules':'airbnb-house-rules-sign.webp', 'parking':'vacation-rental-parking-sign.webp',
+    'checkout':'airbnb-checkout-sign.webp', 'emergency':'vacation-rental-emergency-info-sign.webp',
+}
+
+def sign_gallery(w):
+    g=w['gallery']
+    out='<section id="sign-examples" class="sign-examples no-print">'+heading(g['title'])+para(g['note'])+'<div class="sign-examples-grid">'
+    for key,filename in SIGN_EXAMPLES.items():
+        item=g['items'][key]
+        out+=f'<figure><img src="/assets/guest-sign-examples/{filename}" alt="{E(item["alt"])}" width="960" height="1242" loading="lazy" decoding="async"><figcaption>{E(item["caption"])}</figcaption></figure>'
+    return out+'</div>'+link('#sign-form',g['cta'],'btn dark')+'</section>'
+
 def signs_tool(w):
     """The three steps of the sign generator. The English page has this part too, between markers."""
     def text(field,label_text,placeholder='',limit=80,extra=''):
@@ -202,6 +216,7 @@ def signs_tool(w):
     out+='<button class="sign-reset" type="button" id="signs-reset">'+E(w['reset'])+'</button></section></form>'
     out+='<section id="signs-result" class="sign-result" tabindex="-1" hidden><div><p class="toolkit-kicker">'+E(w['result_kicker'])+'</p>'+heading(w['result_title'])+para(w['result_body'])+'<ul>'+''.join('<li>'+E(x)+'</li>' for x in w['result_points'])+'</ul>'+link('/#get',w['result_button'],'btn gold',' hreflang="en"')+'</div><div class="tablet" id="signs-demo" role="group" aria-label="NovaWelo"></div></section>'
     out+='<section class="guide-article">'+heading(w['about_title'])+'<ol>'+''.join('<li>'+E(x)+'</li>' for x in w['about'])+'</ol>'+para(w['about_note'])+heading(w['faq_title'])+''.join(heading(q,3)+para(a) for q,a in w['faq'])+'</section>'
+    out+=sign_gallery(w)
     words=json.dumps(dict(w['js'],signs=w['signs']),ensure_ascii=False).replace('<','\\u003c')
     sprite=re.search(r'<svg width="0" height="0".*?</svg>',(ROOT/'index.html').read_text(),re.S)[0]
     return out+f'<script type="application/json" id="sign-words">{words}</script>'+sprite
@@ -245,6 +260,7 @@ def english(text,key):
 
 def english_signs(text):
     words=json.loads((ROOT/'locales/en.json').read_text())['signs']
+    text=text.replace('/assets/guest-signs.css?v=1','/assets/guest-signs.css?v=2')
     return marker(text,SIGNS_START,SIGNS_END,SIGNS_START+'\n'+signs_tool(words)+'\n'+SIGNS_END,None)
 
 def home_links(text):

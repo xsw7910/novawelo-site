@@ -349,6 +349,37 @@
     ],
     "card_title": "Affiches à imprimer",
     "card_body": "Bienvenue, Wi-Fi, règlement, stationnement, départ et urgences. Un formulaire, un PDF.",
-    "button": "Créer des affiches"
+    "button": "Créer des affiches",
+    "gallery": {
+      "title": "Six exemples d’affiches à imprimer pour les voyageurs",
+      "note": "Ces exemples en anglais utilisent le style Classique et des renseignements fictifs. Le code QR Wi-Fi correspond uniquement à un réseau fictif et le numéro d’urgence est volontairement laissé vide. Créez vos propres affiches ci-dessus en français, en anglais, en espagnol ou en allemand.",
+      "cta": "Personnaliser vos affiches",
+      "items": {
+        "welcome": {
+          "alt": "Exemple d’affiche de bienvenue Airbnb avec le nom du chalet et un message d’accueil",
+          "caption": "Une affiche de bienvenue présente votre location de vacances et accueille les voyageurs."
+        },
+        "wifi": {
+          "alt": "Affiche Wi-Fi pour une location de vacances avec un code QR et un nom de réseau fictifs",
+          "caption": "Une affiche QR Wi-Fi permet aux voyageurs de rejoindre facilement votre réseau invité."
+        },
+        "rules": {
+          "alt": "Affiche du règlement Airbnb avec interdiction de fumer et de faire la fête, et heures de calme",
+          "caption": "Une affiche du règlement présente clairement les règles essentielles du logement."
+        },
+        "parking": {
+          "alt": "Affiche de stationnement pour une location de vacances avec des consignes de stationnement et d’accès",
+          "caption": "Une affiche de stationnement indique où se garer et quels accès laisser libres."
+        },
+        "checkout": {
+          "alt": "Affiche de départ Airbnb avec un exemple d’heure de départ à 11 h et une liste de tâches",
+          "caption": "Une affiche de départ indique l’heure et les tâches à terminer avant de partir."
+        },
+        "emergency": {
+          "alt": "Affiche des urgences avec numéro vide et champs d’exemple pour l’adresse et les coordonnées de l’hôte",
+          "caption": "Une affiche des urgences peut indiquer le numéro local correct, l’adresse du logement et les coordonnées de l’hôte."
+        }
+      }
+    }
   }
 }

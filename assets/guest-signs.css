@@ -42,3 +42,14 @@
 @media(max-width:520px){.sign-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}.sign-thumbs button{font-size:13px}.sign-preview .actions .btn{flex:1 0 100%}.sign-result .btn{width:100%;text-align:center;padding-block:10px}.sign-result{margin-inline:-6px;padding-inline:16px}}
 .sign-tool .sign-step{display:flex;align-items:center;gap:12px;margin-bottom:10px}.sign-step span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--pine);color:var(--gold);font:700 18px/1 Figtree,sans-serif}
 .input-card .sign-styles legend{padding:0}.guide-article p+h2{margin-top:30px}
+/* Static illustrative examples are intentionally separate from the private form and PDF. */
+.sign-examples{margin:30px auto;padding:clamp(20px,4vw,38px);background:#fff;border:1px solid var(--sand);border-radius:20px}
+.sign-examples h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px);color:var(--pine)}
+.sign-examples>p{max-width:820px;margin:0 0 22px;line-height:1.6}
+.sign-examples-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;margin-bottom:24px}
+.sign-examples-grid figure{margin:0;min-width:0}
+.sign-examples-grid img{display:block;width:100%;height:auto;border:1px solid var(--sand);border-radius:10px;background:#faf8f5}
+.sign-examples-grid figcaption{margin-top:9px;font-size:15px;line-height:1.5;color:var(--pine)}
+@media(max-width:720px){.sign-examples-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+@media(max-width:420px){.sign-examples>.btn{width:100%;text-align:center}}
+@media(max-width:360px){.sign-examples-grid{grid-template-columns:minmax(0,1fr)}}
