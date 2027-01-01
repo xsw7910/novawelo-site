@@ -217,5 +217,138 @@
     "allow": "Permitir",
     "decline": "Rechazar",
     "suffix": " el análisis"
+  },
+  "signs": {
+    "title": "Generador gratuito de carteles para huéspedes",
+    "description": "Crea gratis carteles para tu Airbnb o alquiler vacacional: bienvenida, código QR de Wi-Fi, normas, estacionamiento, salida y emergencias. PDF para imprimir, sin registro.",
+    "intro": "Seis carteles para imprimir de una sola vez. Escribe tus datos, elige un estilo y descarga el PDF. Sin cuenta ni pagos.",
+    "step1": "1. Tus datos",
+    "step2": "2. Estilo e idioma",
+    "step3": "3. Vista previa y descarga",
+    "home_label": "Nombre del alojamiento",
+    "home_placeholder": "Ej. Casa del Lago",
+    "message_label": "Mensaje de bienvenida (opcional)",
+    "message_placeholder": "Déjalo vacío para usar el nuestro",
+    "ssid_label": "Nombre de la red (SSID)",
+    "ssid_placeholder": "Ej. Casa del Lago - Huéspedes",
+    "security_label": "Tipo de seguridad",
+    "wpa_label": "WPA / WPA2 (con contraseña)",
+    "open_label": "Abierta (sin contraseña)",
+    "password_label": "Contraseña de Wi-Fi",
+    "password_placeholder": "Contraseña de la red para huéspedes",
+    "show_password": "Imprimir la contraseña debajo del código",
+    "hidden_label": "Red oculta",
+    "rules": {
+      "smoking": "No fumar en el interior",
+      "parties": "Sin fiestas ni eventos",
+      "pets": "No se admiten mascotas",
+      "guests": "Solo huéspedes registrados",
+      "shoes": "Sin zapatos en el interior",
+      "quiet": "Horas de silencio"
+    },
+    "quiet_from": "Desde",
+    "quiet_to": "Hasta",
+    "rules_extra": "Más normas, una por línea",
+    "parking_label": "Dónde estacionar, una indicación por línea",
+    "parking_placeholder": "Ej. Zona de grava, a la izquierda",
+    "parking": {
+      "assigned": "Estacionar solo en este lugar",
+      "block": "Dejar libre la entrada para los vecinos",
+      "lock": "Cerrar el coche y llevarse los objetos de valor"
+    },
+    "time_label": "Hora de salida",
+    "tasks_label": "Antes de irse",
+    "tasks": [
+      "Devolver las llaves al lugar indicado",
+      "Comprobar que no quedes con objetos personales olvidados",
+      "Apagar las luces y los electrodomésticos que queden sin supervisión",
+      "Cerrar las ventanas y la puerta con llave",
+      "Dejar las toallas usadas en el lugar indicado",
+      "Depositar la basura en los contenedores indicados"
+    ],
+    "checkout_extra": "Más tareas, una por línea",
+    "emergency_label": "Número de emergencias",
+    "emergency_placeholder": "Ej. 911 o 112",
+    "address_label": "Dirección del alojamiento",
+    "host_label": "Nombre y teléfono del anfitrión",
+    "notes_label": "Información útil, una por línea",
+    "notes_placeholder": "Ej. Botiquín: debajo del fregadero",
+    "blank_note": "Lo que dejes vacío será una línea para rellenar a mano.",
+    "style_label": "Estilo",
+    "styles": {
+      "classic": "Clásico",
+      "living": "Salón",
+      "cabin": "Cabaña",
+      "simple": "Sencillo (ahorra tinta)"
+    },
+    "language_label": "Idioma de los carteles",
+    "language_note": "Tu propio texto se imprime tal como lo escribes.",
+    "paper_label": "Tamaño del papel",
+    "paper_letter": "Carta (EE. UU.)",
+    "paper_a4": "A4",
+    "privacy_note": "🔒 Los carteles se crean en este dispositivo. Nada de lo que escribes se envía ni se guarda. No pongas códigos de acceso en un cartel.",
+    "download_all": "Descargar todos los carteles (PDF)",
+    "download_one": "Descargar solo este cartel",
+    "reset": "Empezar de nuevo",
+    "signs": {
+      "welcome": "Bienvenida",
+      "wifi": "Wi-Fi",
+      "rules": "Normas",
+      "parking": "Estacionamiento",
+      "checkout": "Salida",
+      "emergency": "Emergencias"
+    },
+    "js": {
+      "ready": "Listo",
+      "example": "Ejemplo",
+      "need": {
+        "welcome": "Añade el nombre del alojamiento para crear este cartel.",
+        "wifi": "Añade el nombre de la red para crear este cartel.",
+        "rules": "Elige o escribe una norma para crear este cartel.",
+        "parking": "Indica dónde estacionar para crear este cartel."
+      },
+      "too_long": "Este texto es demasiado largo para una página. Acórtalo.",
+      "count": "{n} de 6 carteles están listos y se incluyen en el PDF.",
+      "working": "Creando el PDF…",
+      "done": "Descargado. Imprímelo al 100 %.",
+      "done_wifi": "Descargado. Imprímelo al 100 % y escanea una vez el código Wi-Fi antes de que lleguen los huéspedes.",
+      "failed": "No se pudo crear el PDF. Inténtalo de nuevo.",
+      "preview": "Vista previa del cartel: {sign}",
+      "tap": "Toca para probar"
+    },
+    "result_kicker": "TUS CARTELES ESTÁN LISTOS",
+    "result_title": "Ahora míralos en una tablet",
+    "result_body": "Esta es la misma información en NovaWelo, la guía digital para huéspedes. Toca la tablet para probarla.",
+    "result_points": [
+      "Cambia el Wi-Fi o la hora de salida desde tu teléfono, sin volver a imprimir nada",
+      "Los huéspedes eligen entre ocho idiomas",
+      "Los carteles siguen siendo gratis. La aplicación es gratis durante 14 días y después tiene un pago único"
+    ],
+    "result_button": "Prueba NovaWelo gratis durante 14 días",
+    "about_title": "Cómo usar los carteles",
+    "about": [
+      "Escribe tus datos. Cada cartel se añade al PDF en cuanto tiene lo necesario.",
+      "Elige un estilo, el idioma de los carteles y el tamaño del papel.",
+      "Descarga todos los carteles o solo uno e imprime al 100 %."
+    ],
+    "about_note": "Escanea el código Wi-Fi impreso con tu teléfono antes de que lleguen los huéspedes y usa una red para invitados en lugar de la tuya. Comprueba los números de emergencia de tu país.",
+    "faq_title": "Preguntas",
+    "faq": [
+      [
+        "¿Es gratis de verdad?",
+        "Sí. Los seis carteles se descargan e imprimen gratis, sin cuenta. NovaWelo, la aplicación que muestra la misma información en una tablet, es el producto de pago."
+      ],
+      [
+        "¿Adónde van mis datos?",
+        "A ningún sitio. Los carteles se dibujan en tu navegador y no se guarda nada al cerrar la página."
+      ],
+      [
+        "¿Puedo imprimir los carteles en otro idioma?",
+        "Sí, en español, inglés, francés y alemán. Las frases predefinidas están traducidas; tu propio texto se imprime tal como lo escribes."
+      ]
+    ],
+    "card_title": "Carteles para imprimir",
+    "card_body": "Bienvenida, Wi-Fi, normas, estacionamiento, salida y emergencias. Un formulario, un PDF.",
+    "button": "Crear carteles"
   }
 }

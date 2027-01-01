@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN='https://novawelo.novaaistudio.ca'
 LANGS=('en','fr','es','de')
-GROUPS=('/resources/','/tools/wifi-qr-code/','/tools/checkout-instructions/',
+GROUPS=('/resources/','/tools/wifi-qr-code/','/tools/checkout-instructions/','/tools/guest-sign-generator/',
         '/guides/airbnb-guest-guide-tablet/','/guides/fire-tablet-guest-guide/','/website-privacy/')
 def url(lang,path):return ('' if lang=='en' else '/'+lang)+path
 def file(path):return ROOT/path.lstrip('/')/'index.html'
@@ -63,7 +63,7 @@ class MultilingualStaticTests(unittest.TestCase):
                 if lang!='en':
                     title=''.join(p.title);self.assertNotIn(title,localized_titles);localized_titles.add(title)
                     self.assertGreater(len(p.description),70,current)
-        self.assertEqual(len(localized_titles),18)
+        self.assertEqual(len(localized_titles),21)
 
     def test_all_localized_internal_links_and_assets_exist(self):
         for lang in LANGS[1:]:

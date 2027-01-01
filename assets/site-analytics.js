@@ -99,6 +99,7 @@
   ].flatMap(([stem,resource])=>['pdf','docx'].map(format=>[
     '/resources/'+stem+'.'+format,{format,resource}
   ])));
+  const TOOLS={'/tools/wifi-qr-code/':'wifi_qr','/tools/checkout-instructions/':'checkout','/tools/guest-sign-generator/':'guest_signs'};
   const place=a=>a.closest('.hero')?'top':a.closest('#get')?'bottom':'page';
   document.addEventListener('click',event=>{
     if(!active||typeof window.gtag!=='function')return;
@@ -109,7 +110,7 @@
     else if(u.origin===location.origin&&publicPath(u.pathname)==='/resources/'&&publicPath(location.pathname)!=='/resources/'){name='toolkit_open';}
     else if(u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'google_play',place:place(a),demo_used:demoUsed?'yes':'no'};}
     else if(u.hostname==='www.amazon.com'&&u.pathname==='/gp/mas/dl/android'&&u.searchParams.get('p')==='com.novaaistudio.guest_tablet_app'){name='store_click';details={store:'amazon_appstore',place:place(a),demo_used:demoUsed?'yes':'no'};}
-    else if(u.origin===location.origin && ['/tools/wifi-qr-code/','/tools/checkout-instructions/'].includes(publicPath(u.pathname))){name='tool_open';details={tool:publicPath(u.pathname).includes('wifi')?'wifi_qr':'checkout'};}
+    else if(u.origin===location.origin && Object.hasOwn(TOOLS,publicPath(u.pathname))){name='tool_open';details={tool:TOOLS[publicPath(u.pathname)]};}
     else if(u.origin===location.origin&&u.pathname==='/'&&u.hash==='#demo'){name='demo_open';}
     if(name)window.gtag('event',name,details);
   });

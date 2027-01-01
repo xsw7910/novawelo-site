@@ -217,5 +217,138 @@
     "allow": "Zulassen",
     "decline": "Ablehnen",
     "suffix": " (Analyse)"
+  },
+  "signs": {
+    "title": "Kostenloser Generator für Gästeschilder",
+    "description": "Erstellen Sie kostenlose Schilder für Ihre Ferienwohnung: Willkommen, WLAN-QR-Code, Hausregeln, Parken, Abreise und Notfall. Als PDF drucken, ohne Anmeldung.",
+    "intro": "Sechs druckfertige Schilder in einem Durchgang. Daten einmal eingeben, Stil wählen und das PDF herunterladen. Ohne Konto und ohne Kosten.",
+    "step1": "1. Ihre Angaben",
+    "step2": "2. Stil und Sprache",
+    "step3": "3. Vorschau und Download",
+    "home_label": "Name der Unterkunft",
+    "home_placeholder": "z. B. Ferienhaus am See",
+    "message_label": "Begrüßung (freiwillig)",
+    "message_placeholder": "Leer lassen für unseren Text",
+    "ssid_label": "Netzwerkname (SSID)",
+    "ssid_placeholder": "z. B. Gäste-Ferienhaus",
+    "security_label": "Sicherheitstyp",
+    "wpa_label": "WPA / WPA2 (mit Passwort)",
+    "open_label": "Offen (ohne Passwort)",
+    "password_label": "WLAN-Passwort",
+    "password_placeholder": "Passwort des Gastnetzwerks",
+    "show_password": "Passwort unter den Code drucken",
+    "hidden_label": "Verstecktes Netzwerk",
+    "rules": {
+      "smoking": "Rauchen im Haus nicht erlaubt",
+      "parties": "Keine Partys oder Veranstaltungen",
+      "pets": "Keine Haustiere",
+      "guests": "Nur angemeldete Gäste",
+      "shoes": "Schuhe drinnen ausziehen",
+      "quiet": "Ruhezeit"
+    },
+    "quiet_from": "Von",
+    "quiet_to": "Bis",
+    "rules_extra": "Weitere Regeln, eine pro Zeile",
+    "parking_label": "Wo geparkt wird, ein Hinweis pro Zeile",
+    "parking_placeholder": "z. B. Kiesplatz links",
+    "parking": {
+      "assigned": "Nur auf diesem Platz parken",
+      "block": "Einfahrt für die Nachbarn freihalten",
+      "lock": "Auto abschließen, Wertsachen mitnehmen"
+    },
+    "time_label": "Abreisezeit",
+    "tasks_label": "Vor der Abreise",
+    "tasks": [
+      "Schlüssel am vereinbarten Ort hinterlegen",
+      "Prüfen, ob alle persönlichen Gegenstände mitgenommen wurden",
+      "Licht und unbeaufsichtigte Geräte ausschalten",
+      "Fenster schließen und Tür abschließen",
+      "Benutzte Handtücher am vorgesehenen Ort ablegen",
+      "Abfall in den vorgesehenen Behältern entsorgen"
+    ],
+    "checkout_extra": "Weitere Aufgaben, eine pro Zeile",
+    "emergency_label": "Notrufnummer",
+    "emergency_placeholder": "z. B. 112 oder 911",
+    "address_label": "Adresse der Unterkunft",
+    "host_label": "Name und Telefon des Gastgebers",
+    "notes_label": "Gut zu wissen, ein Hinweis pro Zeile",
+    "notes_placeholder": "z. B. Verbandskasten: unter der Spüle",
+    "blank_note": "Leere Felder werden zu Linien, die Sie von Hand ausfüllen können.",
+    "style_label": "Stil",
+    "styles": {
+      "classic": "Klassisch",
+      "living": "Wohnzimmer",
+      "cabin": "Hütte",
+      "simple": "Schlicht (spart Tinte)"
+    },
+    "language_label": "Sprache der Schilder",
+    "language_note": "Ihr eigener Text wird so gedruckt, wie Sie ihn eingeben.",
+    "paper_label": "Papierformat",
+    "paper_letter": "US Letter",
+    "paper_a4": "A4",
+    "privacy_note": "🔒 Die Schilder entstehen auf diesem Gerät. Ihre Eingaben werden weder gesendet noch gespeichert. Schreiben Sie keine Türcodes auf ein Schild.",
+    "download_all": "Alle Schilder herunterladen (PDF)",
+    "download_one": "Nur dieses Schild herunterladen",
+    "reset": "Neu beginnen",
+    "signs": {
+      "welcome": "Willkommen",
+      "wifi": "WLAN",
+      "rules": "Hausregeln",
+      "parking": "Parken",
+      "checkout": "Abreise",
+      "emergency": "Notfall"
+    },
+    "js": {
+      "ready": "Fertig",
+      "example": "Beispiel",
+      "need": {
+        "welcome": "Geben Sie für dieses Schild den Namen der Unterkunft ein.",
+        "wifi": "Geben Sie für dieses Schild den Netzwerknamen ein.",
+        "rules": "Wählen oder schreiben Sie für dieses Schild eine Regel.",
+        "parking": "Beschreiben Sie für dieses Schild, wo geparkt wird."
+      },
+      "too_long": "Dieser Text ist zu lang für eine Seite. Bitte kürzen Sie ihn.",
+      "count": "{n} von 6 Schildern sind fertig und im PDF enthalten.",
+      "working": "PDF wird erstellt…",
+      "done": "Heruntergeladen. Bitte in Originalgröße (100 %) drucken.",
+      "done_wifi": "Heruntergeladen. In Originalgröße (100 %) drucken und den WLAN-Code einmal scannen, bevor Gäste kommen.",
+      "failed": "Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "preview": "Vorschau des Schildes: {sign}",
+      "tap": "Zum Testen tippen"
+    },
+    "result_kicker": "IHRE SCHILDER SIND FERTIG",
+    "result_title": "Jetzt auf einem Tablet ansehen",
+    "result_body": "Das sind dieselben Angaben in NovaWelo, der digitalen Gästemappe. Tippen Sie auf das Tablet, um sie auszuprobieren.",
+    "result_points": [
+      "WLAN oder Abreisezeit am Smartphone ändern, ohne neu zu drucken",
+      "Gäste wählen aus acht Sprachen",
+      "Die Schilder bleiben kostenlos. Die App ist 14 Tage kostenlos, danach eine einmalige Zahlung"
+    ],
+    "result_button": "NovaWelo 14 Tage kostenlos testen",
+    "about_title": "So verwenden Sie die Schilder",
+    "about": [
+      "Geben Sie Ihre Daten ein. Ein Schild kommt ins PDF, sobald es vollständig ist.",
+      "Wählen Sie Stil, Sprache der Schilder und Papierformat.",
+      "Laden Sie alle Schilder oder nur eines herunter und drucken Sie in Originalgröße (100 %)."
+    ],
+    "about_note": "Scannen Sie den gedruckten WLAN-Code vor der Anreise mit Ihrem Smartphone und verwenden Sie ein Gastnetzwerk statt Ihres privaten Netzwerks. Prüfen Sie die Notrufnummern Ihres Landes.",
+    "faq_title": "Fragen",
+    "faq": [
+      [
+        "Ist das wirklich kostenlos?",
+        "Ja. Alle sechs Schilder können Sie kostenlos und ohne Konto herunterladen und drucken. NovaWelo, die App, die dieselben Angaben auf einem Tablet zeigt, ist das kostenpflichtige Produkt."
+      ],
+      [
+        "Was passiert mit meinen Angaben?",
+        "Nichts. Die Schilder werden in Ihrem Browser gezeichnet, und nach dem Schließen der Seite bleibt nichts gespeichert."
+      ],
+      [
+        "Gibt es die Schilder in anderen Sprachen?",
+        "Ja, auf Deutsch, Englisch, Französisch und Spanisch. Vorgegebene Zeilen sind übersetzt; Ihr eigener Text wird unverändert gedruckt."
+      ]
+    ],
+    "card_title": "Gästeschilder zum Drucken",
+    "card_body": "Willkommen, WLAN, Hausregeln, Parken, Abreise und Notfall. Ein Formular, ein PDF.",
+    "button": "Gästeschilder erstellen"
   }
 }

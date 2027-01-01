@@ -30,18 +30,25 @@
     if(security==='WPA' && !(/^[0-9a-fA-F]{64}$/.test(password)) && (new TextEncoder().encode(password).length<8 || new TextEncoder().encode(password).length>63)) throw new ValidationError(t.wpa_error);
     return 'WIFI:T:'+security+';S:'+escapeWifi(ssid)+';'+(security==='WPA'?'P:'+escapeWifi(password)+';':'')+(hidden?'H:true;':'')+';';
   }
+  // '13:45' as guests read it: 1:45 PM, 13 h 45, 13:45 or 13:45 Uhr.
+  function clockText(time,lang='en'){
+    const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
+    if(!m) throw new ValidationError(copyFor(lang).time_error);
+    const h=Number(m[1]);
+    return lang==='fr'?m[1]+' h '+m[2]:lang==='de'?m[1]+':'+m[2]+' Uhr':lang==='es'?m[1]+':'+m[2]:(h%12||12)+':'+m[2]+(h<12?' AM':' PM');
+  }
+  // The QR code itself, from the vendored encoder that the page loads.
+  function qrCode(payload){
+    const make=root.qrcode;
+    make.stringToBytes=make.stringToBytesFuncs['UTF-8'];
+    const qr=make(0,'M');qr.addData(payload,'Byte');qr.make();
+    return qr;
+  }
   function checkoutText(property,time,tasks,extra,lang='en'){
-    const t=copyFor(lang);let display='';
-    if(time){
-      const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
-      if(!m) throw new ValidationError(t.time_error);
-      const h=Number(m[1]);
-      const clock=lang==='fr'?m[1]+' h '+m[2]:lang==='de'?m[1]+':'+m[2]+' Uhr':lang==='es'?m[1]+':'+m[2]:(h%12||12)+':'+m[2]+(h<12?' AM':' PM');
-      display=t.checkout_time_prefix.trimEnd()+' '+clock;
-    }
+    const t=copyFor(lang),display=time?t.checkout_time_prefix.trimEnd()+' '+clockText(time,lang):'';
     return [t.checkout_heading,property.trim(),display,tasks.length?'\n'+tasks.map(t=>'• '+t).join('\n'):'',extra.trim()?'\n'+extra.trim():'','\n'+t.thank_you].filter(Boolean).join('\n');
   }
-  const api={wifiPayload,checkoutText,copyFor,ValidationError};
+  const api={wifiPayload,clockText,qrCode,checkoutText,copyFor,ValidationError};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.NovaHostTools=api;
 })(typeof window==='undefined'?globalThis:window);

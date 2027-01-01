@@ -16,8 +16,7 @@
       e.preventDefault();clear();
       try{
         const ssid=$('ssid').value, payload=api.wifiPayload(ssid,$('security').value,$('wifi-password').value,$('hidden-network').checked,lang);
-        qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-        const qr=qrcode(0,'M');qr.addData(payload,'Byte');qr.make();
+        const qr=api.qrCode(payload);
         const n=qr.getModuleCount(), scale=Math.max(6,Math.floor(900/(n+8)));
         canvas=document.createElement('canvas');canvas.width=canvas.height=(n+8)*scale;canvas.setAttribute('aria-label',t.qr_aria);
         const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';
