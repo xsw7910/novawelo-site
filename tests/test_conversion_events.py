@@ -126,6 +126,8 @@ class ConversionEvents(unittest.TestCase):
         self.assertEqual(self.events('store_click'),[
             {'store':'google_play','place':'top','demo_used':'yes'},
             {'store':'amazon_appstore','place':'bottom','demo_used':'yes'}])
+        self.page.locator('.hero a[href="/tools/guest-sign-generator/"]').click()
+        self.assertEqual(self.events('tool_open'),[{'tool':'guest_signs'}])
         self.page.locator('#free-host-toolkit').click()
         self.assertEqual(self.events('toolkit_open'),[{}])
         self.visit('/resources/')
